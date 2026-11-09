@@ -227,15 +227,7 @@ class TelegramAlphaRepository private constructor(context: Context) {
                 val channelPosts = fetchPostsForChannel(channel)
                 allPosts.addAll(channelPosts)
             } catch (_: Exception) {
-                allPosts.addAll(generateFallbackForChannel(channel))
-            }
-        }
-
-        // If some channel gave 0 posts (like restricted preview pumpfunnevadie), fill with curated fallback
-        enabledChannels.forEach { ch ->
-            val hasPosts = allPosts.any { it.channelId.equals(ch.id, ignoreCase = true) }
-            if (!hasPosts) {
-                allPosts.addAll(generateFallbackForChannel(ch))
+                // If a channel fails to reach telegram web, skip gracefully
             }
         }
 

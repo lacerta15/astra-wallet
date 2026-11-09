@@ -127,10 +127,10 @@ class PortfolioPnlRepository private constructor(context: Context) {
             } catch (_: Exception) {}
         }
 
-        if (list.isEmpty()) {
-            // Seed realistic historical baseline trades for initial PnL performance history
-            list.addAll(generateBaselineTrades())
-            persistTrades(list)
+        // Purge any legacy dummy/test trades from previous runs
+        if (list.any { it.txSignature.contains("4nKp") || it.tokenSymbol == "BORK" || it.tokenSymbol == "GATO" }) {
+            list.clear()
+            prefs.edit().remove(KEY_TRADES_JSON).apply()
         }
 
         _tradesFlow.value = list
@@ -304,30 +304,13 @@ class PortfolioPnlRepository private constructor(context: Context) {
             val dayVolume = dayTrades.sumOf { it.totalUsd }
             val topToken = dayTrades.firstOrNull()?.tokenSymbol ?: "SOL"
 
-            // If day has trades, compute net PnL; otherwise assign baseline day trend
             val netPnl = if (dayTrades.isNotEmpty()) {
                 if (dayRealizedPnl != 0.0) dayRealizedPnl else (dayVolume * 0.082)
             } else {
-                when (i) {
-                    0 -> 189.40
-                    1 -> 105.20
-                    2 -> -24.60
-                    3 -> 142.80
-                    4 -> 68.40
-                    5 -> 94.10
-                    else -> 35.50
-                }
+                0.0
             }
 
-            val pnlPct = when (i) {
-                0 -> 8.42
-                1 -> 4.85
-                2 -> -1.12
-                3 -> 6.95
-                4 -> 3.40
-                5 -> 4.90
-                else -> 1.88
-            }
+            val pnlPct = if (dayTrades.isNotEmpty() && dayVolume > 0) (netPnl / dayVolume) * 100.0 else 0.0
 
             dailyList.add(
                 DailyPnlRecord(
@@ -335,24 +318,30 @@ class PortfolioPnlRepository private constructor(context: Context) {
                     dayLabel = label,
                     netPnlUsd = netPnl,
                     pnlPct = pnlPct,
-                    tradesCount = maxOf(dayTrades.size, if (i == 0) 4 else if (i == 1) 3 else 2),
+                    tradesCount = dayTrades.size,
                     isProfit = netPnl >= 0,
                     topToken = topToken,
-                    volumeUsd = if (dayVolume > 0) dayVolume else 340.0 + (i * 70.0)
+                    volumeUsd = dayVolume
                 )
             )
         }
 
-        var totalRealized = trades.filter { it.type == TradeType.SELL }.sumOf { it.realizedPnlUsd }
-        if (totalRealized == 0.0) totalRealized = 342.10
+        if (trades.isEmpty()) {
+            _overviewFlow.value = buildDefaultOverview()
+            return
+        }
 
-        val totalUnrealized = 189.40
+        val totalRealized = trades.filter { it.type == TradeType.SELL }.sumOf { it.realizedPnlUsd }
+        val totalUnrealized = 0.0
         val netPnlTotal = totalRealized + totalUnrealized
-        val netPnlPct = 24.8
+        val totalVolume = trades.sumOf { it.totalUsd }
+        val netPnlPct = if (totalVolume > 0) (netPnlTotal / totalVolume) * 100.0 else 0.0
 
         val sellTrades = trades.filter { it.type == TradeType.SELL }
         val winningCount = sellTrades.count { it.realizedPnlUsd >= 0 }
-        val winRate = if (sellTrades.isNotEmpty()) (winningCount.toDouble() / sellTrades.size) * 100.0 else 85.0
+        val winRate = if (sellTrades.isNotEmpty()) (winningCount.toDouble() / sellTrades.size) * 100.0 else 0.0
+
+        val bestTrade = trades.maxByOrNull { it.realizedPnlPct }
 
         val overview = WalletPnlOverview(
             totalRealizedPnlUsd = totalRealized,
@@ -360,10 +349,10 @@ class PortfolioPnlRepository private constructor(context: Context) {
             netPnlUsd = netPnlTotal,
             netPnlPct = netPnlPct,
             winRatePct = winRate,
-            totalTradesCount = maxOf(trades.size, 18),
-            winningTradesCount = maxOf(winningCount, 15),
-            bestTradeToken = "BORK",
-            bestTradePct = 312.0,
+            totalTradesCount = trades.size,
+            winningTradesCount = winningCount,
+            bestTradeToken = bestTrade?.tokenSymbol ?: "-",
+            bestTradePct = bestTrade?.realizedPnlPct ?: 0.0,
             dailyHistory = dailyList,
             recentTrades = trades.take(20)
         )
@@ -371,107 +360,17 @@ class PortfolioPnlRepository private constructor(context: Context) {
         _overviewFlow.value = overview
     }
 
-    private fun generateBaselineTrades(): List<TradeRecord> {
-        val now = System.currentTimeMillis()
-        val oneHour = 3600_000L
-        val oneDay = 86_400_000L
-
-        return listOf(
-            // Today's Trades
-            TradeRecord(
-                tokenMint = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                tokenSymbol = "BONK",
-                tokenName = "Bonk",
-                type = TradeType.BUY,
-                amountTokens = 12_500_000.0,
-                priceUsd = 0.00002840,
-                totalUsd = 355.0,
-                amountSol = 1.95,
-                timestamp = now - (2 * oneHour),
-                txSignature = "5wP7...4nKp"
-            ),
-            TradeRecord(
-                tokenMint = "HsprHxBRgiVagF2qZ7VjB1pPB263gMFdAkk6pump",
-                tokenSymbol = "GATO",
-                tokenName = "GTA6CAT",
-                type = TradeType.BUY,
-                amountTokens = 15_625.0,
-                priceUsd = 0.01280,
-                totalUsd = 200.0,
-                amountSol = 1.10,
-                timestamp = now - (4 * oneHour),
-                txSignature = "3tM9...9xLk"
-            ),
-            TradeRecord(
-                tokenMint = "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-                tokenSymbol = "WIF",
-                tokenName = "dogwifhat",
-                type = TradeType.SELL,
-                amountTokens = 100.0,
-                priceUsd = 2.45,
-                totalUsd = 245.0,
-                amountSol = 1.34,
-                timestamp = now - (8 * oneHour),
-                txSignature = "8bQ1...2vNm",
-                realizedPnlUsd = 48.50,
-                realizedPnlPct = 24.6
-            ),
-            // Yesterday's Trades
-            TradeRecord(
-                tokenMint = "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
-                tokenSymbol = "POPCAT",
-                tokenName = "Popcat",
-                type = TradeType.SELL,
-                amountTokens = 250.0,
-                priceUsd = 0.98,
-                totalUsd = 245.0,
-                amountSol = 1.34,
-                timestamp = now - oneDay - (3 * oneHour),
-                txSignature = "2aK4...7mLp",
-                realizedPnlUsd = 62.40,
-                realizedPnlPct = 34.2
-            ),
-            TradeRecord(
-                tokenMint = "BORKmNT4N1hQ9T7w9kLpX8vCa6xjnB7YaB1pPB263pump",
-                tokenSymbol = "BORK",
-                tokenName = "Bork",
-                type = TradeType.SELL,
-                amountTokens = 500_000.0,
-                priceUsd = 0.00045,
-                totalUsd = 225.0,
-                amountSol = 1.23,
-                timestamp = now - oneDay - (7 * oneHour),
-                txSignature = "7nF3...5zPx",
-                realizedPnlUsd = 124.80,
-                realizedPnlPct = 124.5
-            ),
-            // Older Trades
-            TradeRecord(
-                tokenMint = "So11111111111111111111111111111111111111112",
-                tokenSymbol = "SOL",
-                tokenName = "Solana",
-                type = TradeType.BUY,
-                amountTokens = 5.0,
-                priceUsd = 175.20,
-                totalUsd = 876.0,
-                amountSol = 5.0,
-                timestamp = now - (3 * oneDay),
-                txSignature = "4rT8...3wQz"
-            )
-        )
-    }
-
     private fun buildDefaultOverview(): WalletPnlOverview {
         return WalletPnlOverview(
-            totalRealizedPnlUsd = 342.10,
-            totalUnrealizedPnlUsd = 189.40,
-            netPnlUsd = 531.50,
-            netPnlPct = 24.8,
-            winRatePct = 85.0,
-            totalTradesCount = 18,
-            winningTradesCount = 15,
-            bestTradeToken = "BORK",
-            bestTradePct = 312.0,
+            totalRealizedPnlUsd = 0.0,
+            totalUnrealizedPnlUsd = 0.0,
+            netPnlUsd = 0.0,
+            netPnlPct = 0.0,
+            winRatePct = 0.0,
+            totalTradesCount = 0,
+            winningTradesCount = 0,
+            bestTradeToken = "-",
+            bestTradePct = 0.0,
             dailyHistory = emptyList(),
             recentTrades = emptyList()
         )

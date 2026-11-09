@@ -1422,88 +1422,7 @@ class AstraApiClient(
         backendUrl: String = "http://192.168.90.123:28820",
         address: String
     ): Result<NftPortfolioSummary> = withContext(Dispatchers.IO) {
-        val fallbackList = listOf(
-            NftItem(
-                mint = "J1S9H3Q52CkCpQWqkv5dJJPoYWBmViAUbjnB2v",
-                name = "Mad Lads #4208",
-                symbol = "MAD",
-                collection = "Mad Lads",
-                collectionId = "mad_lads",
-                imageUrl = "https://raw.githubusercontent.com/solana-developers/solana-nft-assets/main/mad_lad.png",
-                description = "Mad Lads is a groundbreaking xNFT collection on Solana created by Coral.",
-                floorPriceSol = 68.5,
-                floorPriceUsd = 12467.0,
-                attributes = listOf(
-                    NftAttributeItem("Background", "Gold Leaf", 2.1),
-                    NftAttributeItem("Type", "Human Male", 18.4),
-                    NftAttributeItem("Eyes", "Laser Lime", 3.5),
-                    NftAttributeItem("Clothes", "Leather Biker Jacket", 5.0),
-                    NftAttributeItem("Accessory", "Cyber Earring", 7.8)
-                ),
-                owner = address,
-                verified = true,
-                standard = "Metaplex Core"
-            ),
-            NftItem(
-                mint = "7xKXtgs2Usfb32wXBoRgixCa6xjnB7YaB1pPB99",
-                name = "Claynosaurz #1842",
-                symbol = "CLAY",
-                collection = "Claynosaurz",
-                collectionId = "claynosaurz",
-                imageUrl = "https://raw.githubusercontent.com/solana-developers/solana-nft-assets/main/claynosaur.png",
-                description = "Claynosaurz is a collection of 10,000 3D animated avatars pioneering next-gen intellectual property.",
-                floorPriceSol = 24.2,
-                floorPriceUsd = 4404.4,
-                attributes = listOf(
-                    NftAttributeItem("Species", "Rex", 12.0),
-                    NftAttributeItem("Color", "Prism Emerald", 4.2),
-                    NftAttributeItem("Belly", "Vanilla", 22.1),
-                    NftAttributeItem("Mood", "Determined", 14.0)
-                ),
-                owner = address,
-                verified = true,
-                standard = "Metaplex Token Metadata"
-            ),
-            NftItem(
-                mint = "9xQeKgs2Usfb32wXBoRgixCa6xjnB7YaB1pPB11",
-                name = "Tensorian #7731",
-                symbol = "TNSR",
-                collection = "Tensorians",
-                collectionId = "tensorians",
-                imageUrl = "https://raw.githubusercontent.com/solana-developers/solana-nft-assets/main/tensorian.png",
-                description = "Tensorians are the elite power users of Tensor, Solana's premier NFT trading marketplace.",
-                floorPriceSol = 18.0,
-                floorPriceUsd = 3276.0,
-                attributes = listOf(
-                    NftAttributeItem("Skin", "Cybernetic Chrome", 1.9),
-                    NftAttributeItem("Headwear", "Neon Visor", 6.4),
-                    NftAttributeItem("Rank", "Diamond Trader", 8.2)
-                ),
-                owner = address,
-                verified = true,
-                standard = "Compressed NFT (cNFT)"
-            ),
-            NftItem(
-                mint = "4kLpTgs2Usfb32wXBoRgixCa6xjnB7YaB1pPB55",
-                name = "Famous Fox #1024",
-                symbol = "FOXY",
-                collection = "Famous Fox Federation",
-                collectionId = "famous_foxes",
-                imageUrl = "https://raw.githubusercontent.com/solana-developers/solana-nft-assets/main/famous_fox.png",
-                description = "The Famous Fox Federation is an iconic community of 7,777 foxes building premier utility on Solana.",
-                floorPriceSol = 9.8,
-                floorPriceUsd = 1783.6,
-                attributes = listOf(
-                    NftAttributeItem("Fur", "Arctic Snow", 3.2),
-                    NftAttributeItem("Hat", "Fedora Brown", 9.1),
-                    NftAttributeItem("Mouth", "Pipe", 4.5)
-                ),
-                owner = address,
-                verified = true,
-                standard = "Metaplex Token Metadata"
-            )
-        )
-
+        val emptySummary = NftPortfolioSummary(0, 0.0, 0.0, emptyList())
         try {
             val cleanUrl = backendUrl.trimEnd('/')
             val req = Request.Builder()
@@ -1557,14 +1476,10 @@ class AstraApiClient(
                 }
                 Result.success(NftPortfolioSummary(totalCount, totalFloorSol, totalFloorUsd, nfts))
             } else {
-                val totalSol = fallbackList.sumOf { it.floorPriceSol }
-                val totalUsd = fallbackList.sumOf { it.floorPriceUsd }
-                Result.success(NftPortfolioSummary(fallbackList.size, totalSol, totalUsd, fallbackList))
+                Result.success(emptySummary)
             }
         } catch (_: Exception) {
-            val totalSol = fallbackList.sumOf { it.floorPriceSol }
-            val totalUsd = fallbackList.sumOf { it.floorPriceUsd }
-            Result.success(NftPortfolioSummary(fallbackList.size, totalSol, totalUsd, fallbackList))
+            Result.success(emptySummary)
         }
     }
 
