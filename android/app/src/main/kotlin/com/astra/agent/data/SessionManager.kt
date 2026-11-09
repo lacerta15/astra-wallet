@@ -40,7 +40,7 @@ class SessionManager(val context: Context) {
     }
 
     fun getBackendUrl(): String {
-        return prefs.getString(KEY_BACKEND_URL, "http://10.0.2.2:8000") ?: "http://10.0.2.2:8000"
+        return prefs.getString(KEY_BACKEND_URL, "http://192.168.90.123:28820") ?: "http://192.168.90.123:28820"
     }
 
     fun savePairing(backendUrl: String, accessToken: String, refreshToken: String) {

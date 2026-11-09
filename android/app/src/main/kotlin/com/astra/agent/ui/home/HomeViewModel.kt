@@ -28,7 +28,7 @@ data class HomeUiState(
     val telemetry: Telemetry = Telemetry(),
     val commandLog: List<AgentCommand> = emptyList(),
     val pairingCodeInput: String = "",
-    val backendUrlInput: String = "http://10.0.2.2:8000",
+    val backendUrlInput: String = "http://192.168.90.123:28820",
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val successMessage: String? = null,

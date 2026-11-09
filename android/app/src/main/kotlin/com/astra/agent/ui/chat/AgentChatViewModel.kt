@@ -628,7 +628,7 @@ class AgentChatViewModel(
     private fun showError(err: Throwable) {
         val isConnError = err.message?.contains("10.0.2.2") == true || err.message?.contains("Failed to connect") == true
         val errorText = if (isConnError) {
-            "⚠️ Layanan Backend Sedang Offline (10.0.2.2:8000)\n" +
+            "⚠️ Layanan Backend Sedang Offline (192.168.90.123:28820)\n" +
             "Aplikasi Android tidak dapat terhubung ke server lokal di PC. Silakan jalankan 'scripts\\run_all.bat' atau 'scripts\\run_backend.bat' di terminal PC Anda untuk mengaktifkan seluruh fitur orchestrator."
         } else {
             "Orchestration Failed: ${err.message ?: "Unknown agent communication error"}"

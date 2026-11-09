@@ -410,16 +410,18 @@ fun WalletAssetsScreen(
             }
         }
 
-        // 6. Tabs: Aset (4), NFT, Riwayat
+        // 6. Tabs: Aset, NFT, Riwayat
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val nftLabel = if (nftPortfolio != null) "NFT (${nftPortfolio?.totalCount})" else "NFT (4)"
+                val tokenCount = livePortfolio?.tokens?.size ?: if (currentAccount.balanceSol > 0.0) 1 else 0
+                val asetLabel = "Aset ($tokenCount)"
+                val nftLabel = if (nftPortfolio != null) "NFT (${nftPortfolio?.totalCount})" else "NFT (0)"
                 FintechSegmentedControl(
-                    items = listOf("Aset (4)", nftLabel, "Riwayat"),
+                    items = listOf(asetLabel, nftLabel, "Riwayat"),
                     selectedIndex = selectedTabSection,
                     onSelectIndex = { selectedTabSection = it }
                 )
@@ -441,7 +443,7 @@ fun WalletAssetsScreen(
                                 val balStr = if (tok.balance >= 1_000_000) {
                                     String.format(java.util.Locale.US, "%,.0f %s", tok.balance, tok.symbol)
                                 } else {
-                                    String.format(java.util.Locale.US, "%,.2f %s", tok.balance, tok.symbol)
+                                    String.format(java.util.Locale.US, "%,.4f %s", tok.balance, tok.symbol)
                                 }
                                 val valStr = String.format(java.util.Locale.US, "$%,.2f", tok.valueUsd)
 
@@ -459,53 +461,76 @@ fun WalletAssetsScreen(
                                 }
                             }
                         } else {
+                            // Real On-Chain SOL Account
                             FintechAssetRow(
                                 symbol = "SOL",
                                 name = "Solana",
-                                balance = "${String.format(java.util.Locale.US, "%.2f", currentAccount.balanceSol)} SOL",
+                                balance = "${String.format(java.util.Locale.US, "%.4f", currentAccount.balanceSol)} SOL",
                                 usdValue = String.format(java.util.Locale.US, "$%,.2f", currentAccount.balanceSol * 182.50),
-                                change = "+3.42%",
+                                change = "+0.00%",
                                 isPositive = true,
                                 onTrade = onNavigateToTrade,
-                                avgBuyPrice = "$175.20",
-                                pnlText = "+$18.40 (+4.2%)"
+                                avgBuyPrice = "-",
+                                pnlText = "$0.00"
                             )
-                            FintechDivider(modifier = Modifier.padding(horizontal = 8.dp))
-                            FintechAssetRow(
-                                symbol = "USDC",
-                                name = "USD Coin",
-                                balance = "450.00 USDC",
-                                usdValue = "$450.00",
-                                change = "+0.01%",
-                                isPositive = true,
-                                onTrade = onNavigateToTrade,
-                                avgBuyPrice = "$1.00",
-                                pnlText = "+$0.01"
+                        }
+                    }
+                }
+            }
+
+            // Clean Empty State Guidance when balance is 0.00
+            val totalTokens = livePortfolio?.tokens?.size ?: 0
+            if (totalTokens <= 1 && currentAccount.balanceSol <= 0.0) {
+                item {
+                    FintechCard(
+                        backgroundColor = AstraSurfaceSecondary,
+                        borderColor = AstraBorderSubtle,
+                        contentPadding = 16.dp
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.AccountBalanceWallet,
+                                contentDescription = "Empty Wallet",
+                                tint = AstraAccentLime,
+                                modifier = Modifier.size(32.dp)
                             )
-                            FintechDivider(modifier = Modifier.padding(horizontal = 8.dp))
-                            FintechAssetRow(
-                                symbol = "BONK",
-                                name = "Bonk",
-                                balance = "12,500,000 BONK",
-                                usdValue = "$426.50",
-                                change = "+14.80%",
-                                isPositive = true,
-                                onTrade = onNavigateToTrade,
-                                avgBuyPrice = "$0.0000284",
-                                pnlText = "+$71.50 (+20.1%)"
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = "Saldo Wallet 0.00 SOL",
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = AstraTextPrimary
                             )
-                            FintechDivider(modifier = Modifier.padding(horizontal = 8.dp))
-                            FintechAssetRow(
-                                symbol = "WIF",
-                                name = "dogwifhat",
-                                balance = "150.00 WIF",
-                                usdValue = "$342.20",
-                                change = "-2.40%",
-                                isPositive = false,
-                                onTrade = onNavigateToTrade,
-                                avgBuyPrice = "$2.45",
-                                pnlText = "+$48.50 (+14.2%)"
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = "Alamat Solana Anda aktif di Mainnet. Deposit SOL atau SPL Token ke alamat ini untuk memulai trading.",
+                                fontSize = 11.5.sp,
+                                color = AstraTextSecondary,
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                FintechSecondaryButton(
+                                    text = if (isCopied) "Alamat Disalin!" else "Salin Alamat",
+                                    onClick = {
+                                        AstraClipboardManager.copyPublicAddress(context, "Solana Address", walletAddress) {
+                                            isCopied = true
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
+                                FintechPrimaryButton(
+                                    text = "Terima Kripto",
+                                    onClick = { showReceiveModal = true },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
                     }
                 }

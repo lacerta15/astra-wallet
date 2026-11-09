@@ -37,6 +37,19 @@ app.add_middleware(
 )
 
 # Mount Routes
+@app.get("/", tags=["Root"])
+async def root():
+    return {
+        "service": "ASTRA Backend API",
+        "status": "online",
+        "environment": settings.ENVIRONMENT,
+        "version": "1.0.0-phase1a",
+        "docs_url": "/docs",
+        "health_url": "/api/v1/health",
+        "message": "ASTRA Core Connectivity & AI Agent Orchestration Engine is running.",
+    }
+
+
 app.include_router(api_router, prefix="/api/v1")
 app.include_router(ws_router)
 

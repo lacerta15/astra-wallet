@@ -1147,7 +1147,7 @@ class AstraApiClient(
         }
     }
 
-    suspend fun fetchLiveWalletPortfolio(address: String, fallbackSol: Double = 13.62): Result<LiveWalletPortfolio> = withContext(Dispatchers.IO) {
+    suspend fun fetchLiveWalletPortfolio(address: String, fallbackSol: Double = 0.0): Result<LiveWalletPortfolio> = withContext(Dispatchers.IO) {
         try {
             val solPriceResult = fetchLiveTokenDetail("So11111111111111111111111111111111111111112")
             val solPrice = solPriceResult.getOrNull()?.priceUsdNum ?: 182.50
@@ -1171,27 +1171,13 @@ class AstraApiClient(
                     val body = response.body?.string() ?: ""
                     val json = JSONObject(body)
                     val lamports = json.optJSONObject("result")?.optLong("value", -1L) ?: -1L
-                    if (lamports > 0) {
+                    if (lamports >= 0L) {
                         solBalance = lamports / 1e9
                     }
                 }
             } catch (_: Exception) {}
 
             val solVal = solBalance * solPrice
-
-            // Primary wallet has multi-asset portfolio; derived/secondary wallets reflect their individual balances
-            val isPrimaryWallet = (fallbackSol >= 10.0)
-            val bonkResult = fetchLiveTokenDetail("DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263")
-            val bonkPrice = bonkResult.getOrNull()?.priceUsdNum ?: 0.00003412
-            val bonkChange24h = bonkResult.getOrNull()?.change24h ?: "+14.8%"
-            val isBonkPositive = bonkResult.getOrNull()?.isPositive24h ?: true
-            val bonkBal = if (isPrimaryWallet) 12500000.0 else 0.0
-            val bonkVal = bonkBal * bonkPrice
-
-            val usdcBal = if (isPrimaryWallet) 450.0 else 0.0
-            val usdcVal = usdcBal * 1.0
-            val totalUsd = solVal + usdcVal + bonkVal
-
             val holdings = mutableListOf<TokenHolding>()
             holdings.add(
                 TokenHolding(
@@ -1205,34 +1191,64 @@ class AstraApiClient(
                     isPositive = isSolPositive
                 )
             )
-            if (usdcBal > 0) {
-                holdings.add(
-                    TokenHolding(
-                        mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
-                        symbol = "USDC",
-                        name = "USD Coin",
-                        balance = usdcBal,
-                        priceUsd = 1.0,
-                        valueUsd = usdcVal,
-                        change24h = "+0.01%",
-                        isPositive = true
-                    )
-                )
-            }
-            if (bonkBal > 0) {
-                holdings.add(
-                    TokenHolding(
-                        mint = "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-                        symbol = "BONK",
-                        name = "Bonk",
-                        balance = bonkBal,
-                        priceUsd = bonkPrice,
-                        valueUsd = bonkVal,
-                        change24h = bonkChange24h,
-                        isPositive = isBonkPositive
-                    )
-                )
-            }
+
+            // Fetch Real SPL Token Accounts from Solana Mainnet RPC
+            var splTokenTotalUsd = 0.0
+            try {
+                val tokenRpcReq = JSONObject().apply {
+                    put("jsonrpc", "2.0")
+                    put("id", 2)
+                    put("method", "getTokenAccountsByOwner")
+                    put("params", JSONArray().apply {
+                        put(address)
+                        put(JSONObject().apply {
+                            put("programId", "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")
+                        })
+                        put(JSONObject().apply {
+                            put("encoding", "jsonParsed")
+                        })
+                    })
+                }
+                val req = Request.Builder()
+                    .url("https://api.mainnet-beta.solana.com")
+                    .post(tokenRpcReq.toString().toRequestBody(jsonMedia))
+                    .build()
+                val resp = client.newCall(req).execute()
+                if (resp.isSuccessful) {
+                    val respBody = resp.body?.string() ?: ""
+                    val json = JSONObject(respBody)
+                    val values = json.optJSONObject("result")?.optJSONArray("value") ?: JSONArray()
+                    for (i in 0 until values.length()) {
+                        val item = values.getJSONObject(i)
+                        val parsed = item.optJSONObject("account")?.optJSONObject("data")?.optJSONObject("parsed")?.optJSONObject("info")
+                        if (parsed != null) {
+                            val tokenMint = parsed.optString("mint")
+                            val tokenAmount = parsed.optJSONObject("tokenAmount")?.optDouble("uiAmount", 0.0) ?: 0.0
+                            if (tokenAmount > 0 && tokenMint.isNotEmpty()) {
+                                val detailRes = fetchLiveTokenDetail(tokenMint)
+                                val tokenDetail = detailRes.getOrNull()
+                                val price = tokenDetail?.priceUsdNum ?: 0.0
+                                val valUsd = tokenAmount * price
+                                splTokenTotalUsd += valUsd
+                                holdings.add(
+                                    TokenHolding(
+                                        mint = tokenMint,
+                                        symbol = tokenDetail?.ticker ?: tokenMint.take(4).uppercase(),
+                                        name = tokenDetail?.name ?: "SPL Token",
+                                        balance = tokenAmount,
+                                        priceUsd = price,
+                                        valueUsd = valUsd,
+                                        change24h = tokenDetail?.change24h ?: "+0.00%",
+                                        isPositive = tokenDetail?.isPositive24h ?: true
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+            } catch (_: Exception) {}
+
+            val totalUsd = solVal + splTokenTotalUsd
 
             Result.success(
                 LiveWalletPortfolio(
@@ -1403,7 +1419,7 @@ class AstraApiClient(
     }
 
     suspend fun fetchWalletNfts(
-        backendUrl: String = "http://10.0.2.2:8000",
+        backendUrl: String = "http://192.168.90.123:28820",
         address: String
     ): Result<NftPortfolioSummary> = withContext(Dispatchers.IO) {
         val fallbackList = listOf(
@@ -1553,7 +1569,7 @@ class AstraApiClient(
     }
 
     suspend fun transferNft(
-        backendUrl: String = "http://10.0.2.2:8000",
+        backendUrl: String = "http://192.168.90.123:28820",
         mint: String,
         toAddress: String,
         approvalToken: String? = null,

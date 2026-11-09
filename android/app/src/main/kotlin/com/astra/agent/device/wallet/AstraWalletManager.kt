@@ -23,7 +23,7 @@ data class AstraWalletAccount(
     val address: String,
     val accountIndex: Int,
     val derivationPath: String = "m/44'/501'/$accountIndex'/0'",
-    val balanceSol: Double = 13.62,
+    val balanceSol: Double = 0.0,
     val isPrimary: Boolean = (accountIndex == 0),
     val isDerivedFromActiveMnemonic: Boolean = true
 )
@@ -393,7 +393,7 @@ object AstraWalletManager {
                     name = "Wallet 1 (Utama)",
                     address = primaryAddr,
                     accountIndex = 0,
-                    balanceSol = 13.62,
+                    balanceSol = 0.0,
                     isPrimary = true,
                     isDerivedFromActiveMnemonic = true
                 )
@@ -404,7 +404,7 @@ object AstraWalletManager {
                     name = "Wallet 2 (Trading)",
                     address = secondaryAddr,
                     accountIndex = 1,
-                    balanceSol = 2.40,
+                    balanceSol = 0.0,
                     isPrimary = false,
                     isDerivedFromActiveMnemonic = true
                 )
@@ -446,7 +446,7 @@ object AstraWalletManager {
             name = name,
             address = derivedAddress,
             accountIndex = nextIndex,
-            balanceSol = 0.50,
+            balanceSol = 0.0,
             isPrimary = false,
             isDerivedFromActiveMnemonic = true
         )

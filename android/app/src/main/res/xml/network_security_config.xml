@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- By default, disallow cleartext HTTP traffic across all domains -->
-    <base-config cleartextTrafficPermitted="false">
+    <!-- Permit cleartext HTTP for local/LAN backend development and server IP -->
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
 
-    <!-- Permit cleartext ONLY for local development host and Android emulator loopback -->
     <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.90.123</domain>
         <domain includeSubdomains="false">localhost</domain>
         <domain includeSubdomains="false">127.0.0.1</domain>
         <domain includeSubdomains="false">10.0.2.2</domain>
