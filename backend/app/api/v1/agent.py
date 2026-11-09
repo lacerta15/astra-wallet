@@ -57,6 +57,7 @@ async def chat_with_agent(request: AgentChatRequest):
             device_id=request.device_id,
             session_id=request.session_id,
             provider_name=request.provider,
+            model=request.model,
             context_override=request.context,
         )
 

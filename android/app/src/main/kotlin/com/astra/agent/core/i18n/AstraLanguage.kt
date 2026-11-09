@@ -209,6 +209,30 @@ interface AstraStrings {
     val invalidMnemonicError: String
     val invalidKeyError: String
     val demoQuickstart: String
+
+    // AI Provider Hub & Multi-Model
+    val aiModelActive: String
+    val aiSwitchModel: String
+    val aiProviderHubTitle: String
+    val aiProviderHubSubtitle: String
+    val aiConnected: String
+    val aiNotConnected: String
+    val aiConnectOAuth: String
+    val aiConnectApiKey: String
+    val aiConnect9Router: String
+    val aiConnectOpenRouter: String
+    val aiSelectActiveModel: String
+    val aiProviderGoogle: String
+    val aiProviderOpenAI: String
+    val aiProviderClaude: String
+    val aiProvider9Router: String
+    val aiProviderOpenRouter: String
+    val aiModelFastDesc: String
+    val aiModelReasoningDesc: String
+    val aiModelDeFiDesc: String
+    val aiModelGeneralDesc: String
+    val aiOAuthNotice: String
+    val aiSavedSuccess: String
 }
 
 object EnglishStrings : AstraStrings {
@@ -387,6 +411,30 @@ object EnglishStrings : AstraStrings {
     override val invalidMnemonicError = "Please enter a valid 12 or 24-word phrase"
     override val invalidKeyError = "Invalid Solana private key length or format"
     override val demoQuickstart = "Explore in Demo Mode (Preview)"
+
+    // AI Provider Hub & Multi-Model
+    override val aiModelActive = "Active Model"
+    override val aiSwitchModel = "Switch Model"
+    override val aiProviderHubTitle = "AI Agent Provider Hub"
+    override val aiProviderHubSubtitle = "Connect Google, ChatGPT, Claude & 9Router per wallet"
+    override val aiConnected = "Connected"
+    override val aiNotConnected = "Not Connected"
+    override val aiConnectOAuth = "Sign in with Google (OAuth)"
+    override val aiConnectApiKey = "Connect API Key"
+    override val aiConnect9Router = "Connect 9Router Gateway"
+    override val aiConnectOpenRouter = "Connect OpenRouter (OAuth)"
+    override val aiSelectActiveModel = "Select Model for this Wallet"
+    override val aiProviderGoogle = "Google Gemini"
+    override val aiProviderOpenAI = "OpenAI (ChatGPT)"
+    override val aiProviderClaude = "Anthropic Claude"
+    override val aiProvider9Router = "9Router Private Gateway"
+    override val aiProviderOpenRouter = "OpenRouter Multi-Model"
+    override val aiModelFastDesc = "Ultra-fast response for market scanning"
+    override val aiModelReasoningDesc = "Deep reasoning & smart contract audit"
+    override val aiModelDeFiDesc = "Specialized DeFi & on-chain trading signals"
+    override val aiModelGeneralDesc = "Balanced intelligence for general copilot tasks"
+    override val aiOAuthNotice = "OAuth tokens & API keys are encrypted in StrongBox hardware keystore."
+    override val aiSavedSuccess = "AI configuration saved successfully."
 }
 
 object ChineseStrings : AstraStrings {
@@ -565,6 +613,30 @@ object ChineseStrings : AstraStrings {
     override val invalidMnemonicError = "助记词格式错误，请输入 12 或 24 个有效英文单词"
     override val invalidKeyError = "Solana 私钥长度或 Base58 格式不正确"
     override val demoQuickstart = "以演示模式体验 (预览)"
+
+    // AI Provider Hub & Multi-Model
+    override val aiModelActive = "当前模型"
+    override val aiSwitchModel = "切换模型"
+    override val aiProviderHubTitle = "AI Agent 模型与认证中心"
+    override val aiProviderHubSubtitle = "为每个钱包独立连接 Google、ChatGPT、Claude 和 9Router"
+    override val aiConnected = "已连接"
+    override val aiNotConnected = "未连接"
+    override val aiConnectOAuth = "使用 Google 登录 (OAuth)"
+    override val aiConnectApiKey = "配置 API Key 连接"
+    override val aiConnect9Router = "连接 9Router 专用网关"
+    override val aiConnectOpenRouter = "连接 OpenRouter (OAuth)"
+    override val aiSelectActiveModel = "为当前钱包选择活动模型"
+    override val aiProviderGoogle = "Google Gemini"
+    override val aiProviderOpenAI = "OpenAI (ChatGPT)"
+    override val aiProviderClaude = "Anthropic Claude"
+    override val aiProvider9Router = "9Router 专用网关"
+    override val aiProviderOpenRouter = "OpenRouter 多模型中心"
+    override val aiModelFastDesc = "极速响应，适合高频行情监控与速扫"
+    override val aiModelReasoningDesc = "深度推理，适合合约逻辑与安全审计"
+    override val aiModelDeFiDesc = "专业 DeFi 交易信号与流动性分析"
+    override val aiModelGeneralDesc = "全能均衡助手，应对日常交易咨询"
+    override val aiOAuthNotice = "所有 OAuth 令牌与 API 密钥均保存在硬件级 StrongBox 安全密钥库中。"
+    override val aiSavedSuccess = "AI 模型配置已成功生效。"
 }
 
 object IndonesianStrings : AstraStrings {
@@ -743,6 +815,30 @@ object IndonesianStrings : AstraStrings {
     override val invalidMnemonicError = "Frasa tidak valid, masukkan 12 atau 24 kata yang benar"
     override val invalidKeyError = "Format atau panjang private key Solana tidak valid"
     override val demoQuickstart = "Jelajahi dalam Mode Demo (Pratinjau)"
+
+    // AI Provider Hub & Multi-Model
+    override val aiModelActive = "Model Aktif"
+    override val aiSwitchModel = "Ganti Model"
+    override val aiProviderHubTitle = "Hub Provider AI Agent"
+    override val aiProviderHubSubtitle = "Hubungkan Google, ChatGPT, Claude & 9Router per dompet"
+    override val aiConnected = "Terhubung"
+    override val aiNotConnected = "Belum Terhubung"
+    override val aiConnectOAuth = "Masuk dengan Google (OAuth)"
+    override val aiConnectApiKey = "Hubungkan API Key"
+    override val aiConnect9Router = "Hubungkan 9Router Gateway"
+    override val aiConnectOpenRouter = "Hubungkan OpenRouter (OAuth)"
+    override val aiSelectActiveModel = "Pilih Model untuk Dompet Ini"
+    override val aiProviderGoogle = "Google Gemini"
+    override val aiProviderOpenAI = "OpenAI (ChatGPT)"
+    override val aiProviderClaude = "Anthropic Claude"
+    override val aiProvider9Router = "9Router Private Gateway"
+    override val aiProviderOpenRouter = "OpenRouter Multi-Model"
+    override val aiModelFastDesc = "Respons super cepat untuk pemindaian pasar"
+    override val aiModelReasoningDesc = "Penalaran mendalam & audit smart contract"
+    override val aiModelDeFiDesc = "Khusus DeFi & sinyal trading on-chain"
+    override val aiModelGeneralDesc = "Kecerdasan seimbang untuk tugas umum copilot"
+    override val aiOAuthNotice = "Token OAuth & API key disimpan terenkripsi di StrongBox Hardware Keystore."
+    override val aiSavedSuccess = "Konfigurasi AI berhasil disimpan."
 }
 
 object LanguageManager {

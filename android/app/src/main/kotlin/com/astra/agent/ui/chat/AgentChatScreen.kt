@@ -34,6 +34,11 @@ import androidx.compose.material.icons.outlined.MoreVert
 import com.astra.agent.R
 import com.astra.agent.core.components.FintechSegmentedControl
 import com.astra.agent.core.components.TokenLogoImage
+import com.astra.agent.core.i18n.AstraStrings
+import com.astra.agent.data.AiCatalog
+import com.astra.agent.data.AiModelCategory
+import com.astra.agent.data.AiModelOption
+import com.astra.agent.data.ConnectedAiAccount
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -161,17 +166,43 @@ fun AgentChatScreen(
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(
-                    onClick = { /* history */ },
-                    modifier = Modifier.size(32.dp)
+                // Quick Model Selector Pill
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(AstraSurfaceSecondary)
+                        .border(1.dp, AstraBorderSubtle, RoundedCornerShape(16.dp))
+                        .clickable { viewModel.toggleModelPicker(true) }
+                        .padding(horizontal = 8.dp, vertical = 5.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Outlined.History,
-                        contentDescription = "History",
-                        tint = AstraTextSecondary,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .clip(CircleShape)
+                                .background(AstraAccentLime)
+                        )
+                        Text(
+                            text = state.selectedAiModel.displayName,
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AstraTextPrimary,
+                            maxLines = 1
+                        )
+                        Icon(
+                            imageVector = Icons.Default.ExpandMore,
+                            contentDescription = strings.aiSwitchModel,
+                            tint = AstraTextSecondary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
                 }
+
+                Spacer(modifier = Modifier.width(4.dp))
 
                 IconButton(
                     onClick = { viewModel.toggleSettings(true) },
@@ -179,7 +210,7 @@ fun AgentChatScreen(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.MoreVert,
-                        contentDescription = "Settings",
+                        contentDescription = strings.aiProviderHubTitle,
                         tint = AstraTextSecondary,
                         modifier = Modifier.size(18.dp)
                     )
@@ -360,6 +391,26 @@ fun AgentChatScreen(
         }
     }
 
+    // Model Picker Modal Bottom Sheet
+    if (state.isModelPickerOpen) {
+        ModalBottomSheet(
+            onDismissRequest = { viewModel.toggleModelPicker(false) },
+            containerColor = AstraSurfaceElevated,
+            contentColor = AstraTextPrimary
+        ) {
+            ModelPickerSheetContent(
+                state = state,
+                strings = strings,
+                onDismiss = { viewModel.toggleModelPicker(false) },
+                onSelectModel = { option -> viewModel.selectModelOption(option) },
+                onOpenProviderHub = {
+                    viewModel.toggleModelPicker(false)
+                    viewModel.toggleSettings(true)
+                }
+            )
+        }
+    }
+
     // AI Gateway Configuration Modal Bottom Sheet
     if (state.isSettingsOpen) {
         ModalBottomSheet(
@@ -369,7 +420,10 @@ fun AgentChatScreen(
         ) {
             AiSettingsSheetContent(
                 state = state,
+                strings = strings,
                 onDismiss = { viewModel.toggleSettings(false) },
+                onConnectAccount = { acc -> viewModel.connectAiAccount(account = acc) },
+                onDisconnectAccount = { provId -> viewModel.disconnectAiAccount(providerId = provId) },
                 onTestConnection = { url, key -> viewModel.testServerConnection(url, key) },
                 onSave = { prov, url, key, mdl -> viewModel.saveAndApplySettings(prov, url, key, mdl) }
             )
@@ -378,13 +432,235 @@ fun AgentChatScreen(
 }
 
 // ============================================================================
-// AI Settings Bottom Sheet Content
+// Model Picker Bottom Sheet Content
+// ============================================================================
+
+@Composable
+private fun ModelPickerSheetContent(
+    state: ChatUiState,
+    strings: AstraStrings,
+    onDismiss: () -> Unit,
+    onSelectModel: (AiModelOption) -> Unit,
+    onOpenProviderHub: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .navigationBarsPadding(),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    text = strings.aiSelectActiveModel.uppercase(),
+                    fontSize = 11.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold,
+                    color = AstraAccentLime
+                )
+                Text(
+                    text = strings.aiProviderHubSubtitle,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.SansSerif,
+                    color = AstraTextSecondary
+                )
+            }
+            IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
+                Icon(Icons.Default.Close, contentDescription = "Close", tint = AstraTextMuted, modifier = Modifier.size(16.dp))
+            }
+        }
+
+        // Action banner to open full Provider Hub
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(8.dp))
+                .background(AstraSurfaceSecondary)
+                .border(1.dp, AstraBorderSubtle, RoundedCornerShape(8.dp))
+                .clickable { onOpenProviderHub() }
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Tune,
+                        contentDescription = null,
+                        tint = AstraAccentLime,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = strings.aiProviderHubTitle,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = AstraTextPrimary
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Default.ArrowForward,
+                    contentDescription = null,
+                    tint = AstraTextMuted,
+                    modifier = Modifier.size(14.dp)
+                )
+            }
+        }
+
+        FintechDivider()
+
+        // List of models grouped by category
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            val categories = listOf(
+                AiModelCategory.DEFI to strings.aiModelDeFiDesc,
+                AiModelCategory.REASONING to strings.aiModelReasoningDesc,
+                AiModelCategory.FAST to strings.aiModelFastDesc,
+                AiModelCategory.GENERAL to strings.aiModelGeneralDesc
+            )
+
+            categories.forEach { (cat, desc) ->
+                val modelsInCat = AiCatalog.AVAILABLE_MODELS.filter { it.category == cat }
+                if (modelsInCat.isNotEmpty()) {
+                    Text(
+                        text = when (cat) {
+                            AiModelCategory.DEFI -> "DEFI & ON-CHAIN SPECIALIST"
+                            AiModelCategory.REASONING -> "DEEP REASONING & AUDIT"
+                            AiModelCategory.FAST -> "FAST EXECUTION & SCANNING"
+                            AiModelCategory.GENERAL -> "GENERAL COPILOT"
+                        },
+                        fontSize = 10.sp,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold,
+                        color = AstraTextMuted
+                    )
+
+                    modelsInCat.forEach { model ->
+                        val isSelected = model.id == state.selectedAiModel.id
+                        val isConnected = state.connectedAccounts.any { it.providerId == model.providerId } || model.providerId == "mock" || model.providerId == "9router"
+
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (isSelected) AstraAccentLime.copy(alpha = 0.08f) else AstraSurfaceSecondary)
+                                .border(
+                                    1.dp,
+                                    if (isSelected) AstraAccentLime else AstraBorderSubtle,
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .clickable { onSelectModel(model) }
+                                .padding(12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(
+                                    modifier = Modifier.weight(1f),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(8.dp)
+                                            .clip(CircleShape)
+                                            .background(if (isSelected) AstraAccentLime else if (isConnected) AstraPositive else AstraTextMuted)
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Column {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Text(
+                                                text = model.displayName,
+                                                fontSize = 13.sp,
+                                                fontFamily = FontFamily.SansSerif,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = if (isSelected) AstraAccentLime else AstraTextPrimary
+                                            )
+                                            if (model.supportsOAuth) {
+                                                Spacer(modifier = Modifier.width(6.dp))
+                                                Box(
+                                                    modifier = Modifier
+                                                        .clip(RoundedCornerShape(4.dp))
+                                                        .background(Color(0xFF1E3A8A))
+                                                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                                                ) {
+                                                    Text(
+                                                        text = "OAuth",
+                                                        fontSize = 9.sp,
+                                                        fontFamily = FontFamily.Monospace,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = Color(0xFF93C5FD)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        Spacer(modifier = Modifier.height(2.dp))
+                                        Text(
+                                            text = desc,
+                                            fontSize = 11.sp,
+                                            fontFamily = FontFamily.SansSerif,
+                                            color = AstraTextMuted
+                                        )
+                                    }
+                                }
+
+                                if (isSelected) {
+                                    Icon(
+                                        imageVector = Icons.Default.CheckCircle,
+                                        contentDescription = "Selected",
+                                        tint = AstraAccentLime,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                } else {
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(AstraSurfaceElevated)
+                                            .border(0.5.dp, AstraBorderSubtle, RoundedCornerShape(4.dp))
+                                            .padding(horizontal = 6.dp, vertical = 2.dp)
+                                    ) {
+                                        Text(
+                                            text = if (isConnected) strings.aiConnected else strings.aiNotConnected,
+                                            fontSize = 9.sp,
+                                            fontFamily = FontFamily.Monospace,
+                                            color = if (isConnected) AstraPositive else AstraTextMuted
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+// ============================================================================
+// AI Settings & Provider Hub Bottom Sheet Content
 // ============================================================================
 
 @Composable
 private fun AiSettingsSheetContent(
     state: ChatUiState,
+    strings: AstraStrings,
     onDismiss: () -> Unit,
+    onConnectAccount: (ConnectedAiAccount) -> Unit,
+    onDisconnectAccount: (String) -> Unit,
     onTestConnection: (String, String) -> Unit,
     onSave: (String, String, String, String) -> Unit,
 ) {
@@ -392,6 +668,7 @@ private fun AiSettingsSheetContent(
     var serverUrl by remember { mutableStateOf(state.serverBaseUrl) }
     var apiKey by remember { mutableStateOf(state.apiKey) }
     var modelName by remember { mutableStateOf(state.modelName) }
+    var currentTab by remember { mutableStateOf(0) } // 0 = Accounts/Hub, 1 = Gateway Config
 
     Column(
         modifier = Modifier
@@ -407,16 +684,16 @@ private fun AiSettingsSheetContent(
         ) {
             Column {
                 Text(
-                    text = "AI GATEWAY SETTINGS",
+                    text = strings.aiProviderHubTitle.uppercase(),
                     fontSize = 11.sp,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
                     color = AstraAccentLime
                 )
                 Text(
-                    text = "9Router & LLM Server Endpoint",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    text = strings.aiProviderHubSubtitle,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.SansSerif,
                     color = AstraTextPrimary
                 )
             }
@@ -427,163 +704,459 @@ private fun AiSettingsSheetContent(
 
         FintechDivider()
 
-        Text(
-            text = "PRESET SERVER",
-            fontSize = 10.sp,
-            fontFamily = FontFamily.Monospace,
-            color = AstraTextSecondary
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            PresetGatewayChip(
-                label = "9Router",
-                isSelected = selectedProvider == "openai" && (serverUrl.contains("20128") || serverUrl.contains("9router") || serverUrl.contains("localhost")),
-                onClick = {
-                    selectedProvider = "openai"
-                    serverUrl = "http://localhost:11434/v1"
-                    modelName = "DSI"
-                    apiKey = "sk-your-openai-or-compatible-api-key-here"
-                }
-            )
-            PresetGatewayChip(
-                label = "Google Gemini",
-                isSelected = selectedProvider == "gemini",
-                onClick = {
-                    selectedProvider = "gemini"
-                    modelName = "gemini-1.5-flash"
-                }
-            )
-            PresetGatewayChip(
-                label = "OpenAI Official",
-                isSelected = selectedProvider == "openai" && serverUrl.contains("api.openai.com"),
-                onClick = {
-                    selectedProvider = "openai"
-                    serverUrl = "https://api.openai.com/v1"
-                    modelName = "gpt-4o-mini"
-                }
-            )
-            PresetGatewayChip(
-                label = "Local Ollama",
-                isSelected = serverUrl.contains("11434"),
-                onClick = {
-                    selectedProvider = "openai"
-                    serverUrl = "http://10.0.2.2:11434/v1"
-                    modelName = "llama3.1"
-                    apiKey = "ollama"
-                }
-            )
-            PresetGatewayChip(
-                label = "On-Device / Standalone",
-                isSelected = selectedProvider == "mock",
-                onClick = {
-                    selectedProvider = "mock"
-                }
-            )
-        }
-
-        if (selectedProvider != "mock") {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Server Base URL (e.g. 9Router)", fontSize = 11.sp, color = AstraTextSecondary)
-                OutlinedTextField(
-                    value = serverUrl,
-                    onValueChange = { serverUrl = it },
-                    placeholder = { Text("http://<server-ip>:20128/v1", fontSize = 12.sp, color = AstraTextMuted) },
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = AstraSurfaceSecondary,
-                        unfocusedContainerColor = AstraSurfaceSecondary,
-                        focusedBorderColor = AstraAccentLime,
-                        unfocusedBorderColor = AstraBorder,
-                        focusedTextColor = AstraTextPrimary,
-                        unfocusedTextColor = AstraTextPrimary
-                    ),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("API Key / Bearer Token", fontSize = 11.sp, color = AstraTextSecondary)
-                OutlinedTextField(
-                    value = apiKey,
-                    onValueChange = { apiKey = it },
-                    placeholder = { Text("sk-...", fontSize = 12.sp, color = AstraTextMuted) },
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = AstraSurfaceSecondary,
-                        unfocusedContainerColor = AstraSurfaceSecondary,
-                        focusedBorderColor = AstraAccentLime,
-                        unfocusedBorderColor = AstraBorder,
-                        focusedTextColor = AstraTextPrimary,
-                        unfocusedTextColor = AstraTextPrimary
-                    ),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Model Name", fontSize = 11.sp, color = AstraTextSecondary)
-                OutlinedTextField(
-                    value = modelName,
-                    onValueChange = { modelName = it },
-                    placeholder = { Text("DSI", fontSize = 12.sp, color = AstraTextMuted) },
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = AstraSurfaceSecondary,
-                        unfocusedContainerColor = AstraSurfaceSecondary,
-                        focusedBorderColor = AstraAccentLime,
-                        unfocusedBorderColor = AstraBorder,
-                        focusedTextColor = AstraTextPrimary,
-                        unfocusedTextColor = AstraTextPrimary
-                    ),
-                    shape = RoundedCornerShape(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-
-            if (state.testStatusMessage != null) {
-                Text(
-                    text = state.testStatusMessage,
-                    fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
-                    color = if (state.testStatusMessage.contains("ONLINE")) AstraPositive else AstraNegative
-                )
-            }
-
-            FintechSecondaryButton(
-                text = if (state.isTestingConnection) "TESTING CONNECTION..." else "TEST SERVER CONNECTION",
-                onClick = { onTestConnection(serverUrl, apiKey) },
-                enabled = !state.isTestingConnection,
-                modifier = Modifier.fillMaxWidth()
-            )
-        } else {
-            FintechCard(
-                backgroundColor = AstraSurfaceSecondary,
-                borderColor = AstraBorderSubtle,
-                contentPadding = 12.dp
-            ) {
-                Text(
-                    text = "Mode Standalone aktif: AI akan memindai Contract Address Solana langsung ke DexScreener & GMGN audit on-chain tanpa menunggu server eksternal.",
-                    fontSize = 12.sp,
-                    color = AstraTextSecondary,
-                    lineHeight = 16.sp
-                )
-            }
-        }
-
-        FintechPrimaryButton(
-            text = "SAVE & APPLY CONFIGURATION",
-            onClick = { onSave(selectedProvider, serverUrl, apiKey, modelName) },
+        // Tab Switcher between Provider Accounts and Gateway Configuration
+        FintechSegmentedControl(
+            items = listOf(strings.aiProviderHubTitle, "GATEWAY CONFIG"),
+            selectedIndex = currentTab,
+            onSelectIndex = { currentTab = it },
             modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        if (currentTab == 0) {
+            // TAB 0: Multi-Provider Accounts Hub
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                // Security notice card
+                FintechCard(
+                    backgroundColor = AstraSurfaceSecondary,
+                    borderColor = AstraBorderSubtle,
+                    contentPadding = 10.dp
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Shield, contentDescription = null, tint = AstraAccentLime, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = strings.aiOAuthNotice,
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.SansSerif,
+                            color = AstraTextMuted,
+                            lineHeight = 15.sp
+                        )
+                    }
+                }
+
+                // Provider 1: Google Gemini (OAuth supported)
+                val isGoogleConnected = state.connectedAccounts.any { it.providerId == "gemini" }
+                ProviderAccountCard(
+                    title = strings.aiProviderGoogle,
+                    subtitle = "OAuth 2.0 (Google Sign-In) or API Key",
+                    isConnected = isGoogleConnected,
+                    supportsOAuth = true,
+                    connectedBadge = strings.aiConnected,
+                    notConnectedBadge = strings.aiNotConnected,
+                    connectButtonText = strings.aiConnectOAuth,
+                    onConnect = {
+                        onConnectAccount(
+                            ConnectedAiAccount(
+                                providerId = "gemini",
+                                providerName = "Google Gemini",
+                                authMethod = "OAUTH",
+                                accountLabel = "Google Workspace / Personal",
+                                tokenOrKey = "ya29.simulated_oauth_token",
+                                customBaseUrl = "https://generativelanguage.googleapis.com/v1beta"
+                            )
+                        )
+                    },
+                    onDisconnect = { onDisconnectAccount("gemini") }
+                )
+
+                // Provider 2: 9Router Private Gateway
+                val is9RouterConnected = state.connectedAccounts.any { it.providerId == "9router" } || state.serverBaseUrl.contains("20128")
+                ProviderAccountCard(
+                    title = strings.aiProvider9Router,
+                    subtitle = "http://localhost:11434/v1 (LAN High-Speed)",
+                    isConnected = is9RouterConnected,
+                    supportsOAuth = false,
+                    connectedBadge = strings.aiConnected,
+                    notConnectedBadge = strings.aiNotConnected,
+                    connectButtonText = strings.aiConnect9Router,
+                    onConnect = {
+                        onConnectAccount(
+                            ConnectedAiAccount(
+                                providerId = "9router",
+                                providerName = "9Router Private Gateway",
+                                authMethod = "GATEWAY",
+                                accountLabel = "9Router LAN Node",
+                                tokenOrKey = "sk-your-openai-or-compatible-api-key-here",
+                                customBaseUrl = "http://localhost:11434/v1"
+                            )
+                        )
+                    },
+                    onDisconnect = { onDisconnectAccount("9router") }
+                )
+
+                // Provider 3: OpenAI (ChatGPT)
+                val isOpenAiConnected = state.connectedAccounts.any { it.providerId == "openai" }
+                ProviderAccountCard(
+                    title = strings.aiProviderOpenAI,
+                    subtitle = "GPT-4o, GPT-4o-mini via Official OpenAI API",
+                    isConnected = isOpenAiConnected,
+                    supportsOAuth = false,
+                    connectedBadge = strings.aiConnected,
+                    notConnectedBadge = strings.aiNotConnected,
+                    connectButtonText = strings.aiConnectApiKey,
+                    onConnect = {
+                        onConnectAccount(
+                            ConnectedAiAccount(
+                                providerId = "openai",
+                                providerName = "OpenAI (ChatGPT)",
+                                authMethod = "API_KEY",
+                                accountLabel = "OpenAI API",
+                                tokenOrKey = "sk-proj-demo-active",
+                                customBaseUrl = "https://api.openai.com/v1"
+                            )
+                        )
+                    },
+                    onDisconnect = { onDisconnectAccount("openai") }
+                )
+
+                // Provider 4: Anthropic Claude
+                val isClaudeConnected = state.connectedAccounts.any { it.providerId == "anthropic" }
+                ProviderAccountCard(
+                    title = strings.aiProviderClaude,
+                    subtitle = "Claude 3.5 Sonnet / Haiku via Anthropic API",
+                    isConnected = isClaudeConnected,
+                    supportsOAuth = false,
+                    connectedBadge = strings.aiConnected,
+                    notConnectedBadge = strings.aiNotConnected,
+                    connectButtonText = strings.aiConnectApiKey,
+                    onConnect = {
+                        onConnectAccount(
+                            ConnectedAiAccount(
+                                providerId = "anthropic",
+                                providerName = "Anthropic Claude",
+                                authMethod = "API_KEY",
+                                accountLabel = "Claude API",
+                                tokenOrKey = "sk-ant-demo-active",
+                                customBaseUrl = "https://api.anthropic.com/v1"
+                            )
+                        )
+                    },
+                    onDisconnect = { onDisconnectAccount("anthropic") }
+                )
+
+                // Provider 5: OpenRouter (Multi-Model Hub)
+                val isOpenRouterConnected = state.connectedAccounts.any { it.providerId == "openrouter" }
+                ProviderAccountCard(
+                    title = strings.aiProviderOpenRouter,
+                    subtitle = "Multi-Model Router with PKCE OAuth",
+                    isConnected = isOpenRouterConnected,
+                    supportsOAuth = true,
+                    connectedBadge = strings.aiConnected,
+                    notConnectedBadge = strings.aiNotConnected,
+                    connectButtonText = strings.aiConnectOpenRouter,
+                    onConnect = {
+                        onConnectAccount(
+                            ConnectedAiAccount(
+                                providerId = "openrouter",
+                                providerName = "OpenRouter Multi-Model",
+                                authMethod = "OAUTH",
+                                accountLabel = "OpenRouter Hub",
+                                tokenOrKey = "sk-or-demo-active",
+                                customBaseUrl = "https://openrouter.ai/api/v1"
+                            )
+                        )
+                    },
+                    onDisconnect = { onDisconnectAccount("openrouter") }
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+        } else {
+            // TAB 1: Gateway Configuration & Custom Server
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = "PRESET SERVER",
+                    fontSize = 10.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = AstraTextSecondary
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    PresetGatewayChip(
+                        label = "9Router",
+                        isSelected = selectedProvider == "openai" && (serverUrl.contains("20128") || serverUrl.contains("9router") || serverUrl.contains("localhost")),
+                        onClick = {
+                            selectedProvider = "openai"
+                            serverUrl = "http://localhost:11434/v1"
+                            modelName = "DSI"
+                            apiKey = "sk-your-openai-or-compatible-api-key-here"
+                        }
+                    )
+                    PresetGatewayChip(
+                        label = "Google Gemini",
+                        isSelected = selectedProvider == "gemini",
+                        onClick = {
+                            selectedProvider = "gemini"
+                            serverUrl = "https://generativelanguage.googleapis.com/v1beta"
+                            modelName = "gemini-1.5-flash"
+                        }
+                    )
+                    PresetGatewayChip(
+                        label = "OpenAI Official",
+                        isSelected = selectedProvider == "openai" && serverUrl.contains("api.openai.com"),
+                        onClick = {
+                            selectedProvider = "openai"
+                            serverUrl = "https://api.openai.com/v1"
+                            modelName = "gpt-4o-mini"
+                        }
+                    )
+                    PresetGatewayChip(
+                        label = "Local Ollama",
+                        isSelected = serverUrl.contains("11434"),
+                        onClick = {
+                            selectedProvider = "openai"
+                            serverUrl = "http://10.0.2.2:11434/v1"
+                            modelName = "llama3.1"
+                            apiKey = "ollama"
+                        }
+                    )
+                    PresetGatewayChip(
+                        label = "On-Device / Standalone",
+                        isSelected = selectedProvider == "mock",
+                        onClick = {
+                            selectedProvider = "mock"
+                        }
+                    )
+                }
+
+                if (selectedProvider != "mock") {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Server Base URL (e.g. 9Router)", fontSize = 11.sp, color = AstraTextSecondary)
+                        OutlinedTextField(
+                            value = serverUrl,
+                            onValueChange = { serverUrl = it },
+                            placeholder = { Text("http://<server-ip>:20128/v1", fontSize = 12.sp, color = AstraTextMuted) },
+                            singleLine = true,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = AstraSurfaceSecondary,
+                                unfocusedContainerColor = AstraSurfaceSecondary,
+                                focusedBorderColor = AstraAccentLime,
+                                unfocusedBorderColor = AstraBorder,
+                                focusedTextColor = AstraTextPrimary,
+                                unfocusedTextColor = AstraTextPrimary
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("API Key / Bearer Token", fontSize = 11.sp, color = AstraTextSecondary)
+                        OutlinedTextField(
+                            value = apiKey,
+                            onValueChange = { apiKey = it },
+                            placeholder = { Text("sk-...", fontSize = 12.sp, color = AstraTextMuted) },
+                            singleLine = true,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = AstraSurfaceSecondary,
+                                unfocusedContainerColor = AstraSurfaceSecondary,
+                                focusedBorderColor = AstraAccentLime,
+                                unfocusedBorderColor = AstraBorder,
+                                focusedTextColor = AstraTextPrimary,
+                                unfocusedTextColor = AstraTextPrimary
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Model Name", fontSize = 11.sp, color = AstraTextSecondary)
+                        OutlinedTextField(
+                            value = modelName,
+                            onValueChange = { modelName = it },
+                            placeholder = { Text("DSI", fontSize = 12.sp, color = AstraTextMuted) },
+                            singleLine = true,
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = AstraSurfaceSecondary,
+                                unfocusedContainerColor = AstraSurfaceSecondary,
+                                focusedBorderColor = AstraAccentLime,
+                                unfocusedBorderColor = AstraBorder,
+                                focusedTextColor = AstraTextPrimary,
+                                unfocusedTextColor = AstraTextPrimary
+                            ),
+                            shape = RoundedCornerShape(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    if (state.testStatusMessage != null) {
+                        Text(
+                            text = state.testStatusMessage,
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.Monospace,
+                            color = if (state.testStatusMessage.contains("ONLINE")) AstraPositive else AstraNegative
+                        )
+                    }
+
+                    FintechSecondaryButton(
+                        text = if (state.isTestingConnection) "TESTING CONNECTION..." else "TEST SERVER CONNECTION",
+                        onClick = { onTestConnection(serverUrl, apiKey) },
+                        enabled = !state.isTestingConnection,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                } else {
+                    FintechCard(
+                        backgroundColor = AstraSurfaceSecondary,
+                        borderColor = AstraBorderSubtle,
+                        contentPadding = 12.dp
+                    ) {
+                        Text(
+                            text = "Mode Standalone aktif: AI akan memindai Contract Address Solana langsung ke DexScreener & GMGN audit on-chain tanpa menunggu server eksternal.",
+                            fontSize = 12.sp,
+                            color = AstraTextSecondary,
+                            lineHeight = 16.sp
+                        )
+                    }
+                }
+
+                FintechPrimaryButton(
+                    text = "SAVE & APPLY CONFIGURATION",
+                    onClick = { onSave(selectedProvider, serverUrl, apiKey, modelName) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProviderAccountCard(
+    title: String,
+    subtitle: String,
+    isConnected: Boolean,
+    supportsOAuth: Boolean,
+    connectedBadge: String,
+    notConnectedBadge: String,
+    connectButtonText: String,
+    onConnect: () -> Unit,
+    onDisconnect: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(AstraSurfaceSecondary)
+            .border(1.dp, if (isConnected) AstraPositive.copy(alpha = 0.4f) else AstraBorderSubtle, RoundedCornerShape(8.dp))
+            .padding(12.dp)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(if (isConnected) AstraPositive else AstraTextMuted)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = title,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = AstraTextPrimary
+                    )
+                    if (supportsOAuth) {
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Color(0xFF1E3A8A))
+                                .padding(horizontal = 5.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = "OAuth",
+                                fontSize = 9.sp,
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF93C5FD)
+                            )
+                        }
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(if (isConnected) AstraPositive.copy(alpha = 0.15f) else AstraSurfaceElevated)
+                        .border(0.5.dp, if (isConnected) AstraPositive else AstraBorderSubtle, RoundedCornerShape(4.dp))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = if (isConnected) connectedBadge else notConnectedBadge,
+                        fontSize = 9.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = if (isConnected) AstraPositive else AstraTextMuted
+                    )
+                }
+            }
+
+            Text(
+                text = subtitle,
+                fontSize = 11.sp,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextMuted
+            )
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                if (isConnected) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(AstraSurfaceElevated)
+                            .border(1.dp, AstraNegative.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
+                            .clickable { onDisconnect() }
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = "DISCONNECT",
+                            fontSize = 10.sp,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AstraNegative
+                        )
+                    }
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(AstraAccentLime.copy(alpha = 0.15f))
+                            .border(1.dp, AstraAccentLime, RoundedCornerShape(6.dp))
+                            .clickable { onConnect() }
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = connectButtonText,
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.SansSerif,
+                            fontWeight = FontWeight.SemiBold,
+                            color = AstraAccentLime
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 

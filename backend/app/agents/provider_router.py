@@ -53,6 +53,25 @@ class AIProviderRouter:
         if target in self._providers:
             return self._providers[target]
 
+        # Dynamic on-demand provider instantiation
+        if target == "9router":
+            return OpenAIProvider(
+                api_key="sk-your-openai-or-compatible-api-key-here",
+                default_model="DSI",
+                base_url="http://localhost:11434/v1"
+            )
+        if target == "openrouter":
+            return OpenAIProvider(
+                api_key=getattr(settings, "OPENROUTER_API_KEY", "") or "none",
+                default_model="anthropic/claude-3.5-sonnet",
+                base_url="https://openrouter.ai/api/v1"
+            )
+        if target in ("anthropic", "claude"):
+            return AnthropicProvider(
+                api_key=settings.ANTHROPIC_API_KEY or "none",
+                default_model=settings.ANTHROPIC_MODEL
+            )
+
         # Fallback to mock provider
         if "mock" in self._providers:
             logger.warning(f"Requested provider '{target}' not available, falling back to 'mock'")

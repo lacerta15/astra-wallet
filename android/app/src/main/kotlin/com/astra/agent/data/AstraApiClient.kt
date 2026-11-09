@@ -254,6 +254,9 @@ class AstraApiClient(
         deviceId: String? = null,
         sessionId: String? = null,
         provider: String? = null,
+        model: String? = null,
+        apiKey: String? = null,
+        baseUrl: String? = null,
         language: String? = null,
     ): Result<AgentChatResponseData> = withContext(Dispatchers.IO) {
         try {
@@ -263,8 +266,11 @@ class AstraApiClient(
                 deviceId?.let { put("device_id", it) }
                 sessionId?.let { put("session_id", it) }
                 provider?.let { put("provider", it) }
+                model?.let { put("model", it) }
                 val ctx = JSONObject().apply {
                     language?.let { put("language", it) }
+                    apiKey?.let { put("api_key", it) }
+                    baseUrl?.let { put("base_url", it) }
                 }
                 put("context", ctx)
             }

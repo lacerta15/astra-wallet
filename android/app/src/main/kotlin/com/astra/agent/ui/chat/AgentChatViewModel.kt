@@ -6,7 +6,11 @@ import com.astra.agent.core.i18n.AppLanguage
 import com.astra.agent.core.i18n.LanguageManager
 import com.astra.agent.data.AgentChatResponseData
 import com.astra.agent.data.AgentStepData
+import com.astra.agent.data.AiCatalog
+import com.astra.agent.data.AiModelOption
+import com.astra.agent.data.AiProviderManager
 import com.astra.agent.data.AstraApiClient
+import com.astra.agent.data.ConnectedAiAccount
 import com.astra.agent.data.PortfolioPnlRepository
 import com.astra.agent.data.SessionManager
 import com.astra.agent.data.TradeType
@@ -69,13 +73,16 @@ data class AgentLogEntry(
 data class ChatUiState(
     val messages: List<UiChatMessage> = emptyList(),
     val isGenerating: Boolean = false,
-    val activeProvider: String = "openai",
+    val activeProvider: String = "9router",
     val sessionId: String = UUID.randomUUID().toString(),
     val errorMessage: String? = null,
     val isSettingsOpen: Boolean = false,
+    val isModelPickerOpen: Boolean = false,
     val serverBaseUrl: String = "http://localhost:11434/v1",
     val apiKey: String = "sk-your-openai-or-compatible-api-key-here",
     val modelName: String = "DSI",
+    val selectedAiModel: AiModelOption = AiCatalog.AVAILABLE_MODELS[0],
+    val connectedAccounts: List<ConnectedAiAccount> = emptyList(),
     val isTestingConnection: Boolean = false,
     val testStatusMessage: String? = null,
     val selectedMode: Int = 0, // 0 = Copilot (Interactive Chat), 1 = Autonomous AI Agent
@@ -92,6 +99,10 @@ class AgentChatViewModel(
     private val apiClient: AstraApiClient = AstraApiClient(),
 ) : ViewModel() {
 
+    private val aiProviderManager: AiProviderManager = AiProviderManager(sessionManager.context)
+
+    fun getActiveWallet(): String = com.astra.agent.device.wallet.AstraWalletManager.getActiveWalletAddress(sessionManager.context)
+
     private val _uiState = MutableStateFlow(
         ChatUiState(
             messages = listOf(
@@ -104,13 +115,33 @@ class AgentChatViewModel(
                     sender = MessageSender.ASTRA,
                     text = "I found 4 matching tokens. One shows unusual volume growth (+312% in 1h). Two require further holder analysis.",
                     model = "DSI",
-                    provider = "openai",
+                    provider = "9router",
                     timestamp = System.currentTimeMillis() - 60_000
                 )
             )
         )
     )
     val uiState: StateFlow<ChatUiState> = _uiState.asStateFlow()
+
+    init {
+        val activeWallet = getActiveWallet()
+        val initialModel = aiProviderManager.getActiveModelForWallet(activeWallet)
+        val initialAccounts = aiProviderManager.getConnectedAccountsForWallet(activeWallet)
+        val account = initialAccounts.firstOrNull { it.providerId == initialModel.providerId }
+        val effectiveUrl = account?.customBaseUrl ?: initialModel.defaultBaseUrl
+        val effectiveKey = account?.tokenOrKey ?: _uiState.value.apiKey
+
+        _uiState.update {
+            it.copy(
+                selectedAiModel = initialModel,
+                modelName = initialModel.id,
+                activeProvider = initialModel.providerId,
+                serverBaseUrl = effectiveUrl,
+                apiKey = effectiveKey,
+                connectedAccounts = initialAccounts
+            )
+        }
+    }
 
     private var autonomousLoopJob: Job? = null
     private var isCycleRunning = false
@@ -421,6 +452,9 @@ class AgentChatViewModel(
                 deviceId = deviceId,
                 sessionId = currentSessionId,
                 provider = _uiState.value.activeProvider,
+                model = _uiState.value.modelName,
+                apiKey = _uiState.value.apiKey,
+                baseUrl = _uiState.value.serverBaseUrl,
                 language = LanguageManager.currentLanguage.value.code,
             )
 
@@ -678,6 +712,47 @@ class AgentChatViewModel(
 
     fun setProvider(provider: String) {
         _uiState.update { it.copy(activeProvider = provider) }
+    }
+
+    fun toggleModelPicker(isOpen: Boolean) {
+        _uiState.update { it.copy(isModelPickerOpen = isOpen) }
+    }
+
+    fun selectModelOption(option: AiModelOption, walletAddress: String? = null) {
+        val targetWallet = walletAddress ?: getActiveWallet()
+        val account = _uiState.value.connectedAccounts.firstOrNull { it.providerId == option.providerId }
+        val effectiveBaseUrl = account?.customBaseUrl ?: option.defaultBaseUrl
+        val effectiveApiKey = account?.tokenOrKey ?: _uiState.value.apiKey
+
+        _uiState.update {
+            it.copy(
+                selectedAiModel = option,
+                modelName = option.id,
+                activeProvider = option.providerId,
+                serverBaseUrl = effectiveBaseUrl,
+                apiKey = effectiveApiKey,
+                isModelPickerOpen = false
+            )
+        }
+        aiProviderManager.setActiveModelForWallet(targetWallet, option)
+        val backendUrl = sessionManager.getBackendUrl()
+        viewModelScope.launch {
+            apiClient.updateAiConfig(backendUrl, option.providerId, effectiveBaseUrl, effectiveApiKey, option.id)
+        }
+    }
+
+    fun connectAiAccount(walletAddress: String? = null, account: ConnectedAiAccount) {
+        val targetWallet = walletAddress ?: getActiveWallet()
+        aiProviderManager.saveConnectedAccount(targetWallet, account)
+        val updated = aiProviderManager.getConnectedAccountsForWallet(targetWallet)
+        _uiState.update { it.copy(connectedAccounts = updated) }
+    }
+
+    fun disconnectAiAccount(walletAddress: String? = null, providerId: String) {
+        val targetWallet = walletAddress ?: getActiveWallet()
+        aiProviderManager.removeConnectedAccount(targetWallet, providerId)
+        val updated = aiProviderManager.getConnectedAccountsForWallet(targetWallet)
+        _uiState.update { it.copy(connectedAccounts = updated) }
     }
 
     fun resetChat() {

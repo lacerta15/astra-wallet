@@ -81,6 +81,7 @@ Core Architecture & Capabilities:
         device_id: Optional[str] = None,
         session_id: Optional[str] = None,
         provider_name: Optional[str] = None,
+        model: Optional[str] = None,
         context_override: Optional[Dict[str, Any]] = None,
     ) -> AgentRunResult:
         start_time = time.time()
@@ -138,6 +139,7 @@ Core Architecture & Capabilities:
                 messages=messages,
                 tools=tools,
                 provider_name=provider_name,
+                model=model,
             )
 
             last_provider = ai_result.provider

@@ -32,7 +32,13 @@ class GeminiProvider(BaseAIProvider):
         model: Optional[str] = None,
     ) -> AICompletionResult:
         selected_model = model or self.default_model
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{selected_model}:generateContent?key={self.api_key}"
+        is_oauth = self.api_key.startswith("ya29.") or "oauth" in self.api_key.lower()
+        if is_oauth:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{selected_model}:generateContent"
+            headers = {"Authorization": f"Bearer {self.api_key}"}
+        else:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{selected_model}:generateContent?key={self.api_key}"
+            headers = {}
 
         # 1. Format Gemini contents
         contents = []
@@ -89,7 +95,7 @@ class GeminiProvider(BaseAIProvider):
 
         start_time = time.time()
         async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.post(url, json=body)
+            resp = await client.post(url, json=body, headers=headers)
             latency_ms = (time.time() - start_time) * 1000
 
             if resp.status_code != 200:
