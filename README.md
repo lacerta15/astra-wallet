@@ -1,7 +1,7 @@
 # ASTRA — Native Android AI Agent & Solana Trading Platform
 
 ASTRA combines:
-1. A personal Android device agent (POCO X6 Pro 5G / Android 13-15).
+1. A personal Android device agent.
 2. A proactive AI assistant.
 3. A modular skill engine.
 4. Solana meme coin intelligence.
