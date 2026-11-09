@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,14 +29,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.CardGiftcard
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Diamond
 import androidx.compose.material.icons.filled.ElectricBolt
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.Refresh
@@ -45,8 +52,14 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowOutward
+import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.FilterList
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -64,6 +77,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -71,7 +85,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -168,6 +185,16 @@ fun HomeScreen(
     var copiedCaMap by remember { mutableStateOf<Map<String, Boolean>>(emptyMap()) }
     var quickBuyToken by remember { mutableStateOf<TokenPreviewData?>(null) }
 
+    // UI Design System Mockup v1.0 State
+    var selectedHomeTab by remember { mutableIntStateOf(0) } // 0: Alpha Radar, 1: Watchlist, 2: Telegram, 3: Airdrop
+    var selectedAlphaSubFilter by remember { mutableStateOf("Semua") } // "Semua", "Token", "Sinyal", "Berita"
+    var selectedWatchlistSubFilter by remember { mutableStateOf("Token") } // "Token", "Wallet", "Kanal"
+    var selectedAirdropSubFilter by remember { mutableStateOf("Semua") } // "Semua", "Aktif", "Segera", "Selesai"
+    var showReceiveModal by remember { mutableStateOf(false) }
+    var bookmarkedPostIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var watchlistAlertEnabled by remember { mutableStateOf<Map<String, Boolean>>(mapOf("BONK" to true, "WIF" to true, "POPCAT" to true, "MEW" to true)) }
+    var selectedNetwork by remember { mutableStateOf("MAINNET") }
+
     fun refreshData() {
         scope.launch {
             alphaRepo.refreshFeed()
@@ -203,201 +230,260 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = 16.dp),
-            contentPadding = PaddingValues(top = 4.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            contentPadding = PaddingValues(top = 4.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // 1. Sleek Top Bar (Official ASTRA Logo & Bitget-style Multi-Wallet Selector)
+            // 1. Sleek Top Bar (Official ASTRA Emblem + Brand, Bell with green dot, Profile Circle)
             item {
                 Spacer(modifier = Modifier.height(4.dp))
                 HomeTopBar(
-                    activeAccount = activeAccount,
-                    onOpenWalletSelector = { showWalletSwitcherModal = true },
-                    onOpenGateway = { showGatewaySettings = true },
-                    isPaired = state.pairing.isPaired,
-                    connectionStatus = state.connectionStatus
+                    onOpenNotifications = { selectedHomeTab = 1 },
+                    onOpenProfile = { showGatewaySettings = true },
+                    hasUnreadNotifications = true
                 )
             }
 
-            // 2. Timeline Header (Clean, Minimal, No AI-slop)
+            // 2. Vault / Network Selector Row (Vault TEE Pill + Network Pill)
             item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 2.dp, bottom = 2.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Timeline",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.SansSerif,
-                        color = AstraTextPrimary
-                    )
+                VaultNetworkSelectorRow(
+                    activeAccount = activeAccount,
+                    selectedNetwork = selectedNetwork,
+                    onOpenWalletSelector = { showWalletSwitcherModal = true },
+                    onToggleNetwork = {
+                        selectedNetwork = if (selectedNetwork == "MAINNET") "DEVNET" else "MAINNET"
+                    }
+                )
+            }
 
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(
-                            onClick = { refreshData() },
-                            modifier = Modifier.size(28.dp)
-                        ) {
-                            if (isFeedLoading) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(14.dp),
-                                    color = AstraAccentLime,
-                                    strokeWidth = 1.8.dp
-                                )
-                            } else {
-                                Icon(
-                                    imageVector = Icons.Default.Refresh,
-                                    contentDescription = "Refresh",
-                                    tint = AstraTextMuted,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                            }
-                        }
+            // 3. Total Portfolio Card (with Balance, Sparkline curve & Kirim/Terima/Swap/Lainnya)
+            item {
+                TotalPortfolioCard(
+                    portfolio = livePortfolio,
+                    onKirim = onNavigateToWallet,
+                    onTerima = { showReceiveModal = true },
+                    onSwap = onNavigateToTrade,
+                    onLainnya = { showGatewaySettings = true }
+                )
+            }
 
-                        Spacer(modifier = Modifier.width(4.dp))
+            // 4. Timeline Tabs Bar: [Alpha Radar] [Watchlist] [Telegram] [Airdrop]
+            item {
+                HomeTimelineTabsBar(
+                    selectedTab = selectedHomeTab,
+                    onSelectTab = { selectedHomeTab = it }
+                )
+            }
 
-                        Box(
+            // 5. Dynamic Tab View Content (matching UI Design System Mockup v1.0)
+            when (selectedHomeTab) {
+                0 -> {
+                    // TAB 0: Alpha Radar
+                    item {
+                        Row(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(AstraSurfaceElevated)
-                                .border(0.6.dp, AstraBorder, RoundedCornerShape(6.dp))
-                                .clickable { showChannelManagerDialog = true }
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            val alphaFilters = listOf("Semua", "Token", "Sinyal", "Berita")
+                            alphaFilters.forEach { f ->
+                                val isSelected = selectedAlphaSubFilter == f
+                                val icon = when (f) {
+                                    "Token" -> Icons.Default.ElectricBolt
+                                    "Sinyal" -> Icons.Default.ShowChart
+                                    "Berita" -> Icons.Default.CardGiftcard
+                                    else -> null
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(if (isSelected) AstraAccentLime else AstraSurfaceSecondary)
+                                        .border(0.6.dp, if (isSelected) AstraAccentLime else AstraBorderSubtle, RoundedCornerShape(8.dp))
+                                        .clickable { selectedAlphaSubFilter = f }
+                                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        if (icon != null) {
+                                            Icon(
+                                                imageVector = icon,
+                                                contentDescription = f,
+                                                tint = if (isSelected) Color(0xFF0D0F12) else AstraTextSecondary,
+                                                modifier = Modifier.size(12.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                        }
+                                        Text(
+                                            text = f,
+                                            fontSize = 11.5.sp,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (isSelected) Color(0xFF0D0F12) else AstraTextSecondary
+                                        )
+                                    }
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.weight(1f, fill = false))
+
+                            // Filter [Y] button
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(AstraSurfaceSecondary)
+                                    .border(0.6.dp, AstraBorderSubtle, RoundedCornerShape(8.dp))
+                                    .clickable { showChannelManagerDialog = true }
+                                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                            ) {
                                 Icon(
-                                    imageVector = Icons.Default.Tune,
-                                    contentDescription = "Atur Kanal",
-                                    tint = AstraAccentLime,
-                                    modifier = Modifier.size(12.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = "Kanal (${channels.count { it.isEnabled }})",
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = AstraTextPrimary
+                                    imageVector = Icons.Outlined.FilterList,
+                                    contentDescription = "Filter",
+                                    tint = AstraTextMuted,
+                                    modifier = Modifier.size(14.dp)
                                 )
                             }
                         }
                     }
+
+                    // Card 1: $PENGUIN Token Card (Design System mockup)
+                    if (selectedAlphaSubFilter in listOf("Semua", "Token")) {
+                        item {
+                            TimelineTokenCard(
+                                ticker = "\$PENGUIN",
+                                platform = "Pump.fun",
+                                timeAgo = "1m lalu",
+                                badgePct = "+310.5%",
+                                description = "Bonding curve breakout — liquidity meningkat signifikan. Top holders verified < 15%.",
+                                mcText = "\$64.5K",
+                                liqText = "\$14.2K",
+                                volText = "\$186.4K",
+                                isBookmarked = bookmarkedPostIds.contains("penguin_card"),
+                                onBookmarkToggle = {
+                                    bookmarkedPostIds = if (bookmarkedPostIds.contains("penguin_card")) {
+                                        bookmarkedPostIds - "penguin_card"
+                                    } else {
+                                        bookmarkedPostIds + "penguin_card"
+                                    }
+                                },
+                                onClick = {
+                                    onNavigateToTradeWithToken("PENGUIN", "Penguin Token", "PENGUIN7xYh...pump")
+                                }
+                            )
+                        }
+                    }
+
+                    // Card 2: @solana_gems Telegram Card (Design System mockup)
+                    if (selectedAlphaSubFilter in listOf("Semua", "Sinyal")) {
+                        item {
+                            TimelineTelegramCard(
+                                handle = "@solana_gems",
+                                timeAgo = "5m lalu",
+                                content = "SOLANA GEMS & NFT DROPS pinned trading on solana today. Felt like ETH in early days 🚀",
+                                isBookmarked = bookmarkedPostIds.contains("solana_gems_post"),
+                                onBookmarkToggle = {
+                                    bookmarkedPostIds = if (bookmarkedPostIds.contains("solana_gems_post")) {
+                                        bookmarkedPostIds - "solana_gems_post"
+                                    } else {
+                                        bookmarkedPostIds + "solana_gems_post"
+                                    }
+                                },
+                                onOpenUrl = {
+                                    try {
+                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/solana_gems"))
+                                        context.startActivity(intent)
+                                    } catch (_: Exception) {}
+                                }
+                            )
+                        }
+                    }
+
+                    // Card 3: ForksWiki Airdrop Card (Design System mockup)
+                    if (selectedAlphaSubFilter in listOf("Semua", "Berita")) {
+                        item {
+                            TimelineAirdropCard(
+                                sourceName = "ForksWiki",
+                                timeAgo = "12m lalu",
+                                title = "New Airdrop: \$FORKS",
+                                rewardText = "Reward: \$FORKS",
+                                onClick = { selectedHomeTab = 3 }
+                            )
+                        }
+                    }
+
+                    // Followed Telegram Channel posts (live synchronized)
+                    if (filteredPosts.isNotEmpty()) {
+                        items(
+                            items = filteredPosts,
+                            key = { it.id },
+                            contentType = { "telegram_post" }
+                        ) { post ->
+                            TelegramPostCard(
+                                post = post,
+                                isCopied = copiedCaMap[post.detectedTokenMint] == true,
+                                onCopyCa = { ca ->
+                                    clipboard.setText(AnnotatedString(ca))
+                                    copiedCaMap = copiedCaMap + (ca to true)
+                                    scope.launch {
+                                        delay(2500)
+                                        copiedCaMap = copiedCaMap - ca
+                                    }
+                                },
+                                onQuickBuyClick = { preview ->
+                                    quickBuyToken = preview
+                                },
+                                onOpenTrade = { ca, ticker, name ->
+                                    onNavigateToTradeWithToken(ticker, name, ca)
+                                },
+                                onOpenTelegram = { url ->
+                                    try {
+                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                                        context.startActivity(intent)
+                                    } catch (_: Exception) {}
+                                }
+                            )
+                        }
+                    }
                 }
-            }
 
-            // 3. Minimal Horizontal Channel Filter Chips
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    val isAllSelected = selectedChannelFilter == null
-                    ChannelFilterChip(
-                        label = "Semua",
-                        isSelected = isAllSelected,
-                        onClick = { selectedChannelFilter = null }
-                    )
-
-                    channels.filter { it.isEnabled }.forEach { ch ->
-                        val isSelected = selectedChannelFilter.equals(ch.id, ignoreCase = true)
-                        ChannelFilterChip(
-                            label = ch.username,
-                            avatarUrl = ch.avatarUrl,
-                            isSelected = isSelected,
-                            onClick = { selectedChannelFilter = if (isSelected) null else ch.id }
+                1 -> {
+                    // TAB 1: Watchlist (Phone 2 in mockup)
+                    item {
+                        WatchlistSection(
+                            subFilter = selectedWatchlistSubFilter,
+                            onSubFilterChange = { selectedWatchlistSubFilter = it },
+                            alertEnabledMap = watchlistAlertEnabled,
+                            onToggleAlert = { sym ->
+                                val cur = watchlistAlertEnabled[sym] ?: true
+                                watchlistAlertEnabled = watchlistAlertEnabled + (sym to !cur)
+                            },
+                            onSelectToken = { ticker, name, mint ->
+                                onNavigateToTradeWithToken(ticker, name, mint)
+                            }
                         )
                     }
+                }
 
-                    // Minimal Add Chip (+)
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(AstraSurfaceSecondary)
-                            .border(0.5.dp, AstraBorderSubtle, RoundedCornerShape(8.dp))
-                            .clickable { showChannelManagerDialog = true }
-                            .padding(horizontal = 9.dp, vertical = 6.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = "Add",
-                                tint = AstraAccentLime,
-                                modifier = Modifier.size(11.dp)
-                            )
-                            Spacer(modifier = Modifier.width(3.dp))
-                            Text(
-                                text = "Kanal",
-                                fontSize = 10.5.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = AstraAccentLime
-                            )
-                        }
+                2 -> {
+                    // TAB 2: Telegram Channels (Phone 3 in mockup)
+                    item {
+                        TelegramChannelsSection(
+                            channels = channels,
+                            onToggleChannel = { id, enabled ->
+                                alphaRepo.toggleChannel(id, enabled)
+                            },
+                            onAddChannelClick = { showChannelManagerDialog = true }
+                        )
                     }
                 }
-            }
 
-            // 5. Timeline Alpha Posts
-            if (filteredPosts.isEmpty()) {
-                item {
-                    FintechCard(
-                        backgroundColor = AstraSurfacePrimary,
-                        borderColor = AstraBorder,
-                        contentPadding = 20.dp
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Security,
-                                contentDescription = "Scanning",
-                                tint = AstraTextMuted,
-                                modifier = Modifier.size(32.dp)
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Text(
-                                text = "Menyinkronkan sinyal alpha dari kanal Telegram...",
-                                fontSize = 12.sp,
-                                color = AstraTextMuted,
-                                fontFamily = FontFamily.SansSerif
-                            )
-                        }
+                3 -> {
+                    // TAB 3: Airdrop (Phone 4 in mockup)
+                    item {
+                        AirdropSection(
+                            subFilter = selectedAirdropSubFilter,
+                            onSubFilterChange = { selectedAirdropSubFilter = it },
+                            onCardClick = {}
+                        )
                     }
-                }
-            } else {
-                items(
-                    items = filteredPosts,
-                    key = { it.id },
-                    contentType = { "telegram_post" }
-                ) { post ->
-                    TelegramPostCard(
-                        post = post,
-                        isCopied = copiedCaMap[post.detectedTokenMint] == true,
-                        onCopyCa = { ca ->
-                            clipboard.setText(AnnotatedString(ca))
-                            copiedCaMap = copiedCaMap + (ca to true)
-                            scope.launch {
-                                delay(2500)
-                                copiedCaMap = copiedCaMap - ca
-                            }
-                        },
-                        onQuickBuyClick = { preview ->
-                            quickBuyToken = preview
-                        },
-                        onOpenTrade = { ca, ticker, name ->
-                            onNavigateToTradeWithToken(ticker, name, ca)
-                        },
-                        onOpenTelegram = { url ->
-                            try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                                context.startActivity(intent)
-                            } catch (_: Exception) {}
-                        }
-                    )
                 }
             }
         }
@@ -485,6 +571,17 @@ fun HomeScreen(
                 }
             },
             onDismiss = { showImportWalletModal = false }
+        )
+    }
+
+    // Receive Solana Modal (QR Code & Address)
+    if (showReceiveModal) {
+        ReceiveSolanaModal(
+            walletAddress = walletAddress,
+            onDismiss = { showReceiveModal = false },
+            onCopy = {
+                clipboard.setText(AnnotatedString(walletAddress))
+            }
         )
     }
 }
@@ -1468,17 +1565,15 @@ private fun ChannelManagerDialog(
 }
 
 // ============================================================================
-// Section: Sleek Top Bar (Official ASTRA Logo & Bitget-style Multi-Wallet Selector)
+// Section: UI Design System Mockup v1.0 Composables
 // ============================================================================
 
 @Composable
 fun HomeTopBar(
-    activeAccount: AstraWalletAccount,
-    onOpenWalletSelector: () -> Unit,
-    onOpenGateway: () -> Unit,
-    isPaired: Boolean,
-    connectionStatus: ConnectionStatus,
-    modifier: Modifier = Modifier,
+    onOpenNotifications: () -> Unit,
+    onOpenProfile: () -> Unit,
+    hasUnreadNotifications: Boolean = true,
+    modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier
@@ -1487,139 +1582,1212 @@ fun HomeTopBar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Left: Official ASTRA Logo & Wallet Selector Dropdown directly underneath (Bitget Wallet style)
-        Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            // ASTRA Brand Logo
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.clickable { onOpenGateway() }
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.astra_logo_emblem),
-                    contentDescription = "ASTRA",
-                    modifier = Modifier
-                        .size(24.dp)
-                        .clip(CircleShape),
-                    contentScale = ContentScale.Fit
-                )
-
-                Spacer(modifier = Modifier.width(7.dp))
-
-                Text(
-                    text = "ASTRA",
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.SansSerif,
-                    letterSpacing = 1.sp,
-                    color = AstraTextPrimary
-                )
-            }
-
-            // Wallet Selector Chip (Bitget Wallet style: situated directly beneath ASTRA brand)
-            val shortAddr = if (activeAccount.address.length >= 10) {
-                "${activeAccount.address.take(4)}...${activeAccount.address.takeLast(4)}"
-            } else activeAccount.address
-
-            Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(AstraSurfacePrimary)
-                    .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
-                    .clickable { onOpenWalletSelector() }
-                    .padding(horizontal = 8.dp, vertical = 3.5.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(5.dp)
-                        .clip(CircleShape)
-                        .background(AstraPositive)
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = "${activeAccount.name} ($shortAddr)",
-                    fontSize = 10.5.sp,
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Medium,
-                    color = AstraTextPrimary
-                )
-                Spacer(modifier = Modifier.width(3.dp))
-                Icon(
-                    imageVector = Icons.Default.KeyboardArrowDown,
-                    contentDescription = "Switch Wallet",
-                    tint = AstraTextMuted,
-                    modifier = Modifier.size(13.dp)
-                )
-            }
-        }
-
-        // Right: Network Indicator & Profile
+        // Left: Emblem logo + "ASTRA"
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.clickable { onOpenProfile() }
         ) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(AstraSurfacePrimary)
-                    .border(0.8.dp, AstraBorder, RoundedCornerShape(6.dp))
-                    .padding(horizontal = 7.dp, vertical = 4.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = "MAINNET",
-                        fontSize = 9.5.sp,
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.SemiBold,
-                        color = AstraTextSecondary
-                    )
-                    Spacer(modifier = Modifier.width(2.dp))
-                    Icon(
-                        imageVector = Icons.Default.KeyboardArrowDown,
-                        contentDescription = "Network",
-                        tint = AstraTextMuted,
-                        modifier = Modifier.size(10.dp)
-                    )
-                }
-            }
-
-            Box(
+            Image(
+                painter = painterResource(R.drawable.astra_logo_emblem),
+                contentDescription = "ASTRA",
                 modifier = Modifier
                     .size(28.dp)
+                    .clip(CircleShape),
+                contentScale = ContentScale.Fit
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "ASTRA",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.SansSerif,
+                letterSpacing = 1.2.sp,
+                color = AstraTextPrimary
+            )
+        }
+
+        // Right: Notification Bell with unread dot + Profile Avatar
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            // Bell with green dot
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
                     .clip(CircleShape)
                     .background(AstraSurfacePrimary)
-                    .border(0.8.dp, AstraBorder, CircleShape),
+                    .border(0.8.dp, AstraBorder, CircleShape)
+                    .clickable { onOpenNotifications() },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Notifications,
                     contentDescription = "Notifications",
-                    tint = AstraTextSecondary,
-                    modifier = Modifier.size(14.dp)
+                    tint = AstraTextPrimary,
+                    modifier = Modifier.size(18.dp)
                 )
+                if (hasUnreadNotifications) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(top = 7.dp, end = 7.dp)
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(AstraAccentLime)
+                    )
+                }
             }
 
+            // Profile Avatar
             Box(
                 modifier = Modifier
-                    .size(28.dp)
+                    .size(36.dp)
                     .clip(CircleShape)
                     .background(AstraSurfacePrimary)
                     .border(0.8.dp, AstraBorder, CircleShape)
-                    .clickable { onOpenGateway() },
+                    .clickable { onOpenProfile() },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.Shield,
-                    contentDescription = "Security Gateway",
-                    tint = if (isPaired) AstraPositive else AstraTextSecondary,
-                    modifier = Modifier.size(14.dp)
+                    imageVector = Icons.Outlined.Person,
+                    contentDescription = "Profile",
+                    tint = AstraTextPrimary,
+                    modifier = Modifier.size(19.dp)
                 )
             }
         }
     }
 }
+
+@Composable
+fun VaultNetworkSelectorRow(
+    activeAccount: AstraWalletAccount,
+    selectedNetwork: String,
+    onOpenWalletSelector: () -> Unit,
+    onToggleNetwork: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shortAddr = if (activeAccount.address.length >= 10) {
+        "${activeAccount.address.take(4)}...${activeAccount.address.takeLast(4)}"
+    } else activeAccount.address
+
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Left: ● Vault (TEE)  8bKv...BoRg  ⌵
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(14.dp))
+                .background(AstraSurfacePrimary)
+                .border(0.8.dp, AstraBorder, RoundedCornerShape(14.dp))
+                .clickable { onOpenWalletSelector() }
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(AstraPositive)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = "Vault (TEE)",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Normal,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextSecondary
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = shortAddr,
+                fontSize = 11.sp,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Medium,
+                color = AstraTextPrimary
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = "Select Vault",
+                tint = AstraTextMuted,
+                modifier = Modifier.size(14.dp)
+            )
+        }
+
+        // Right: MAINNET ⌵
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(14.dp))
+                .background(AstraSurfacePrimary)
+                .border(0.8.dp, AstraBorder, RoundedCornerShape(14.dp))
+                .clickable { onToggleNetwork() }
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = selectedNetwork,
+                fontSize = 10.5.sp,
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.SemiBold,
+                color = AstraTextPrimary
+            )
+            Spacer(modifier = Modifier.width(3.dp))
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = "Select Network",
+                tint = AstraTextMuted,
+                modifier = Modifier.size(13.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun TotalPortfolioCard(
+    portfolio: LiveWalletPortfolio?,
+    onKirim: () -> Unit,
+    onTerima: () -> Unit,
+    onSwap: () -> Unit,
+    onLainnya: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val totalUsd = portfolio?.let { String.format(Locale.US, "$%,.2f", it.totalUsd) } ?: "$2,450.80"
+    val changeText = "+ $189.40 (+8.42%) 24h"
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(AstraSurfacePrimary)
+            .border(0.8.dp, AstraBorder, RoundedCornerShape(14.dp))
+            .padding(16.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // Top Section: Info + Sparkline
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(
+                        text = "Total Portfolio",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Normal,
+                        fontFamily = FontFamily.SansSerif,
+                        color = AstraTextSecondary
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = totalUsd,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.SansSerif,
+                        color = AstraTextPrimary
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = changeText,
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = FontFamily.Monospace,
+                        color = AstraPositive
+                    )
+                }
+
+                // Mini Neon Lime Sparkline
+                MiniSparkline(
+                    modifier = Modifier
+                        .width(105.dp)
+                        .height(44.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Action Buttons Row: [Kirim] [Terima] [Swap] [Lainnya]
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                QuickHomeActionTile(
+                    label = "Kirim",
+                    icon = Icons.Outlined.ArrowOutward,
+                    onClick = onKirim,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickHomeActionTile(
+                    label = "Terima",
+                    icon = Icons.Outlined.ArrowDownward,
+                    onClick = onTerima,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickHomeActionTile(
+                    label = "Swap",
+                    icon = Icons.Outlined.SwapHoriz,
+                    onClick = onSwap,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickHomeActionTile(
+                    label = "Lainnya",
+                    icon = Icons.Outlined.GridView,
+                    onClick = onLainnya,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun QuickHomeActionTile(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color(0xFF181F25))
+            .border(0.8.dp, AstraBorderSubtle, RoundedCornerShape(10.dp))
+            .clickable { onClick() }
+            .padding(vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = AstraAccentLime,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = label,
+                fontSize = 10.5.sp,
+                fontWeight = FontWeight.Medium,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextPrimary
+            )
+        }
+    }
+}
+
+@Composable
+fun MiniSparkline(
+    modifier: Modifier = Modifier,
+    lineColor: Color = AstraAccentLime
+) {
+    Canvas(modifier = modifier) {
+        val width = size.width
+        val height = size.height
+
+        val points = listOf(
+            0.0f to 0.75f,
+            0.15f to 0.70f,
+            0.30f to 0.85f,
+            0.45f to 0.60f,
+            0.60f to 0.40f,
+            0.75f to 0.50f,
+            0.88f to 0.25f,
+            1.0f to 0.15f
+        )
+
+        val strokePath = Path().apply {
+            points.forEachIndexed { i, (px, py) ->
+                val x = px * width
+                val y = py * height
+                if (i == 0) moveTo(x, y) else lineTo(x, y)
+            }
+        }
+
+        val fillPath = Path().apply {
+            addPath(strokePath)
+            lineTo(width, height)
+            lineTo(0f, height)
+            close()
+        }
+
+        drawPath(
+            path = fillPath,
+            brush = Brush.verticalGradient(
+                colors = listOf(lineColor.copy(alpha = 0.35f), Color.Transparent),
+                startY = 0f,
+                endY = height
+            )
+        )
+
+        drawPath(
+            path = strokePath,
+            color = lineColor,
+            style = Stroke(width = 2.2.dp.toPx())
+        )
+    }
+}
+
+@Composable
+fun HomeTimelineTabsBar(
+    selectedTab: Int,
+    onSelectTab: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val tabs = listOf("Alpha Radar", "Watchlist", "Telegram", "Airdrop")
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp, bottom = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        tabs.forEachIndexed { index, title ->
+            val isSelected = selectedTab == index
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .clickable { onSelectTab(index) }
+                    .padding(vertical = 4.dp, horizontal = 4.dp)
+            ) {
+                Text(
+                    text = title,
+                    fontSize = 14.5.sp,
+                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    fontFamily = FontFamily.SansSerif,
+                    color = if (isSelected) AstraTextPrimary else AstraTextMuted
+                )
+                Spacer(modifier = Modifier.height(5.dp))
+                Box(
+                    modifier = Modifier
+                        .height(2.5.dp)
+                        .width(if (isSelected) 36.dp else 0.dp)
+                        .background(if (isSelected) AstraAccentLime else Color.Transparent, RoundedCornerShape(2.dp))
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun TimelineTokenCard(
+    ticker: String,
+    platform: String,
+    timeAgo: String,
+    badgePct: String,
+    description: String,
+    mcText: String,
+    liqText: String,
+    volText: String,
+    isBookmarked: Boolean,
+    onBookmarkToggle: () -> Unit,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(AstraSurfacePrimary)
+            .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
+            .clickable { onClick() }
+            .padding(14.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF222B38)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(text = "🐧", fontSize = 18.sp)
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Column {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = ticker,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.SansSerif,
+                                color = AstraTextPrimary
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = "•",
+                                fontSize = 11.sp,
+                                color = AstraTextMuted
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = "$platform • $timeAgo",
+                                fontSize = 11.sp,
+                                fontFamily = FontFamily.SansSerif,
+                                color = AstraTextMuted
+                            )
+                        }
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Color(0xFF1B382B))
+                        .border(0.6.dp, AstraPositive.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 7.dp, vertical = 3.dp)
+                ) {
+                    Text(
+                        text = badgePct,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FontFamily.Monospace,
+                        color = AstraPositive
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = description,
+                fontSize = 12.5.sp,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextPrimary,
+                lineHeight = 17.sp
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text("MC", fontSize = 9.sp, color = AstraTextMuted, fontFamily = FontFamily.Monospace)
+                        Text(mcText, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AstraTextPrimary, fontFamily = FontFamily.Monospace)
+                    }
+                    Column {
+                        Text("LIQ", fontSize = 9.sp, color = AstraTextMuted, fontFamily = FontFamily.Monospace)
+                        Text(liqText, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AstraTextPrimary, fontFamily = FontFamily.Monospace)
+                    }
+                    Column {
+                        Text("VOL 24h", fontSize = 9.sp, color = AstraTextMuted, fontFamily = FontFamily.Monospace)
+                        Text(volText, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AstraTextPrimary, fontFamily = FontFamily.Monospace)
+                    }
+                }
+
+                IconButton(
+                    onClick = onBookmarkToggle,
+                    modifier = Modifier.size(28.dp)
+                ) {
+                    Icon(
+                        imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription = "Bookmark",
+                        tint = if (isBookmarked) AstraAccentLime else AstraTextMuted,
+                        modifier = Modifier.size(17.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TimelineTelegramCard(
+    handle: String,
+    timeAgo: String,
+    content: String,
+    isBookmarked: Boolean,
+    onBookmarkToggle: () -> Unit,
+    onOpenUrl: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(AstraSurfacePrimary)
+            .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
+            .clickable { onOpenUrl() }
+            .padding(14.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF229ED9)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Send,
+                            contentDescription = "Telegram",
+                            tint = Color.White,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Column {
+                        Text(
+                            text = handle,
+                            fontSize = 13.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.SansSerif,
+                            color = AstraTextPrimary
+                        )
+                        Text(
+                            text = "Telegram • $timeAgo",
+                            fontSize = 10.5.sp,
+                            color = AstraTextMuted
+                        )
+                    }
+                }
+
+                IconButton(
+                    onClick = onOpenUrl,
+                    modifier = Modifier.size(28.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.OpenInNew,
+                        contentDescription = "Open",
+                        tint = AstraTextMuted,
+                        modifier = Modifier.size(15.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = content,
+                fontSize = 12.5.sp,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextPrimary,
+                lineHeight = 17.sp
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(
+                    onClick = onBookmarkToggle,
+                    modifier = Modifier.size(26.dp)
+                ) {
+                    Icon(
+                        imageVector = if (isBookmarked) Icons.Default.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription = "Bookmark",
+                        tint = if (isBookmarked) AstraAccentLime else AstraTextMuted,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TimelineAirdropCard(
+    sourceName: String,
+    timeAgo: String,
+    title: String,
+    rewardText: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(AstraSurfacePrimary)
+            .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
+            .clickable { onClick() }
+            .padding(14.dp)
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF1B382B)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.CardGiftcard,
+                            contentDescription = "Airdrop",
+                            tint = AstraAccentLime,
+                            modifier = Modifier.size(17.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Column {
+                        Text(
+                            text = sourceName,
+                            fontSize = 13.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.SansSerif,
+                            color = AstraTextPrimary
+                        )
+                        Text(
+                            text = "Airdrop • $timeAgo",
+                            fontSize = 10.5.sp,
+                            color = AstraTextMuted
+                        )
+                    }
+                }
+
+                Icon(
+                    imageVector = Icons.Default.ChevronRight,
+                    contentDescription = "Detail",
+                    tint = AstraTextMuted,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = title,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextPrimary
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color(0xFF181F25))
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    text = "🏷 $rewardText",
+                    fontSize = 11.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Medium,
+                    color = AstraAccentLime
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun WatchlistSection(
+    subFilter: String,
+    onSubFilterChange: (String) -> Unit,
+    alertEnabledMap: Map<String, Boolean>,
+    onToggleAlert: (String) -> Unit,
+    onSelectToken: (ticker: String, name: String, mint: String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        // Watchlist Header: Title + (+) Add + (⋮) Menu
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Watchlist",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextPrimary
+            )
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = {}, modifier = Modifier.size(30.dp)) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Add to watchlist",
+                        tint = AstraTextPrimary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+                IconButton(onClick = {}, modifier = Modifier.size(30.dp)) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = "Options",
+                        tint = AstraTextMuted,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+
+        // Sub-filter Chips: [Token] [Wallet] [Kanal]
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf("Token", "Wallet", "Kanal").forEach { tab ->
+                val isSelected = subFilter == tab
+                val bgColor = if (isSelected) AstraAccentLime else AstraSurfaceSecondary
+                val textColor = if (isSelected) Color(0xFF0D0F12) else AstraTextSecondary
+
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(bgColor)
+                        .border(0.6.dp, if (isSelected) AstraAccentLime else AstraBorderSubtle, RoundedCornerShape(8.dp))
+                        .clickable { onSubFilterChange(tab) }
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        text = tab,
+                        fontSize = 11.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = textColor
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        // Watchlist Token List
+        val tokens = listOf(
+            WatchlistTokenItem("BONK", "Bonk", "$0.00002341", "+14.80%", true, "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "🐕"),
+            WatchlistTokenItem("WIF", "dogwifhat", "$1.23", "-2.40%", false, "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", "🐶"),
+            WatchlistTokenItem("POPCAT", "Popcat", "$0.9794", "+6.20%", true, "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr", "🐱"),
+            WatchlistTokenItem("MEW", "cat in a dogs world", "$0.0842", "+9.70%", true, "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5", "🐈")
+        )
+
+        tokens.forEach { item ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AstraSurfacePrimary)
+                    .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
+                    .clickable { onSelectToken(item.symbol, item.name, item.mint) }
+                    .padding(horizontal = 14.dp, vertical = 12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF1E242C)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(text = item.emoji, fontSize = 16.sp)
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = item.symbol,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.SansSerif,
+                                color = AstraTextPrimary
+                            )
+                            Text(
+                                text = item.name,
+                                fontSize = 11.sp,
+                                color = AstraTextMuted
+                            )
+                        }
+                    }
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(
+                                text = item.price,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                fontFamily = FontFamily.Monospace,
+                                color = AstraTextPrimary
+                            )
+                            Text(
+                                text = item.change,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium,
+                                fontFamily = FontFamily.Monospace,
+                                color = if (item.isPositive) AstraPositive else AstraNegative
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        IconButton(
+                            onClick = { onToggleAlert(item.symbol) },
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            val isAlertActive = alertEnabledMap[item.symbol] ?: true
+                            Icon(
+                                imageVector = if (isAlertActive) Icons.Filled.NotificationsActive else Icons.Outlined.Notifications,
+                                contentDescription = "Alert",
+                                tint = if (isAlertActive) AstraAccentLime else AstraTextMuted,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+data class WatchlistTokenItem(
+    val symbol: String,
+    val name: String,
+    val price: String,
+    val change: String,
+    val isPositive: Boolean,
+    val mint: String,
+    val emoji: String
+)
+
+@Composable
+fun TelegramChannelsSection(
+    channels: List<TelegramWatchlistChannel>,
+    onToggleChannel: (id: String, enabled: Boolean) -> Unit,
+    onAddChannelClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        // Header
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Telegram",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = FontFamily.SansSerif,
+                color = AstraTextPrimary
+            )
+
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(AstraSurfaceSecondary)
+                    .border(0.6.dp, AstraBorderSubtle, RoundedCornerShape(8.dp))
+                    .clickable { onAddChannelClick() }
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Tambah",
+                        tint = AstraAccentLime,
+                        modifier = Modifier.size(13.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = "Tambah",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = AstraAccentLime
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(2.dp))
+
+        val displayChannels = if (channels.isNotEmpty()) channels else listOf(
+            TelegramWatchlistChannel("solana_gems", "@solana_gems", "@solana_gems", "12.4K member", isEnabled = true),
+            TelegramWatchlistChannel("pumpfunofficial", "@pumpfunofficial", "@pumpfunofficial", "56.8K member", isEnabled = true),
+            TelegramWatchlistChannel("airdropsol", "@airdropsol", "@airdropsol", "18.1K member", isEnabled = true),
+            TelegramWatchlistChannel("raydium", "@raydium", "@raydium", "42.6K member", isEnabled = false)
+        )
+
+        displayChannels.forEach { ch ->
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AstraSurfacePrimary)
+                    .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 14.dp, vertical = 12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(Color(0xFF229ED9)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Send,
+                                contentDescription = ch.username,
+                                tint = Color.White,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = ch.username,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.SansSerif,
+                                color = AstraTextPrimary
+                            )
+                            Text(
+                                text = ch.description?.ifBlank { "Telegram Alpha Channel" } ?: "Telegram Alpha Channel",
+                                fontSize = 11.sp,
+                                color = AstraTextMuted
+                            )
+                        }
+                    }
+
+                    Switch(
+                        checked = ch.isEnabled,
+                        onCheckedChange = { isChecked ->
+                            onToggleChannel(ch.id, isChecked)
+                        },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color(0xFF0D0F12),
+                            checkedTrackColor = AstraAccentLime,
+                            uncheckedThumbColor = AstraTextMuted,
+                            uncheckedTrackColor = AstraSurfaceElevated
+                        )
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun AirdropSection(
+    subFilter: String,
+    onSubFilterChange: (String) -> Unit,
+    onCardClick: (name: String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        // Header
+        Text(
+            text = "Airdrop",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.SansSerif,
+            color = AstraTextPrimary
+        )
+
+        // Filter chips: [Semua] [Aktif] [Segera] [Selesai]
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf("Semua", "Aktif", "Segera", "Selesai").forEach { tab ->
+                val isSelected = subFilter == tab
+                val bgColor = if (isSelected) AstraAccentLime else AstraSurfaceSecondary
+                val textColor = if (isSelected) Color(0xFF0D0F12) else AstraTextSecondary
+
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(bgColor)
+                        .border(0.6.dp, if (isSelected) AstraAccentLime else AstraBorderSubtle, RoundedCornerShape(8.dp))
+                        .clickable { onSubFilterChange(tab) }
+                        .padding(horizontal = 14.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        text = tab,
+                        fontSize = 11.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        color = textColor
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        val allAirdrops = listOf(
+            AirdropItem("\$PORKS", "ForksWiki", "Aktif", "\$FORKS", "Solana", "TBA", "Aktif"),
+            AirdropItem("Grass Network", "AI Data Layer", "Segera", "\$GRASS", "Solana", "Q1 2026", "Segera"),
+            AirdropItem("Jupiter Phase 2", "JUP Governance", "Aktif", "\$JUP", "Solana", "Jan 2026", "Aktif"),
+            AirdropItem("Kamino Finance", "Season 3 Lending", "Segera", "\$KMNO", "Solana", "TBA", "Segera"),
+            AirdropItem("Magic Eden", "NFT & Cross-chain", "Selesai", "\$ME", "Cross-chain", "Distributed", "Selesai")
+        )
+
+        val filteredAirdrops = remember(subFilter) {
+            if (subFilter == "Semua") allAirdrops else allAirdrops.filter { it.status == subFilter }
+        }
+
+        filteredAirdrops.forEach { item ->
+            val badgeBg = when (item.status) {
+                "Aktif" -> Color(0xFF163322)
+                "Segera" -> Color(0xFF332916)
+                else -> Color(0xFF222730)
+            }
+            val badgeColor = when (item.status) {
+                "Aktif" -> AstraPositive
+                "Segera" -> AstraWarning
+                else -> AstraTextMuted
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(AstraSurfacePrimary)
+                    .border(0.8.dp, AstraBorder, RoundedCornerShape(12.dp))
+                    .clickable { onCardClick(item.name) }
+                    .padding(14.dp)
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(36.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFF1B382B)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.CardGiftcard,
+                                    contentDescription = item.name,
+                                    tint = AstraAccentLime,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column {
+                                Text(
+                                    text = item.name,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    fontFamily = FontFamily.SansSerif,
+                                    color = AstraTextPrimary
+                                )
+                                Text(
+                                    text = item.source,
+                                    fontSize = 11.sp,
+                                    color = AstraTextMuted
+                                )
+                            }
+                        }
+
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(badgeBg)
+                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                        ) {
+                            Text(
+                                text = item.status,
+                                fontSize = 10.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = badgeColor
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    HorizontalDivider(thickness = 0.6.dp, color = AstraBorderSubtle)
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Reward", fontSize = 11.sp, color = AstraTextMuted)
+                        Text(item.reward, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = AstraTextPrimary, fontFamily = FontFamily.Monospace)
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Jaringan", fontSize = 11.sp, color = AstraTextMuted)
+                        Text(item.network, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = AstraTextPrimary)
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text("Estimasi", fontSize = 11.sp, color = AstraTextMuted)
+                        Text(item.estimate, fontSize = 11.sp, color = AstraTextSecondary)
+                    }
+                }
+            }
+        }
+    }
+}
+
+data class AirdropItem(
+    val name: String,
+    val source: String,
+    val status: String,
+    val reward: String,
+    val network: String,
+    val estimate: String,
+    val filterTag: String
+)
 
 // ============================================================================
 // Section: Bitget-Style Multi-Wallet Switcher Dialog

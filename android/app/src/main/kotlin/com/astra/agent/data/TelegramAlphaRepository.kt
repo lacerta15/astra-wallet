@@ -123,8 +123,14 @@ class TelegramAlphaRepository private constructor(context: Context) {
             } catch (_: Exception) {}
         }
 
-        if (list.isEmpty()) {
-            list.addAll(getDefaultChannels())
+        if (list.isEmpty() || !list.any { it.id.equals("solana_gems", ignoreCase = true) }) {
+            val defaults = getDefaultChannels()
+            val existingIds = list.map { it.id.lowercase(Locale.ROOT) }.toSet()
+            defaults.forEach { d ->
+                if (!existingIds.contains(d.id.lowercase(Locale.ROOT))) {
+                    list.add(d)
+                }
+            }
             saveChannels(list)
         }
         _channelsFlow.value = list
@@ -683,6 +689,101 @@ class TelegramAlphaRepository private constructor(context: Context) {
                     )
                 )
             )
+            "solana_gems" -> listOf(
+                TelegramAlphaPost(
+                    id = "solana_gems_1",
+                    channelId = channel.id,
+                    channelTitle = channel.title,
+                    channelUsername = "@solana_gems",
+                    channelCategory = "MEME ALPHA",
+                    channelAvatarUrl = "https://cdn4.telesco.pe/file/O05kBq6Bry0p5AosOicHIxcXzRn9liW1Zt5sRSx2JyZ_oJkPorOO7lEVr7Wi42wd31ejNKldpzzMAcaUB3UL-c1HRyw0sYxjlbEk8xKSD9ipjVB0UUxUedfnEdAkttKuYRNpdM2hBZY5Mi8iAK343mySsZGz2J_bayf2Bw4r7SuxD7iwEbH0hNbcR50YUnqiSAlt1SXVCgv4a_ezJpoA4o0vrZbz7G3Lfi7lmFTAPubufgTR5uM-6hD5FxmM0Cb2OG21d613niKEqLLKZ3Gt_GCjwX6W3o_0oSnwmvXr6D1lqzi7efv3qK90B89NhnFRToXxDfv6YemzPIyg-G1c1A.jpg",
+                    timeText = "5m lalu",
+                    timestamp = now - 300_000L,
+                    content = "SOLANA GEMS & NFT DROPS pinned trading on solana today. Felt like ETH in early days 🚀",
+                    views = "12.4K",
+                    postLink = "https://t.me/solana_gems",
+                    tokenPreview = null
+                )
+            )
+            "pumpfunofficial" -> listOf(
+                TelegramAlphaPost(
+                    id = "penguin_pump",
+                    channelId = channel.id,
+                    channelTitle = "Pump.fun Official",
+                    channelUsername = "@pumpfunofficial",
+                    channelCategory = "PUMP.FUN ALERT",
+                    channelAvatarUrl = channelAvatar,
+                    timeText = "1m lalu",
+                    timestamp = now - 60_000L,
+                    content = "Bonding curve breakout — liquidity meningkat signifikan. Top holders verified < 15%.",
+                    detectedTokenMint = "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+                    detectedTicker = "PENGUIN",
+                    detectedName = "Pudgy Penguins",
+                    mcapUsd = "$64.5K",
+                    priceChange5m = "+310.5%",
+                    priceUsd = "$0.0000645",
+                    rugScore = 95,
+                    isRugSafe = true,
+                    views = "56.8K",
+                    postLink = "https://t.me/pumpfunofficial",
+                    tokenPreview = TokenPreviewData(
+                        mint = "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+                        symbol = "PENGUIN",
+                        name = "Pudgy Penguins",
+                        priceUsd = 0.0000645,
+                        priceFormatted = "$0.0000645",
+                        mcapUsd = 64500.0,
+                        mcapFormatted = "$64.5K",
+                        liquidityUsd = 14200.0,
+                        liquidityFormatted = "$14.2K",
+                        volume24hUsd = 186400.0,
+                        volumeFormatted = "$186.4K",
+                        priceChange5m = 310.5,
+                        priceChange1h = 420.0,
+                        priceChange24h = 310.5,
+                        dexId = "pumpfun",
+                        dexLabel = "Pump.fun",
+                        imageUrl = "https://dd.dexscreener.com/ds-data/tokens/solana/2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv.png",
+                        rugScore = 95,
+                        isMintRevoked = true,
+                        isFreezeRevoked = true,
+                        isLpBurned = true,
+                        auditStatusText = "Pump.fun Curve • Top 10 < 15%"
+                    )
+                )
+            )
+            "airdropsol" -> listOf(
+                TelegramAlphaPost(
+                    id = "forkswiki_airdrop",
+                    channelId = channel.id,
+                    channelTitle = "ForksWiki",
+                    channelUsername = "@airdropsol",
+                    channelCategory = "AIRDROP & EARLY",
+                    channelAvatarUrl = channelAvatar,
+                    timeText = "12m lalu",
+                    timestamp = now - 720_000L,
+                    content = "New Airdrop: \$FORKS\nReward: \$FORKS • Complete social tasks and wallet verification to qualify for the genesis allocation.",
+                    views = "18.1K",
+                    postLink = "https://t.me/airdropsol",
+                    tokenPreview = null
+                )
+            )
+            "raydium" -> listOf(
+                TelegramAlphaPost(
+                    id = "raydium_cpmm",
+                    channelId = channel.id,
+                    channelTitle = "Raydium Protocol",
+                    channelUsername = "@raydium",
+                    channelCategory = "DEFI ECOSYSTEM",
+                    channelAvatarUrl = "https://dd.dexscreener.com/ds-data/tokens/solana/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R.png",
+                    timeText = "35m lalu",
+                    timestamp = now - 2_100_000L,
+                    content = "Raydium CPMM migration live for 14 new Solana liquidity pools. Zero lockup fees & verified LP token burn status.",
+                    views = "42.6K",
+                    postLink = "https://t.me/raydium",
+                    tokenPreview = null
+                )
+            )
             "airdropfind" -> listOf(
                 TelegramAlphaPost(
                     id = "airdrop_1",
@@ -753,33 +854,43 @@ class TelegramAlphaRepository private constructor(context: Context) {
 
     private fun getDefaultChannels(): List<TelegramWatchlistChannel> = listOf(
         TelegramWatchlistChannel(
-            id = "eveesL",
-            title = "Evee’s L",
-            username = "@eveesL",
+            id = "solana_gems",
+            title = "Solana Gems",
+            username = "@solana_gems",
             category = "MEME ALPHA",
-            avatarUrl = getKnownChannelAvatar("eveesL"),
-            description = "High probability trench calls & fast breakout tokens",
+            avatarUrl = getKnownChannelAvatar("solana_gems"),
+            description = "12.4K member • Solana gems & NFT drops",
             isEnabled = true,
             isDefault = true
         ),
         TelegramWatchlistChannel(
-            id = "pumpfunnevadie",
-            title = "Pumpfun Ultimate Alert",
-            username = "@pumpfunnevadie",
+            id = "pumpfunofficial",
+            title = "Pump.fun Official",
+            username = "@pumpfunofficial",
             category = "PUMP.FUN ALERT",
             avatarUrl = getKnownChannelAvatar("pumpfunnevadie"),
-            description = "Track early, catch safe — from 2x to 1000x on Pump.fun",
+            description = "56.8K member • Bonding curve breakouts",
             isEnabled = true,
             isDefault = true
         ),
         TelegramWatchlistChannel(
-            id = "airdropfind",
-            title = "Airdrop Find",
-            username = "@airdropfind",
+            id = "airdropsol",
+            title = "Solana Airdrops",
+            username = "@airdropsol",
             category = "AIRDROP & EARLY",
             avatarUrl = getKnownChannelAvatar("airdropfind"),
-            description = "Solana ecosystem airdrops, testnets & early project updates",
+            description = "18.1K member • Verified snapshots & quests",
             isEnabled = true,
+            isDefault = true
+        ),
+        TelegramWatchlistChannel(
+            id = "raydium",
+            title = "Raydium",
+            username = "@raydium",
+            category = "DEFI ECOSYSTEM",
+            avatarUrl = "https://dd.dexscreener.com/ds-data/tokens/solana/4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R.png",
+            description = "42.6K member • Pool launches & CPMM liquidity",
+            isEnabled = false,
             isDefault = true
         )
     )
