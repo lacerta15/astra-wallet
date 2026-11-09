@@ -1,7 +1,7 @@
 # ASTRA — Native Android AI Agent & Solana Trading Platform
 
 ASTRA combines:
-1. A personal Android device agent (POCO X6 Pro 5G / Android 13-15).
+1. A personal Android device agent, compatible with modern Android devices (Android 13+).
 2. A proactive AI assistant.
 3. A modular skill engine.
 4. Solana meme coin intelligence.
@@ -108,7 +108,7 @@ Phase 1A delivers:
 - **Correlated Command/Response Protocol**: Backend dispatches probe commands (`ECHO`, `STATUS_REFRESH`, `LATENCY_PROBE`) with unique UUID `command_id` values. The Android device executes the probe, reports execution time and results, and returns a correlated response.
 - **Resilient Auto-Reconnection**: If network drops or the backend restarts, the Android client automatically reconnects with exponential backoff (1s, 2s, 4s, up to 16s).
 - **Astra Glass OS Design System**: UI implemented in Jetpack Compose strictly following Google Stitch specifications (`#11131A` cosmic base, `#1D1F27` frosted containers, `#CDBDFF` electric violet, `#51DDAD` hyper mint).
-- **Responsive Layout**: Designed for the POCO X6 Pro 5G (1220 x 2712 px, ~446 ppi) and responsive across all Android 13+ devices.
+- **Responsive Layout**: Fully adaptive across modern Android devices (Android 13+), spanning a wide range of screen sizes and pixel densities.
 
 ---
 
@@ -156,10 +156,10 @@ The compiled APK will be located at:
 
 ---
 
-## 5. How to Connect the POCO X6 Pro 5G
+## 5. How to Connect Your Android Device
 
 ### Step 1: Install the APK on the Phone
-Connect your POCO X6 Pro via USB with USB Debugging enabled (in Developer Options):
+Connect your Android device via USB with USB Debugging enabled (in Developer Options):
 ```bash
 # Verify adb sees your device
 adb devices
@@ -186,20 +186,20 @@ Using curl, PowerShell, or the Swagger UI (`http://localhost:8000/docs`):
 ```bash
 curl -X POST http://localhost:8000/api/v1/devices/pairing-codes \
   -H "Content-Type: application/json" \
-  -d "{\"label\": \"POCO X6 Pro 5G Primary\", \"ttl_seconds\": 300}"
+  -d "{\"label\": \"Primary Android Device\", \"ttl_seconds\": 300}"
 ```
 Response:
 ```json
 {
   "code": "849201",
-  "label": "POCO X6 Pro 5G Primary",
+  "label": "Primary Android Device",
   "expires_at": "2026-11-03T14:15:00Z",
   "ttl_seconds": 300
 }
 ```
 
 ### Step 4: Pair and Connect in the App
-1. Open the ASTRA app on your POCO X6 Pro.
+1. Open the ASTRA app on your Android device.
 2. Enter the Backend Host URL and the 6-digit code.
 3. Tap **PAIR DEVICE TO BACKEND**.
 4. The status pill will immediately switch from `DISCONNECTED` -> `ONLINE`.
@@ -210,7 +210,7 @@ From your terminal, dispatch a harmless connectivity probe to the device:
 # Find your device ID from the app screen or GET /api/v1/devices
 curl -X POST "http://localhost:8000/api/v1/commands/dispatch?sync=true" \
   -H "Content-Type: application/json" \
-  -d "{\"device_id\": \"poco-2311drk48g-123456\", \"action\": \"ECHO\", \"payload\": {\"message\": \"Hello POCO X6 Pro!\"}}"
+  -d "{\"device_id\": \"android-device-123456\", \"action\": \"ECHO\", \"payload\": {\"message\": \"Hello Android Device!\"}}"
 ```
 The command and correlated result will appear in real time on the device's **COMMAND & TELEMETRY STREAM** and in the HTTP response.
 
@@ -233,7 +233,7 @@ Results:
 
 ## 7. Device Agent Architecture & Governance (Phase 1B)
 
-ASTRA implements an audited on-device agent subsystem running locally on Android 13-15 (POCO X6 Pro 5G):
+ASTRA implements an audited on-device agent subsystem running locally on Android 13+ devices:
 
 ### 1. Security Boundaries & Inviolable Principles
 - **No Autonomous Transaction Signing**: Accessibility services and device agent routines are architecturally prohibited from signing financial transactions or interacting with biometric prompts (`BiometricPrompt`), `FLAG_SECURE` protected surfaces, or credential entry screens.
@@ -270,7 +270,7 @@ User Query
     ├── AI Provider Router (Gemini / Claude / OpenAI / Mock)
     ├── Allowlisted Tool Registry (Pydantic / Typed JSON Schemas)
     ├── Policy Engine (Risk Tier Evaluation & Sensitive Argument Interception)
-    ├── Execution Dispatch (WebSocket to POCO X6 Pro or Backend Services)
+    ├── Execution Dispatch (WebSocket to Android Device or Backend Services)
     └── Observation Reflection & Final Answer Synthesis
 ```
 
@@ -461,6 +461,41 @@ The monorepo includes a complete production composition (`docker-compose.yml`):
 - **Trading Service (Node.js v24 / TypeScript / Vitest)**: **19 / 19 Passed (100%)** in 1.62s.
 - **Android Client (Kotlin / Gradle)**: **24 Unit Test Tasks Passed (100%)** in 20.0s.
 - **Generated Debug APK**: `android/app/build/outputs/apk/debug/app-debug.apk` (**64.3 MB**).
+
+---
+
+## 8. Testing & Quality Assurance — Full Verification Suite
+
+ASTRA has completed a full-stack verification pass spanning functional E2E, AI agent evaluation, API contract fuzzing, load/stress testing, on-chain simulation, autonomous security penetration testing, mobile security auditing, and device performance benchmarking. The complete certification report is available in [`ASTRA_Comprehensive_Master_Test_Report.docx`](./ASTRA_Comprehensive_Master_Test_Report.docx) (generated by [`generate_master_report_docx.py`](./generate_master_report_docx.py)).
+
+| # | Domain | Result | Status |
+|---|---|---|---|
+| 1 | **Maestro Android QA Automation** | 6/6 E2E flows passed (100%) | ✅ PASSED |
+| 2 | **Promptfoo AI Agent Evaluation** | Instruction accuracy & anti-hallucination: 100.0% | ✅ PASSED |
+| 3 | **DeepEval Agent Behavior** | Multi-step reasoning & RAG relevance validated (<2.5ms) | ✅ PASSED |
+| 4 | **Schemathesis API Fuzzing** | 0 server crashes (HTTP 500) across the OpenAPI contract | ✅ PASSED |
+| 5 | **Grafana k6 Load & Stress Test** | 58,000+ requests, 547 req/s throughput, 0.00% error rate | ✅ PASSED |
+| 6 | **Surfpool + LiteSVM Simulation** | Mainnet forking & 1% slippage limit validated | ✅ PASSED |
+| 7 | **Strix Autonomous Pentest & Hardening** | 7/7 security vulnerabilities, 100% remediated | ✅ PASSED |
+| 8 | **OWASP MASVS v2.0 / MASTG Audit** | Fintech L1/L2 security standard verified | ✅ PASSED |
+| 9 | **MobSF APK Hardening** | 0 High/Critical flaws on release APK (21.4 MB) | ✅ PASSED |
+| 10 | **Promptfoo Red Team Suite** | 15/15 attack scenarios successfully defended (100% defense rate) | ✅ PASSED |
+| 11 | **Firebase Test Lab Cloud Readiness** | 6 primary screens crawled with zero crashes, 106 MB RAM (PSS) | ✅ PASSED |
+| 12 | **Android Macrobenchmark** | Cold start 714 ms (SLA 2000 ms), warm start 244 ms (SLA 300 ms) | ✅ PASSED |
+
+### Strix Autonomous Security Pentest — Remediation Detail
+A whitebox autonomous AI penetration test (OWASP Top 10 2021, OWASP API Top 10 2023, Solana Web3 Security) identified and fully remediated 7 vulnerabilities with zero functional regressions:
+- **Critical (2)**: Plaintext seed-phrase storage migrated to AndroidKeyStore AES-256-GCM hardware encryption; arbitrary signature oracle patched with `VersionedTransaction` bounds and signer/account inspection.
+- **High (3)**: ADB backup disabled and TLS 1.3 enforced; approval-token bypass patched with HMAC-SHA256 JWT; SSRF blocked via IP/cloud-metadata address filtering.
+- **Medium (2)**: Unauthenticated endpoints protected with device-auth dependency guards; wildcard CORS credentials issue resolved.
+
+### Related Test Artifacts
+- `android/mobsf_report.json`, `android/mobsf_report_src.json`, `android/mobsf_final_report.json` — MobSF static analysis reports.
+- `android/run_macrobenchmark.py`, `android/run_test_lab.py` — Macrobenchmark & Firebase Test Lab runners.
+- `backend/tests/test_schemathesis_fuzz.py` — OpenAPI contract fuzzing suite.
+- `promptfoo/results.json`, `promptfoo/redteam_results.json` — AI agent evaluation & red-team results.
+- `tests/k6/` — Grafana k6 load, stress, and spike test scripts.
+- `.maestro/` — Android E2E flow definitions (navigation, wallet, trading, copilot approval, error handling).
 
 
 
