@@ -45,7 +45,7 @@ object AiCatalog {
             providerId = "9router",
             providerName = "9Router Private Gateway",
             category = AiModelCategory.DEFI,
-            defaultBaseUrl = "http://localhost:11434/v1",
+            defaultBaseUrl = "http://localhost:20128/v1",
             supportsOAuth = false
         ),
         AiModelOption(
@@ -54,7 +54,7 @@ object AiCatalog {
             providerId = "9router",
             providerName = "9Router Private Gateway",
             category = AiModelCategory.DEFI,
-            defaultBaseUrl = "http://localhost:11434/v1",
+            defaultBaseUrl = "http://localhost:20128/v1",
             supportsOAuth = false
         ),
 
@@ -229,8 +229,8 @@ class AiProviderManager(val context: Context) {
                     providerName = "9Router Private Gateway",
                     authMethod = "GATEWAY",
                     accountLabel = "http://localhost:20128",
-                    tokenOrKey = "sk-your-openai-or-compatible-api-key-here",
-                    customBaseUrl = "http://localhost:11434/v1"
+                    tokenOrKey = "sk-9router-demo-active",
+                    customBaseUrl = "http://localhost:20128/v1"
                 )
             )
         }

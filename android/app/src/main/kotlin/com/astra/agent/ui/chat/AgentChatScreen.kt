@@ -768,7 +768,7 @@ private fun AiSettingsSheetContent(
                 val is9RouterConnected = state.connectedAccounts.any { it.providerId == "9router" } || state.serverBaseUrl.contains("20128")
                 ProviderAccountCard(
                     title = strings.aiProvider9Router,
-                    subtitle = "http://localhost:11434/v1 (LAN High-Speed)",
+                    subtitle = "http://localhost:20128/v1 (LAN High-Speed)",
                     isConnected = is9RouterConnected,
                     supportsOAuth = false,
                     connectedBadge = strings.aiConnected,
@@ -781,8 +781,8 @@ private fun AiSettingsSheetContent(
                                 providerName = "9Router Private Gateway",
                                 authMethod = "GATEWAY",
                                 accountLabel = "9Router LAN Node",
-                                tokenOrKey = "sk-your-openai-or-compatible-api-key-here",
-                                customBaseUrl = "http://localhost:11434/v1"
+                                tokenOrKey = "sk-9router-demo-active",
+                                customBaseUrl = "http://localhost:20128/v1"
                             )
                         )
                     },
@@ -892,9 +892,9 @@ private fun AiSettingsSheetContent(
                         isSelected = selectedProvider == "openai" && (serverUrl.contains("20128") || serverUrl.contains("9router") || serverUrl.contains("localhost")),
                         onClick = {
                             selectedProvider = "openai"
-                            serverUrl = "http://localhost:11434/v1"
+                            serverUrl = "http://localhost:20128/v1"
                             modelName = "DSI"
-                            apiKey = "sk-your-openai-or-compatible-api-key-here"
+                            apiKey = "sk-9router-demo-active"
                         }
                     )
                     PresetGatewayChip(

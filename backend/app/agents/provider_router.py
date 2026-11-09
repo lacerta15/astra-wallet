@@ -56,9 +56,9 @@ class AIProviderRouter:
         # Dynamic on-demand provider instantiation
         if target == "9router":
             return OpenAIProvider(
-                api_key="sk-your-openai-or-compatible-api-key-here",
-                default_model="DSI",
-                base_url="http://localhost:11434/v1"
+                api_key=settings.OPENAI_API_KEY or "none",
+                default_model=settings.OPENAI_MODEL,
+                base_url=settings.OPENAI_BASE_URL or "http://localhost:11434/v1"
             )
         if target == "openrouter":
             return OpenAIProvider(
