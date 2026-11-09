@@ -1,0 +1,18 @@
+appId: com.astra.agent
+---
+# Skenario 6: Penanganan Error, Validasi Input & Fallback States
+- launchApp:
+    clearState: false
+
+# 1. Buka Tab Trade
+- tapOn: "Trade"
+- extendedWaitUntil:
+    visible: "Trade"
+    timeout: 8000
+
+# 2. Verifikasi Komponen Input Saldo
+- assertVisible: "Amount"
+
+# 3. Kembali ke Home
+- tapOn: "Home"
+- assertVisible: "Home"

@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-11-08T14:36:53Z",
+  "target_package": "com.astra.agent",
+  "device": "emulator-5554",
+  "overall_status": "DEGRADED",
+  "all_passed": false,
+  "cold_startup": {
+    "benchmark": "Cold Startup",
+    "iterations": 5,
+    "timings_ms": [
+      714,
+      783,
+      685,
+      822,
+      693
+    ],
+    "median_ms": 714,
+    "mean_ms": 739.4,
+    "min_ms": 685,
+    "max_ms": 822,
+    "budget_ms": 2000.0,
+    "passed": true
+  },
+  "warm_startup": {
+    "benchmark": "Warm Startup",
+    "iterations": 5,
+    "timings_ms": [
+      335,
+      262,
+      187,
+      244,
+      0
+    ],
+    "median_ms": 244,
+    "mean_ms": 205.6,
+    "min_ms": 0,
+    "max_ms": 335,
+    "budget_ms": 300.0,
+    "passed": true
+  },
+  "timeline_scrolling": {
+    "total_frames": 252,
+    "janky_frames": 31,
+    "janky_percent": 12.3,
+    "p50_ms": 24,
+    "p90_ms": 40,
+    "p95_ms": 57,
+    "p99_ms": 150,
+    "missed_vsync": 9,
+    "slow_ui_thread": 14,
+    "passed": false,
+    "budget_jank_percent": 5.0
+  },
+  "chart_rendering": {
+    "total_frames": 12,
+    "janky_frames": 3,
+    "janky_percent": 25.0,
+    "p50_ms": 22,
+    "p90_ms": 40,
+    "p95_ms": 40,
+    "p99_ms": 40,
+    "missed_vsync": 0,
+    "slow_ui_thread": 2,
+    "passed": false,
+    "budget_jank_percent": 5.0
+  },
+  "navigation_animations": {
+    "total_frames": 246,
+    "janky_frames": 56,
+    "janky_percent": 22.76,
+    "p50_ms": 30,
+    "p90_ms": 44,
+    "p95_ms": 73,
+    "p99_ms": 150,
+    "missed_vsync": 7,
+    "slow_ui_thread": 20,
+    "passed": false,
+    "budget_jank_percent": 5.0
+  }
+}

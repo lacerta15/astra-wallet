@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   OWASP MASVS-STORAGE-2: Automated backup rules for API < 31.
+   Explicitly excludes all sensitive wallet keys, credentials, and databases from Google Drive backups.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+</full-backup-content>

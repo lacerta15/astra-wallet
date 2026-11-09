@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Deep Presidential Navy Coin -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#0D1B2A" />
+    <path
+        android:pathData="M24,5 A19,19 0 1,0 24,43 A19,19 0 1,0 24,5 Z"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="1.2" />
+
+    <!-- Red Cap Silhouette -->
+    <path
+        android:pathData="M14,24 C14,16 34,16 34,24 L38,28 L10,28 Z"
+        android:fillColor="#D32F2F" />
+
+    <!-- Bold Gold 'T' Monogram -->
+    <path
+        android:pathData="M17,19 L31,19 M24,19 L24,35"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+</vector>
+

@@ -1,0 +1,45 @@
+appId: com.astra.agent
+---
+# Skenario 2: Wallet Management & Bitget-Style Multi-Wallet Switcher
+- launchApp:
+    clearState: false
+
+# 1. Buka Tab Wallet (Bottom Bar Tab)
+- tapOn:
+    text: "^Wallet$"
+- extendedWaitUntil:
+    visible: "Aset"
+    timeout: 8000
+
+# 2. Uji Tab 'Aset' dan 'Riwayat Transaksi'
+- tapOn: "Riwayat"
+- extendedWaitUntil:
+    visible: ".*"
+    timeout: 4000
+- tapOn: "Aset"
+- extendedWaitUntil:
+    visible: "Solana"
+    timeout: 4000
+
+# 3. Kembali ke Tab Home untuk Menguji Bitget-Style Wallet Switcher di Header
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 5000
+
+# 4. Buka Modal Pemilih Wallet di Bawah Logo ASTRA
+- tapOn:
+    text: "Wallet [12] .*"
+- extendedWaitUntil:
+    visible: ".*Dompet.*"
+    timeout: 5000
+
+# 5. Pilih Wallet (Wallet 1 atau Wallet 2)
+- tapOn:
+    text: "Wallet (1|2) .*"
+    index: 0
+    optional: true
+
+# 6. Tutup Modal atau Kembali ke Home
+- back
+- assertVisible: "Home"

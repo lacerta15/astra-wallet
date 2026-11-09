@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#2f0084", "on-surface": "#e2e2ec", "tertiary-fixed": "#71fac8", "on-secondary": "#002b73", "surface-container": "#1d1f27", "error-container": "#93000a", "on-tertiary": "#003828", "on-tertiary-fixed-variant": "#00513b", "on-secondary-container": "#a2baff", "inverse-primary": "#6645c8", "on-surface-variant": "#cac4d6", "on-error-container": "#ffdad6", "secondary-container": "#0344aa", "surface-variant": "#33343c", "surface-container-high": "#282a31", "background": "#11131a", "on-tertiary-container": "#003122", "primary-container": "#9a7bff", "outline": "#948e9f", "tertiary-container": "#00a47a", "error": "#ffb4ab", "surface-tint": "#cdbdff", "on-background": "#e2e2ec", "on-secondary-fixed": "#001848", "primary-fixed-dim": "#cdbdff", "surface-dim": "#11131a", "inverse-on-surface": "#2e3038", "on-primary-fixed": "#20005f", "inverse-surface": "#e2e2ec", "on-primary-fixed-variant": "#4e29ae", "on-primary": "#370096", "surface-bright": "#373941", "surface-container-low": "#191b23", "surface": "#11131a", "outline-variant": "#494553", "secondary": "#b2c5ff", "on-secondary-fixed-variant": "#0040a1", "secondary-fixed": "#dae2ff", "primary": "#cdbdff", "tertiary-fixed-dim": "#51ddad", "primary-fixed": "#e7deff", "on-tertiary-fixed": "#002116", "tertiary": "#51ddad", "surface-container-highest": "#33343c", "secondary-fixed-dim": "#b2c5ff", "on-error": "#690005", "surface-container-lowest": "#0c0e15" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "0.75rem", "margin": "1rem", "space-xl": "1.5rem", "space-lg": "1rem", "space-sm": "0.5rem", "gutter": "0.75rem", "space-xs": "0.25rem" }, "fontFamily": { "title-lg": ["Geist"], "headline-md": ["Space Grotesk"], "numeric-hero": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "body-sm": ["Geist"], "title-md": ["Geist"], "body-md": ["Geist"], "label-caps": ["JetBrains Mono"], "numeric-lg": ["JetBrains Mono"], "body-lg": ["Geist"], "numeric-md": ["JetBrains Mono"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "numeric-hero": ["30px", {"lineHeight": "34px", "fontWeight": "700"}], "headline-xl": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-sm": ["11px", {"lineHeight": "15px", "fontWeight": "400"}], "title-md": ["15px", {"lineHeight": "20px", "fontWeight": "600"}], "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "600"}], "numeric-lg": ["18px", {"lineHeight": "22px", "fontWeight": "600"}], "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}], "numeric-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-lg": ["26px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.4)]"><div class="h-28 flex flex-col justify-between px-margin pt-safe"><div class="h-7 flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant tracking-wider"><span class="font-numeric-md text-numeric-md text-on-surface font-semibold">09:41</span><div class="flex items-center gap-space-sm"><span class="flex items-center gap-1 font-numeric-md text-numeric-md text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>18ms</span><span class="material-symbols-outlined text-[14px] leading-none">network_cell</span><span class="font-numeric-md text-numeric-md">5G</span><span class="material-symbols-outlined text-[14px] leading-none">wifi</span><span class="material-symbols-outlined text-[16px] leading-none text-on-surface">battery_charging_full</span></div></div><div class="h-16 flex items-center justify-between pb-space-xs"><div class="flex items-center gap-space-md"><img alt="ASTRA Core Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XU7YRUX2D6AMkdxVx0yEVAG3cwToZpNdxCbF0Nxa60Jk9VhdhInZt5J5nrnhe4liyylnATkPbKDyTNrC83oDmhsH09FNeWaj--abkCL2WECgCet4LDTSA2BCaqs02a_utZ_CyVgJGb4jMoBiD5ZEGNJeIhqMau2YE4Js_Jsz7D66cIrzNlhyPBgpwbnLyeOsLY-41fA7aKp8f9iV2RmEA5L4jiQveYqa0eqFmjvo7hDQ"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><div class="relative flex items-center justify-center w-2 h-2"><span class="absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75 animate-ping"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-tertiary"></span></div><span class="font-headline-md text-headline-md tracking-tight text-on-surface font-bold">ASTRA</span><span class="font-label-caps text-label-caps bg-surface-container-high px-1.5 py-0.5 rounded text-tertiary uppercase">OS 2.4</span></div><div class="flex items-center gap-1"><span class="font-title-md text-title-md text-on-surface font-semibold">Home Command</span><span class="text-outline font-body-sm text-body-sm">•</span><span class="font-label-caps text-label-caps text-tertiary tracking-wide uppercase">ONLINE</span></div></div></div><div class="flex items-center gap-space-sm"><button class="min-h-[44px] h-11 px-space-md rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest flex items-center gap-space-xs transition-colors" type="button"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-caps text-label-caps text-on-surface font-medium">sol...49x1</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span></button><button class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full pt-28 pb-28 bg-surface"><div class="flex flex-col w-full px-margin pb-32 space-y-space-lg">
+<!-- Telemetry & Ambient Radar Status -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container p-space-md shadow-xl backdrop-blur-xl">
+<div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-primary-container/20 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-10 -bottom-10 w-28 h-28 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+<div class="relative flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</span>
+<span class="font-label-caps text-label-caps uppercase text-tertiary tracking-widest">RPC Stream Online</span>
+</div>
+<div class="flex items-center gap-1 rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[12px] text-tertiary">bolt</span>
+<span>14ms Latency</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between pt-space-xs">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Smart Money Radar</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Solana Heuristic On-Chain Inflow Matrix</p>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1">
+<span class="font-numeric-lg text-numeric-lg text-primary font-bold">24</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Tracked</span>
+</div>
+<span class="font-label-caps text-label-caps text-tertiary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">notification_important</span>
+            4 Active Signals
+          </span>
+</div>
+</div>
+<!-- Quick Pulse Telemetry Ribbon -->
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="rounded-lg bg-surface-container-low p-space-xs flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Net Inflow (1H)</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-semibold">+684.2 SOL</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-xs flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">High Conviction</span>
+<span class="font-numeric-md text-numeric-md text-secondary font-semibold">12 Wallets</span>
+</div>
+<div class="rounded-lg bg-surface-container-low p-space-xs flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Cluster Surge</span>
+<span class="font-numeric-md text-numeric-md text-primary font-semibold">3 Detected</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Disclaimer Banner -->
+<div class="rounded-lg bg-surface-container-low p-space-sm flex items-start gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+      Historical wallet telemetry reflects on-chain heuristic patterns and does not guarantee future market returns. Execute at your own risk.
+    </p>
+</div>
+<!-- Filter & Segmented Track Action Bar -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Classification Filter</span>
+<button class="h-7 px-space-sm rounded-full bg-primary text-on-primary flex items-center gap-1 font-label-caps text-label-caps uppercase shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Track Wallet</span>
+</button>
+</div>
+<!-- Horizontal Scrolling Pill Bar -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 no-scrollbar">
+<button class="shrink-0 h-8 px-space-md rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps flex items-center gap-1.5 shadow-sm font-semibold">
+<span class="material-symbols-outlined text-[15px]">radar</span>
+<span>All Wallets (24)</span>
+</button>
+<button class="shrink-0 h-8 px-space-md rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[15px] text-tertiary">trending_up</span>
+<span>Top Alpha (7D)</span>
+</button>
+<button class="shrink-0 h-8 px-space-md rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[15px] text-secondary">water_drop</span>
+<span>Whale Accumulators</span>
+</button>
+<button class="shrink-0 h-8 px-space-md rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[15px] text-primary">target</span>
+<span>Dev Snipers</span>
+</button>
+</div>
+</div>
+<!-- Section Title: Key Tracked Profiles -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Priority Clusters</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">RANKED BY PnL</span>
+</div>
+<!-- Wallet Cards (3 High Detail Profiles) -->
+<div class="flex flex-col space-y-space-md">
+<!-- Card 1: Alpha Sniper 0x4a -->
+<div class="rounded-xl bg-surface-container p-space-md flex flex-col space-y-space-md shadow-lg backdrop-blur-xl">
+<!-- Card Top: Name & Badges -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Alpha Sniper</span>
+<span class="font-label-caps text-label-caps bg-surface-container-highest px-1.5 py-0.5 rounded text-secondary font-mono">0x4a..88d1</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+              Accumulating $BONK (12m ago)
+            </span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Realized 7D</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+142.8 SOL</span>
+</div>
+</div>
+<!-- Win Rate Metrics Bar -->
+<div class="flex flex-col space-y-1 bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center justify-between font-label-caps text-label-caps">
+<span class="text-on-surface-variant">Win/Loss Ratio (78.4% WR)</span>
+<span class="text-on-surface font-mono">36W / 10L</span>
+</div>
+<!-- Split Ratio Bar -->
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-tertiary" style="width: 78.4%;"></div>
+<div class="h-full bg-error" style="width: 21.6%;"></div>
+</div>
+</div>
+<!-- Recent Holding & Action Badge -->
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-space-xs">
+<div class="h-6 px-2 rounded-full bg-surface-container-highest flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-label-caps text-on-surface font-medium">$BONK</span>
+</div>
+<div class="h-6 px-2 rounded-full bg-surface-container-highest flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps text-on-surface font-medium">$WIF</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">+3 more</span>
+</div>
+<span class="font-numeric-md text-numeric-md text-on-surface-variant font-mono">Avg Slip: 0.12%</span>
+</div>
+<!-- Footer CTA Buttons -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 h-9 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform font-bold" type="button">
+<span class="material-symbols-outlined text-[16px]">copy_all</span>
+<span>Mirror Rules</span>
+</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-caps text-label-caps flex items-center justify-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Feed</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Whale Sol-Titan 9z2b -->
+<div class="rounded-xl bg-surface-container p-space-md flex flex-col space-y-space-md shadow-lg backdrop-blur-xl">
+<!-- Card Top: Name & Badges -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">tsunami</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Sol-Titan</span>
+<span class="font-label-caps text-label-caps bg-secondary-container/60 text-on-secondary-container px-1.5 py-0.5 rounded font-mono">9z2b..19fe</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">water_full</span>
+              Adding Liquidity to Raydium $POPCAT
+            </span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">30D Realized</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+890.4 SOL</span>
+</div>
+</div>
+<!-- Macro Stats Grid -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Classification</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Macro Liquidity Provider</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Current Vault Size</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-bold">14,280 SOL</span>
+</div>
+</div>
+<!-- Active Position Breakdown -->
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Top Pool:</span>
+<span class="font-label-caps text-label-caps bg-surface-container-highest px-2 py-0.5 rounded text-on-surface font-mono">$POPCAT / SOL</span>
+</div>
+<div class="flex items-center gap-1 bg-tertiary-container/30 px-2 py-0.5 rounded-full text-tertiary font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[13px]">alarm_on</span>
+<span>Alert Armed</span>
+</div>
+</div>
+<!-- Action Button -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 h-9 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-caps text-label-caps uppercase flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">analytics</span>
+<span>Inspect Inflow Tree</span>
+</button>
+<button class="h-9 w-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Early Raydium Inflow Cluster (Syndicate Tag) -->
+<div class="rounded-xl bg-surface-container p-space-md flex flex-col space-y-space-md shadow-lg backdrop-blur-xl">
+<!-- Card Top: Name & Badges -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Raydium Inflow Cluster</span>
+<span class="font-label-caps text-label-caps bg-surface-container-highest text-primary px-1.5 py-0.5 rounded">SYNDICATE</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">3 Coordinated Wallets Detected</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Block Delta</span>
+<span class="font-numeric-md text-numeric-md text-primary font-bold">1 Block Synced</span>
+</div>
+</div>
+<!-- Syndicate Warning Box -->
+<div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+            Safety Score: 42/100 (Unverified Pair)
+          </span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-bold">45.0 SOL</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">
+          Simultaneous liquidity inject into newly seeded contract <span class="font-mono text-on-surface text-[10px]">#7hL..q1</span>. High impermanent volatility risk.
+        </p>
+</div>
+<!-- Action Button -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<button class="flex-1 h-9 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-caps text-label-caps uppercase flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[16px] text-error">shield</span>
+<span>Simulation Audit</span>
+</button>
+<button class="h-9 px-space-md rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Mute</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Inflow Matrix Feed -->
+<div class="flex flex-col space-y-space-sm pt-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Whale Live Stream</span>
+</div>
+<button class="font-label-caps text-label-caps text-primary hover:underline flex items-center gap-0.5" type="button">
+<span>Auto-Scroll</span>
+<span class="material-symbols-outlined text-[14px]">sync</span>
+</button>
+</div>
+<!-- Feed Items -->
+<div class="flex flex-col divide-y divide-surface-container-highest bg-surface-container rounded-xl overflow-hidden shadow-lg backdrop-blur-xl">
+<!-- Stream Row 1 -->
+<div class="p-space-sm flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary font-bold text-xs">
+            BUY
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">$JUP</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-mono">0x4a..88d1</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">2 mins ago via Jupiter Routing</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+85.5 SOL</span>
+<div class="flex items-center gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">$14,877</span>
+<a class="text-secondary hover:text-primary flex items-center text-[12px]" href="#" title="Inspect SolScan">
+<span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Stream Row 2 -->
+<div class="p-space-sm flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error-container/30 flex items-center justify-center text-error font-bold text-xs">
+            SELL
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">$RAY</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-mono">whale_sol7</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 mins ago via Orca Whirlpools</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-error font-bold">-120.0 SOL</span>
+<div class="flex items-center gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">$20,880</span>
+<a class="text-secondary hover:text-primary flex items-center text-[12px]" href="#" title="Inspect SolScan">
+<span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Stream Row 3 -->
+<div class="p-space-sm flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary font-bold text-xs">
+            BUY
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">$PYTH</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-mono">9z2b..19fe</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">11 mins ago via Meteora DLMM</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+240.0 SOL</span>
+<div class="flex items-center gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">$41,760</span>
+<a class="text-secondary hover:text-primary flex items-center text-[12px]" href="#" title="Inspect SolScan">
+<span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Stream Row 4 -->
+<div class="p-space-sm flex items-center justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/30 flex items-center justify-center text-tertiary font-bold text-xs">
+            BUY
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md text-on-surface font-medium">$WIF</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant font-mono">dex_snip9</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">19 mins ago via Raydium V4</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+34.8 SOL</span>
+<div class="flex items-center gap-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">$6,055</span>
+<a class="text-secondary hover:text-primary flex items-center text-[12px]" href="#" title="Inspect SolScan">
+<span class="material-symbols-outlined text-[13px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive micro-state toggle for filter pills
+  document.querySelectorAll('.no-scrollbar button').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.no-scrollbar button').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      button.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+      button.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    });
+  });
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-bold shadow-[0_0_12px_rgba(205,189,255,0.25)] bg-surface-container-high/90"><div class="pointer-events-auto mx-margin mb-space-md h-16 w-full max-w-md rounded-full bg-surface-container-lowest/85 backdrop-blur-xl flex items-center justify-around px-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.55)]"><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="home-command" href="#"><span class="material-symbols-outlined text-[22px]">view_quilt</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Home</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="dex-terminal" href="#"><span class="material-symbols-outlined text-[22px]">candlestick_chart</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Trade</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="market-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Discover</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="agent-matrix" href="#"><span class="material-symbols-outlined text-[22px]">neurology</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Agent</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="solana-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Wallet</span></a></div></nav></body></html>

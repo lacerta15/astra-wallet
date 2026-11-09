@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Rose Coin Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#880E4F" />
+
+    <!-- Central Glowing Heart -->
+    <path
+        android:pathData="M24,19 C20,13 13,16 13,22 C13,29 24,36 24,36 C24,36 35,29 35,22 C35,16 28,13 24,19 Z"
+        android:fillColor="#FF4081" />
+
+    <!-- Hugging Open Arms -->
+    <path
+        android:pathData="M11,25 C8,21 10,15 15,18 C18,20 19,25 21,27"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M37,25 C40,21 38,15 33,18 C30,20 29,25 27,27"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+</vector>
+

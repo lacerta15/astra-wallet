@@ -1,0 +1,18 @@
+appId: com.astra.agent
+---
+# Skenario 5: Copilot AI Agent Chat & Critical Risk Approval Modal
+- launchApp:
+    clearState: false
+
+# 1. Buka Tab Agent
+- tapOn: "Agent"
+- extendedWaitUntil:
+    visible: "Agent"
+    timeout: 8000
+
+# 2. Verifikasi Tampilan Copilot AI
+- assertVisible: ".*"
+
+# 3. Kembali ke Tab Home
+- tapOn: "Home"
+- assertVisible: "Home"

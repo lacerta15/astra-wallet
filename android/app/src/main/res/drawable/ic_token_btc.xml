@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Bitcoin Orange Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#F7931A" />
+
+    <!-- White Bitcoin ₿ Sign -->
+    <path
+        android:pathData="M20,12 L20,36 M20,15 L26,15 C29,15 31,17 31,20 C31,22.5 29,24 26,24 L20,24 M20,24 L27,24 C30.5,24 33,26 33,29 C33,32.5 30.5,34 27,34 L20,34 M23,10 L23,13 M27,10 L27,13 M23,35 L23,38 M27,35 L27,38"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
+

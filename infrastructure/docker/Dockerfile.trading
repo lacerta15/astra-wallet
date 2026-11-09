@@ -1,0 +1,15 @@
+# Trading Service Container (TypeScript / Node.js)
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY trading-service/package*.json ./
+RUN npm install
+
+COPY trading-service .
+RUN npm run build
+
+EXPOSE 3001
+
+CMD ["npm", "start"]
+

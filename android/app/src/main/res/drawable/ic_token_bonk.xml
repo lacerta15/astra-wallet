@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Golden Orange Coin Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#F89D1C" />
+
+    <!-- Shiba Ears -->
+    <path
+        android:pathData="M14,19 L19,10 L22,17 Z"
+        android:fillColor="#D87807" />
+    <path
+        android:pathData="M34,19 L29,10 L26,17 Z"
+        android:fillColor="#D87807" />
+    <path
+        android:pathData="M16,18 L19,12 L21,17 Z"
+        android:fillColor="#FFD180" />
+    <path
+        android:pathData="M32,18 L29,12 L27,17 Z"
+        android:fillColor="#FFD180" />
+
+    <!-- Head & Cheeks -->
+    <path
+        android:pathData="M15,22 C13,27 15,34 24,35 C33,34 35,27 33,22 C32,17 16,17 15,22 Z"
+        android:fillColor="#FFA000" />
+
+    <!-- White Snout Area -->
+    <path
+        android:pathData="M19,25 C19,23 29,23 29,25 C29,32 19,32 19,25 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Black Nose & Mouth -->
+    <path
+        android:pathData="M22.5,25.5 C22.5,24.5 25.5,24.5 25.5,25.5 C25.5,26.5 22.5,26.5 22.5,25.5 Z"
+        android:fillColor="#212121" />
+    <path
+        android:pathData="M24,26.5 L24,28.5 M22.5,28 C23.2,29 24.8,29 25.5,28"
+        android:strokeColor="#212121"
+        android:strokeWidth="1"
+        android:strokeLineCap="round" />
+
+    <!-- Eyes -->
+    <path
+        android:pathData="M18,21 A1.8,1.8 0 1,0 18,21.01 Z"
+        android:fillColor="#212121" />
+    <path
+        android:pathData="M30,21 A1.8,1.8 0 1,0 30,21.01 Z"
+        android:fillColor="#212121" />
+
+    <!-- Collar -->
+    <path
+        android:pathData="M18,34 C21,37 27,37 30,34 L31,37 C27,40 21,40 17,37 Z"
+        android:fillColor="#D32F2F" />
+</vector>
+

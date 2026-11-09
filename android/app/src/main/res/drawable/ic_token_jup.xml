@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Deep Galactic Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#131B24" />
+
+    <!-- Jupiter Planetary Rings & Core -->
+    <path
+        android:pathData="M24,14 A10,10 0 1,0 24,34 A10,10 0 1,0 24,14 Z"
+        android:fillColor="#FF8F00" />
+    <path
+        android:pathData="M12,28 C16,20 32,20 36,28 C32,32 16,32 12,28 Z"
+        android:fillColor="#00E676" />
+    <path
+        android:pathData="M24,19 A5,5 0 1,0 24,29 A5,5 0 1,0 24,19 Z"
+        android:fillColor="#FFA726" />
+</vector>
+

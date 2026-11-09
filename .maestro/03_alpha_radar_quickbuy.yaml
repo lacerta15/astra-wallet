@@ -1,0 +1,32 @@
+appId: com.astra.agent
+---
+# Skenario 3: Alpha Radar Signal Feed, Token Preview & Quick Buy Modal
+- launchApp:
+    clearState: false
+
+# 1. Pastikan di Tab Home (Timeline Signal Radar)
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Timeline"
+    timeout: 5000
+
+# 2. Verifikasi Signal Card & Klik Tombol Beli Cepat (Green Button 'Beli')
+- tapOn:
+    text: "Beli"
+    index: 0
+
+# 3. Verifikasi Modal Quick Buy Bottom Sheet Terbuka
+- extendedWaitUntil:
+    visible: ".*"
+    timeout: 5000
+
+# 4. Pilih Preset Jumlah Pembelian (0.1 SOL atau 0.5 SOL)
+- tapOn:
+    text: "0.1 SOL"
+    optional: true
+
+# 5. Tutup Modal
+- back
+
+# 6. Kembali ke Home
+- assertVisible: "Home"

@@ -1,0 +1,40 @@
+appId: com.astra.agent
+---
+# Skenario 1: Verifikasi Launching Aplikasi & Navigasi Antar Tab Utama
+- launchApp:
+    clearState: false
+
+# 1. Pastikan Home Screen (Alpha Signal Radar) Terbuka
+- assertVisible: "Home"
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 10000
+
+# 2. Navigasi ke Tab Discover
+- tapOn: "Discover"
+- extendedWaitUntil:
+    visible: ".*"
+    timeout: 5000
+
+# 3. Navigasi ke Tab Trade
+- tapOn: "Trade"
+- extendedWaitUntil:
+    visible: ".*SOL.*"
+    timeout: 5000
+
+# 4. Navigasi ke Tab Agent (Copilot)
+- tapOn: "Agent"
+- extendedWaitUntil:
+    visible: ".*"
+    timeout: 5000
+
+# 5. Navigasi ke Tab Wallet / Aset
+- tapOn: "Wallet"
+- extendedWaitUntil:
+    visible: ".*Aset.*"
+    timeout: 5000
+
+# 6. Kembali ke Home Tab
+- tapOn: "Home"
+- assertVisible: "Home"
+

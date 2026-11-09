@@ -1,0 +1,52 @@
+[
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 1000,
+    "actionConfiguration": {
+      "text": "Create New Wallet"
+    }
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 3000,
+    "actionConfiguration": {
+      "text": "I Have Saved My Seed Phrase"
+    }
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 5000,
+    "actionConfiguration": {
+      "text": "Trade"
+    }
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 7000,
+    "actionConfiguration": {
+      "text": "Discover"
+    }
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 9000,
+    "actionConfiguration": {
+      "text": "Agent"
+    }
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 11000,
+    "actionConfiguration": {
+      "text": "Wallet"
+    }
+  },
+  {
+    "eventType": "VIEW_CLICKED",
+    "timestamp": 13000,
+    "actionConfiguration": {
+      "text": "Home"
+    }
+  }
+]
+

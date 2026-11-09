@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ASTRA</string>
+    <string name="accessibility_service_label">ASTRA Device Agent</string>
+    <string name="accessibility_service_description">ASTRA Personal Device Agent provides permitted screen interaction and automation for decentralized applications.</string>
+</resources>

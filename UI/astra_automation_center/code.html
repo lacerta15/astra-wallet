@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#2f0084", "on-surface": "#e2e2ec", "tertiary-fixed": "#71fac8", "on-secondary": "#002b73", "surface-container": "#1d1f27", "error-container": "#93000a", "on-tertiary": "#003828", "on-tertiary-fixed-variant": "#00513b", "on-secondary-container": "#a2baff", "inverse-primary": "#6645c8", "on-surface-variant": "#cac4d6", "on-error-container": "#ffdad6", "secondary-container": "#0344aa", "surface-variant": "#33343c", "surface-container-high": "#282a31", "background": "#11131a", "on-tertiary-container": "#003122", "primary-container": "#9a7bff", "outline": "#948e9f", "tertiary-container": "#00a47a", "error": "#ffb4ab", "surface-tint": "#cdbdff", "on-background": "#e2e2ec", "on-secondary-fixed": "#001848", "primary-fixed-dim": "#cdbdff", "surface-dim": "#11131a", "inverse-on-surface": "#2e3038", "on-primary-fixed": "#20005f", "inverse-surface": "#e2e2ec", "on-primary-fixed-variant": "#4e29ae", "on-primary": "#370096", "surface-bright": "#373941", "surface-container-low": "#191b23", "surface": "#11131a", "outline-variant": "#494553", "secondary": "#b2c5ff", "on-secondary-fixed-variant": "#0040a1", "secondary-fixed": "#dae2ff", "primary": "#cdbdff", "tertiary-fixed-dim": "#51ddad", "primary-fixed": "#e7deff", "on-tertiary-fixed": "#002116", "tertiary": "#51ddad", "surface-container-highest": "#33343c", "secondary-fixed-dim": "#b2c5ff", "on-error": "#690005", "surface-container-lowest": "#0c0e15" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "0.75rem", "margin": "1rem", "space-xl": "1.5rem", "space-lg": "1rem", "space-sm": "0.5rem", "gutter": "0.75rem", "space-xs": "0.25rem" }, "fontFamily": { "title-lg": ["Geist"], "headline-md": ["Space Grotesk"], "numeric-hero": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "body-sm": ["Geist"], "title-md": ["Geist"], "body-md": ["Geist"], "label-caps": ["JetBrains Mono"], "numeric-lg": ["JetBrains Mono"], "body-lg": ["Geist"], "numeric-md": ["JetBrains Mono"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "numeric-hero": ["30px", {"lineHeight": "34px", "fontWeight": "700"}], "headline-xl": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-sm": ["11px", {"lineHeight": "15px", "fontWeight": "400"}], "title-md": ["15px", {"lineHeight": "20px", "fontWeight": "600"}], "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "600"}], "numeric-lg": ["18px", {"lineHeight": "22px", "fontWeight": "600"}], "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}], "numeric-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-lg": ["26px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.4)]"><div class="h-28 flex flex-col justify-between px-margin pt-safe"><div class="h-7 flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant tracking-wider"><span class="font-numeric-md text-numeric-md text-on-surface font-semibold">09:41</span><div class="flex items-center gap-space-sm"><span class="flex items-center gap-1 font-numeric-md text-numeric-md text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>18ms</span><span class="material-symbols-outlined text-[14px] leading-none">network_cell</span><span class="font-numeric-md text-numeric-md">5G</span><span class="material-symbols-outlined text-[14px] leading-none">wifi</span><span class="material-symbols-outlined text-[16px] leading-none text-on-surface">battery_charging_full</span></div></div><div class="h-16 flex items-center justify-between pb-space-xs"><div class="flex items-center gap-space-md"><img alt="ASTRA Core Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XU7YRUX2D6AMkdxVx0yEVAG3cwToZpNdxCbF0Nxa60Jk9VhdhInZt5J5nrnhe4liyylnATkPbKDyTNrC83oDmhsH09FNeWaj--abkCL2WECgCet4LDTSA2BCaqs02a_utZ_CyVgJGb4jMoBiD5ZEGNJeIhqMau2YE4Js_Jsz7D66cIrzNlhyPBgpwbnLyeOsLY-41fA7aKp8f9iV2RmEA5L4jiQveYqa0eqFmjvo7hDQ"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><div class="relative flex items-center justify-center w-2 h-2"><span class="absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75 animate-ping"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-tertiary"></span></div><span class="font-headline-md text-headline-md tracking-tight text-on-surface font-bold">ASTRA</span><span class="font-label-caps text-label-caps bg-surface-container-high px-1.5 py-0.5 rounded text-tertiary uppercase">OS 2.4</span></div><div class="flex items-center gap-1"><span class="font-title-md text-title-md text-on-surface font-semibold">Home Command</span><span class="text-outline font-body-sm text-body-sm">•</span><span class="font-label-caps text-label-caps text-tertiary tracking-wide uppercase">ONLINE</span></div></div></div><div class="flex items-center gap-space-sm"><button class="min-h-[44px] h-11 px-space-md rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest flex items-center gap-space-xs transition-colors" type="button"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-caps text-label-caps text-on-surface font-medium">sol...49x1</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span></button><button class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full pt-28 pb-28 bg-surface"><div class="flex flex-col w-full px-margin pb-space-xl gap-space-lg">
+<!-- Top Telemetry & Autonomous Engine Controller -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-tertiary">Autonomous Engine Active</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Automation Matrix</span>
+</div>
+<button class="min-h-[44px] px-space-md rounded-full bg-primary-container text-on-primary-container font-title-md text-title-md flex items-center gap-1 shadow-[0_0_16px_rgba(154,123,255,0.35)] active:scale-95 transition-all" id="create-rule-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>New Rule</span>
+</button>
+</div>
+<!-- Engine State & Telemetry Glass Strip -->
+<div class="grid grid-cols-2 gap-gutter bg-surface-container-low rounded-xl p-space-md shadow-md">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Engine Protocol</span>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Armed (0-Click)</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          MPC Enclave Synchronized
+        </span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">RPC Pipe &amp; MEV Shield</span>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">bolt</span>
+<span class="font-numeric-md text-numeric-md text-secondary font-bold">12ms Jito Ultra</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Slot #289,104,218</span>
+</div>
+</div>
+</div>
+<!-- Global Safety Ceilings & Enclave Card -->
+<section class="flex flex-col bg-surface-container rounded-xl p-space-md gap-space-md shadow-lg relative overflow-hidden">
+<div class="absolute -right-12 -top-12 w-32 h-32 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Safety Enclave Limits</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Client-side hardware guarded invariants</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-bold tracking-wider">SECURE</span>
+</div>
+<!-- Telemetry Metrics Grid -->
+<div class="grid grid-cols-2 gap-space-md">
+<!-- Daily Budget Gauge -->
+<div class="bg-surface-container-high rounded-lg p-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Daily Budget</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">1.25 / 5.0 SOL</span>
+</div>
+<!-- Progress bar -->
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 25%;"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">3.75 SOL Available today</span>
+</div>
+<!-- Circuit Breaker -->
+<div class="bg-surface-container-high rounded-lg p-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Max Loss Stop</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-semibold">-15.0% Peak</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 14%;"></div>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary">Safe: Drawdown -2.1%</span>
+</div>
+</div>
+<!-- High-Value Sign Gate Toggle Component -->
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">fingerprint</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-medium">Require Biometric Sign for &gt; 1.0 SOL</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prevents rogue high-impact automated liquidations</span>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary transition-colors focus:outline-none" id="biometric-toggle" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow ring-0 transition duration-200 ease-in-out mt-0.5 ml-0.5"></span>
+</button>
+</div>
+</section>
+<!-- Interactive Rule Builder Tab View / Active Triggers -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">Active Automations</span>
+<span class="font-numeric-md text-numeric-md px-1.5 py-0.5 rounded-full bg-surface-container-high text-primary font-bold">3</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high p-0.5 rounded-lg">
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-caps text-label-caps uppercase" type="button">All (3)</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps uppercase" type="button">Snipe</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps uppercase" type="button">Protect</button>
+</div>
+</div>
+<!-- Active Rule 1: Trailing Stop & Profit Take -->
+<div class="flex flex-col bg-surface-container rounded-xl p-space-md gap-space-md shadow-md">
+<!-- Rule Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">trending_up</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Trailing Stop &amp; Profit Take</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-primary-container/20 text-primary uppercase font-bold">$BONK</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              ARMED • 0-Click MPC
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Settings" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Pause" type="button">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+</button>
+</div>
+</div>
+<!-- Logic Pipeline Layout (IF / THEN block) -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<!-- IF Logic -->
+<div class="flex items-start gap-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-secondary/15 text-secondary font-label-caps text-label-caps uppercase font-bold shrink-0 mt-0.5">IF</span>
+<p class="font-body-md text-body-md text-on-surface">
+            Spot price drops <span class="font-numeric-md text-error font-semibold">-8.0%</span> from local 1h peak <span class="text-on-surface-variant font-label-caps uppercase">OR</span> hits target <span class="font-numeric-md text-tertiary font-semibold">+50.0%</span>.
+          </p>
+</div>
+<!-- Divider connector -->
+<div class="ml-4 w-0.5 h-2 bg-surface-container-highest"></div>
+<!-- THEN Logic -->
+<div class="flex items-start gap-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-caps text-label-caps uppercase font-bold shrink-0 mt-0.5">THEN</span>
+<p class="font-body-md text-body-md text-on-surface">
+            Auto-swap <span class="font-numeric-md text-primary font-semibold">50% position</span> to SOL via Jupiter Ultra route with max <span class="font-numeric-md text-on-surface font-semibold">0.5% slippage</span> cap.
+          </p>
+</div>
+</div>
+<!-- Bottom Performance Snapshot -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Fired</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">2x Today</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Alpha Preserved</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+18.4 SOL</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Last: 38m ago</span>
+</div>
+</div>
+</div>
+<!-- Active Rule 2: Meme Discovery Auto-Snipe -->
+<div class="flex flex-col bg-surface-container rounded-xl p-space-md gap-space-md shadow-md">
+<!-- Rule Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">radar</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Meme Discovery Auto-Snipe</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-secondary-container/30 text-secondary uppercase font-bold">RADAR</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              ACTIVE • Awaiting Biometric Push
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Settings" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Pause" type="button">
+<span class="material-symbols-outlined text-[18px]">pause</span>
+</button>
+</div>
+</div>
+<!-- Logic Pipeline Layout -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-start gap-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-secondary/15 text-secondary font-label-caps text-label-caps uppercase font-bold shrink-0 mt-0.5">IF</span>
+<p class="font-body-md text-body-md text-on-surface">
+            Pair Vol &gt; <span class="font-numeric-md text-on-surface font-semibold">$50K/5m</span> • RugCheck score &gt; <span class="font-numeric-md text-tertiary font-semibold">90/100</span> • Top 10 wallet cluster &lt; <span class="font-numeric-md text-on-surface font-semibold">18%</span>.
+          </p>
+</div>
+<div class="ml-4 w-0.5 h-2 bg-surface-container-highest"></div>
+<div class="flex items-start gap-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-caps text-label-caps uppercase font-bold shrink-0 mt-0.5">THEN</span>
+<p class="font-body-md text-body-md text-on-surface">
+            Stage <span class="font-numeric-md text-primary font-semibold">0.2 SOL</span> swap order via Anti-MEV Jito bundle; trigger instant biometric push.
+          </p>
+</div>
+</div>
+<!-- Stats -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Today's Scans</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">1,429 pairs</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Staged</span>
+<span class="font-numeric-md text-numeric-md text-secondary font-bold">1 Validated</span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">speed</span>
+<span>180ms scan loop</span>
+</div>
+</div>
+</div>
+<!-- Active Rule 3: Whale Mirror Copy-Signal (Paused) -->
+<div class="flex flex-col bg-surface-container rounded-xl p-space-md gap-space-md opacity-85 shadow-md">
+<!-- Rule Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[24px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Whale Mirror Copy-Signal</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant uppercase font-bold">ALPHA</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+              PAUSED BY USER
+            </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary hover:bg-surface-container-highest transition-colors" title="Resume" type="button">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Settings" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Logic Pipeline -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-start gap-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-secondary/15 text-secondary font-label-caps text-label-caps uppercase font-bold shrink-0 mt-0.5">IF</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Alpha Sniper <span class="font-numeric-md text-on-surface font-semibold">0x4a...88d2</span> buys any token with &gt; <span class="font-numeric-md text-on-surface font-semibold">$100K LP</span>.
+          </p>
+</div>
+<div class="ml-4 w-0.5 h-2 bg-surface-container-highest"></div>
+<div class="flex items-start gap-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-caps text-label-caps uppercase font-bold shrink-0 mt-0.5">THEN</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Notify priority channel + Run simulated price impact check (Gas-free read).
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Automation Trigger History Feed -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-lg text-title-lg text-on-surface font-semibold">Enclave Trigger Log</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-surface-container-high text-tertiary uppercase font-bold">Live Stream</span>
+</div>
+<button class="font-label-caps text-label-caps text-primary hover:underline uppercase flex items-center gap-0.5" type="button">
+<span>View Audit Hash</span>
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+</button>
+</div>
+<!-- Feed List -->
+<div class="flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-md">
+<!-- Item 1: Executed -->
+<div class="flex items-center justify-between p-space-md bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary/15 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-medium">Trailing Stop Executed</span>
+<span class="font-numeric-md text-numeric-md text-on-surface-variant font-mono">$BONK</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sold 45.2M $BONK • +9.24 SOL • Route: Jito Bundle</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">CONFIRMED</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">09:18:22</span>
+</div>
+</div>
+<div class="h-px bg-surface-container-highest mx-space-md"></div>
+<!-- Item 2: Staged & Waiting -->
+<div class="flex items-center justify-between p-space-md bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">touch_app</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-medium">Snipe Approval Staged</span>
+<span class="font-numeric-md text-numeric-md text-on-surface-variant font-mono">$POPCAT</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">RugCheck 94/100 • 0.20 SOL queued • Jito 12ms</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-secondary font-bold">STAGED</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">08:44:11</span>
+</div>
+</div>
+<div class="h-px bg-surface-container-highest mx-space-md"></div>
+<!-- Item 3: Skipped due to slippage -->
+<div class="flex items-center justify-between p-space-md bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-error-container/30 text-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-medium">Swap Cancelled</span>
+<span class="font-numeric-md text-numeric-md text-on-surface-variant font-mono">$WIF</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Slippage 1.2% exceeded 0.5% ceiling • Preserved SOL</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-numeric-md text-numeric-md text-error font-bold">SKIPPED</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">07:05:49</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Quick-Action Rule Template Tray -->
+<div class="flex flex-col gap-space-xs bg-surface-container-low p-space-md rounded-xl">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold">Recommended Logic Templates</span>
+<span class="font-label-caps text-label-caps text-primary uppercase">Quick Deploy</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter mt-1">
+<button class="flex flex-col items-start p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-left" type="button">
+<div class="flex items-center gap-space-xs text-primary mb-1">
+<span class="material-symbols-outlined text-[16px]">price_change</span>
+<span class="font-label-caps text-label-caps uppercase font-bold">DCA Out</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-medium leading-tight">Ladder Sell 10%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">On each +20% spike</span>
+</button>
+<button class="flex flex-col items-start p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-left" type="button">
+<div class="flex items-center gap-space-xs text-tertiary mb-1">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+<span class="font-label-caps text-label-caps uppercase font-bold">Flash Drain Stop</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-medium leading-tight">Panic Unstake</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">If LP drops &gt; 30% / 1m</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive toggle for biometric switch
+  const bioToggle = document.getElementById('biometric-toggle');
+  if (bioToggle) {
+    let checked = true;
+    bioToggle.addEventListener('click', () => {
+      checked = !checked;
+      const knob = bioToggle.querySelector('span');
+      if (checked) {
+        bioToggle.classList.remove('bg-surface-container-highest');
+        bioToggle.classList.add('bg-primary');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      } else {
+        bioToggle.classList.remove('bg-primary');
+        bioToggle.classList.add('bg-surface-container-highest');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-bold shadow-[0_0_12px_rgba(205,189,255,0.25)] bg-surface-container-high/90"><div class="pointer-events-auto mx-margin mb-space-md h-16 w-full max-w-md rounded-full bg-surface-container-lowest/85 backdrop-blur-xl flex items-center justify-around px-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.55)]"><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="home-command" href="#"><span class="material-symbols-outlined text-[22px]">view_quilt</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Home</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="dex-terminal" href="#"><span class="material-symbols-outlined text-[22px]">candlestick_chart</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Trade</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="market-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Discover</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="agent-matrix" href="#"><span class="material-symbols-outlined text-[22px]">neurology</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Agent</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="solana-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Wallet</span></a></div></nav></body></html>

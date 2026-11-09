@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Tan / Warm Sand Background -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#D7B58D" />
+
+    <!-- Dog Face / Cheeks -->
+    <path
+        android:pathData="M16,25 C14,30 16,38 24,38 C32,38 34,30 32,25 Z"
+        android:fillColor="#C6945E" />
+
+    <!-- White Snout -->
+    <path
+        android:pathData="M19,27 C19,26 29,26 29,27 C29,35 19,35 19,27 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M23,28 A1.5,1.5 0 1,0 25,28 A1.5,1.5 0 1,0 23,28 Z"
+        android:fillColor="#261C14" />
+
+    <!-- Eyes -->
+    <path
+        android:pathData="M19,23.5 A1.5,1.5 0 1,0 19,23.6 Z"
+        android:fillColor="#261C14" />
+    <path
+        android:pathData="M29,23.5 A1.5,1.5 0 1,0 29,23.6 Z"
+        android:fillColor="#261C14" />
+
+    <!-- Iconic Magenta Knitted Beanie Hat (The 'wifhat') -->
+    <path
+        android:pathData="M15,22 C15,13 33,13 33,22 C33,24 15,24 15,22 Z"
+        android:fillColor="#D81B60" />
+    <path
+        android:pathData="M13,22 L35,22 L34,24 L14,24 Z"
+        android:fillColor="#AD1457" />
+    <!-- Beanie Pom-Pom on Top -->
+    <path
+        android:pathData="M24,10 A3,3 0 1,0 24,10.1 Z"
+        android:fillColor="#EC407A" />
+</vector>
+

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Emerald Teal Coin Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#004D40" />
+
+    <!-- Cat Ears -->
+    <path
+        android:pathData="M14,19 L17,8 L23,16 Z"
+        android:fillColor="#00796B" />
+    <path
+        android:pathData="M34,19 L31,8 L25,16 Z"
+        android:fillColor="#00796B" />
+
+    <!-- Cat Head -->
+    <path
+        android:pathData="M14,22 C13,31 16,38 24,38 C32,38 35,31 34,22 C34,16 14,16 14,22 Z"
+        android:fillColor="#00897B" />
+
+    <!-- Piercing Golden Amber Eyes -->
+    <path
+        android:pathData="M16,22 C17,19 21,19 22,22 C21,25 17,25 16,22 Z"
+        android:fillColor="#FFC107" />
+    <path
+        android:pathData="M19,20.5 L19,23.5"
+        android:strokeColor="#212121"
+        android:strokeWidth="1.2" />
+
+    <path
+        android:pathData="M26,22 C27,19 31,19 32,22 C31,25 27,25 26,22 Z"
+        android:fillColor="#FFC107" />
+    <path
+        android:pathData="M29,20.5 L29,23.5"
+        android:strokeColor="#212121"
+        android:strokeWidth="1.2" />
+
+    <!-- Nose & Mouth -->
+    <path
+        android:pathData="M23,27 L25,27 L24,28.5 Z"
+        android:fillColor="#FF8A80" />
+    <path
+        android:pathData="M24,28.5 L24,31 M21,31 C22,32 23.5,32 24,31 C24.5,32 26,32 27,31"
+        android:strokeColor="#004D40"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+</vector>
+

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Slate Purple / Indigo Coin Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#627EEA" />
+
+    <!-- Ethereum Top Diamond Left -->
+    <path
+        android:pathData="M24,10 L16,23 L24,27 Z"
+        android:fillColor="#C0CBF6" />
+    <!-- Ethereum Top Diamond Right -->
+    <path
+        android:pathData="M24,10 L32,23 L24,27 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Ethereum Bottom Diamond Left -->
+    <path
+        android:pathData="M24,29 L16,25 L24,38 Z"
+        android:fillColor="#C0CBF6" />
+    <!-- Ethereum Bottom Diamond Right -->
+    <path
+        android:pathData="M24,29 L32,25 L24,38 Z"
+        android:fillColor="#FFFFFF" />
+</vector>
+

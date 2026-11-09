@@ -1,0 +1,30 @@
+appId: com.astra.agent
+---
+# Skenario 4: Eksekusi Swap & Trade Token Solana
+- launchApp:
+    clearState: false
+
+# 1. Navigasi ke Tab Trade
+- tapOn: "Trade"
+- extendedWaitUntil:
+    visible: "Trade"
+    timeout: 8000
+
+# 2. Verifikasi Komponen Trade & Chart Candlestick
+- assertVisible: "BONK / SOL"
+- assertVisible: "Buy"
+- assertVisible: "Review Order"
+
+# 3. Klik Review Order & Verifikasi Modal Transaksi
+- tapOn: "Review Order"
+- extendedWaitUntil:
+    visible: "AUTHORIZE TRANSACTION"
+    timeout: 5000
+- assertVisible: "AUTHORIZE TRANSACTION"
+
+# 4. Batalkan Transaksi & Tutup Modal
+- tapOn: "Cancel"
+
+# 5. Kembali ke Home
+- tapOn: "Home"
+- assertVisible: "Home"

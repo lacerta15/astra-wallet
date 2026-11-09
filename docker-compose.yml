@@ -1,0 +1,102 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    container_name: astra-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - LOG_LEVEL=INFO
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8000
+      - SECRET_KEY=astra_dev_secret_key_change_in_production_32bytes_min!
+      - DATABASE_URL=postgresql+asyncpg://astra:astra_secure_pass_change_me@postgres:5432/astra_db
+      - REDIS_URL=redis://redis:6379/0
+      - TRADING_SERVICE_URL=http://trading-service:3001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      trading-service:
+        condition: service_healthy
+    networks:
+      - astra-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  trading-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.trading
+    container_name: astra-trading-service
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - SOLANA_RPC_URL=https://api.mainnet-beta.solana.com
+      - JUPITER_PRICE_API_URL=https://api.jup.ag/price/v2
+      - JUPITER_SWAP_API_URL=https://quote-api.jup.ag/v6
+      - MAX_TRADE_AMOUNT_SOL=1.0
+      - MAX_DAILY_VOLUME_SOL=5.0
+      - MAX_SLIPPAGE_BPS=300
+    networks:
+      - astra-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3001/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: astra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: astra
+      POSTGRES_PASSWORD: astra_secure_pass_change_me
+      POSTGRES_DB: astra_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - astra-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U astra -d astra_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: astra-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - astra-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+networks:
+  astra-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:

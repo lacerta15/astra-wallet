@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#11131a;color:#e2e2ec;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "error-container": "#93000a", "tertiary": "#51ddad", "outline-variant": "#494553", "on-error": "#690005", "primary-fixed-dim": "#cdbdff", "inverse-on-surface": "#2e3038", "surface": "#11131a", "on-secondary-container": "#a2baff", "background": "#11131a", "inverse-surface": "#e2e2ec", "secondary-fixed-dim": "#b2c5ff", "on-tertiary-container": "#003122", "tertiary-fixed": "#71fac8", "on-surface-variant": "#cac4d6", "on-surface": "#e2e2ec", "secondary": "#b2c5ff", "surface-dim": "#11131a", "on-primary-fixed-variant": "#4e29ae", "on-primary": "#370096", "surface-container-highest": "#33343c", "primary": "#cdbdff", "surface-tint": "#cdbdff", "surface-container-lowest": "#0c0e15", "primary-fixed": "#e7deff", "on-secondary-fixed": "#001848", "on-primary-fixed": "#20005f", "surface-bright": "#373941", "on-secondary": "#002b73", "secondary-container": "#0344aa", "on-primary-container": "#2f0084", "surface-container": "#1d1f27", "surface-variant": "#33343c", "on-tertiary": "#003828", "primary-container": "#9a7bff", "tertiary-fixed-dim": "#51ddad", "on-error-container": "#ffdad6", "on-tertiary-fixed-variant": "#00513b", "on-background": "#e2e2ec", "error": "#ffb4ab", "outline": "#948e9f", "secondary-fixed": "#dae2ff", "inverse-primary": "#6645c8", "on-tertiary-fixed": "#002116", "on-secondary-fixed-variant": "#0040a1", "surface-container-low": "#191b23", "tertiary-container": "#00a47a", "surface-container-high": "#282a31" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "gutter": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "space-lg": "1rem", "margin": "1rem", "space-md": "0.75rem" }, fontFamily: { "label-caps": ["JetBrains Mono"], "body-lg": ["Geist"], "body-md": ["Geist"], "headline-md": ["Space Grotesk"], "title-lg": ["Geist"], "numeric-hero": ["Space Grotesk"], "numeric-md": ["JetBrains Mono"], "headline-xl": ["Space Grotesk"], "body-sm": ["Geist"], "numeric-lg": ["JetBrains Mono"], "title-md": ["Geist"], "headline-lg": ["Space Grotesk"] }, fontSize: { "label-caps": ["10px", { lineHeight: "12px", fontWeight: "600" }], "body-lg": ["15px", { lineHeight: "22px", fontWeight: "400" }], "body-md": ["13px", { lineHeight: "18px", fontWeight: "400" }], "headline-md": ["20px", { lineHeight: "26px", fontWeight: "600" }], "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }], "numeric-hero": ["30px", { lineHeight: "34px", fontWeight: "700" }], "numeric-md": ["13px", { lineHeight: "16px", fontWeight: "500" }], "headline-xl": ["32px", { lineHeight: "38px", fontWeight: "700" }], "body-sm": ["11px", { lineHeight: "15px", fontWeight: "400" }], "numeric-lg": ["18px", { lineHeight: "22px", fontWeight: "600" }], "title-md": ["15px", { lineHeight: "20px", fontWeight: "600" }], "headline-lg": ["26px", { lineHeight: "32px", fontWeight: "600" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:text-primary transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-caps text-label-caps text-tertiary tracking-wider uppercase">WEBHOOK LISTENER: ACTIVE 12ms</span></div><h1 class="font-title-md text-title-md text-on-surface truncate">Automated Tp Sl Webhook Settings</h1></div></div><div class="flex items-center gap-space-sm"><button aria-label="Telemetry Diagnostics" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">sensors</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface px-margin pb-safe"><div class="flex flex-col w-full pb-10 space-y-4">
+<!-- Subtle Ambient Glow Canvas -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md shadow-md">
+<div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-primary/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-tertiary/10 blur-2xl pointer-events-none"></div>
+<!-- Status Telemetry Badge -->
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-caps text-label-caps tracking-wider uppercase">JITO MEV GUARD ARMED • AUTO-EXIT ACTIVE</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px] text-tertiary">bolt</span>
+<span>0.4s TRIGGER</span>
+</div>
+</div>
+<!-- Context Heading -->
+<div class="space-y-1">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Automasi TP &amp; Trailing Stop</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aktif otomatis seketika transaksi Quick Buy sukses terkonfirmasi di block Solana.</p>
+</div>
+</div>
+<!-- Segmented Control Mode Eksekusi -->
+<div class="p-1 rounded-xl bg-surface-container-lowest flex items-center gap-1 shadow-sm">
+<button class="flex-1 py-2 px-1.5 rounded-lg bg-surface-container text-primary font-title-md text-[12px] text-center transition-all shadow-sm flex items-center justify-center gap-1" id="btn-mode-preset" type="button">
+<span class="material-symbols-outlined text-[15px]">stacked_line_chart</span>
+<span>Multi-Step TP</span>
+</button>
+<button class="flex-1 py-2 px-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-[12px] text-center transition-all flex items-center justify-center gap-1" id="btn-mode-trailing" type="button">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+<span>Dynamic Trail</span>
+</button>
+<button class="flex-1 py-2 px-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-[12px] text-center transition-all flex items-center justify-center gap-1" id="btn-mode-moonbag" type="button">
+<span class="material-symbols-outlined text-[15px]">rocket_launch</span>
+<span>Moonbag Run</span>
+</button>
+</div>
+<!-- Multi-Step Take-Profit Targets Matrix -->
+<div class="rounded-xl bg-surface-container p-space-md space-y-space-md shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Target Likuidasi Bertahap</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Skema split-exit anti-fomo 3 level</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-caps text-label-caps uppercase">100% Total Exit</span>
+</div>
+<!-- Tier Progress Ladder Visualizer (SVG) -->
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col space-y-2.5">
+<div class="flex justify-between items-center text-on-surface font-label-caps text-label-caps">
+<span class="text-tertiary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>TP1: +50%</span>
+<span class="text-primary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>TP2: +100%</span>
+<span class="text-secondary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Moon: +300%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-tertiary transition-all duration-300" style="width: 33.3%;"></div>
+<div class="h-full bg-primary transition-all duration-300" style="width: 33.3%;"></div>
+<div class="h-full bg-secondary transition-all duration-300" style="width: 33.4%;"></div>
+</div>
+<div class="flex justify-between text-on-surface-variant font-body-sm text-[10px]">
+<span>Lepas 33% (Modal Aman)</span>
+<span>Lepas 33% (Kunci Cuan)</span>
+<span>Sisa 34% (Biarkan Terbang)</span>
+</div>
+</div>
+<!-- Stepper Item 1 -->
+<div class="p-3 rounded-lg bg-surface-container-low space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-caps text-[10px] font-bold">1</span>
+<span class="font-title-md text-title-md text-on-surface">Target 1 • Amankan Modal</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary/20 text-tertiary font-numeric-md text-[11px] font-bold">JUAL 33%</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Pemicu Gain</span>
+<span class="text-tertiary font-numeric-md text-numeric-md font-bold">+50.0%</span>
+</div>
+<div class="bg-surface-container px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Alokasi</span>
+<span class="text-on-surface font-numeric-md text-numeric-md">33% Koin</span>
+</div>
+</div>
+</div>
+<!-- Stepper Item 2 -->
+<div class="p-3 rounded-lg bg-surface-container-low space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-caps text-[10px] font-bold">2</span>
+<span class="font-title-md text-title-md text-on-surface">Target 2 • Profit Multiplier</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary font-numeric-md text-[11px] font-bold">JUAL 33%</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Pemicu Gain</span>
+<span class="text-primary font-numeric-md text-numeric-md font-bold">+100.0%</span>
+</div>
+<div class="bg-surface-container px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Alokasi</span>
+<span class="text-on-surface font-numeric-md text-numeric-md">33% Koin</span>
+</div>
+</div>
+</div>
+<!-- Stepper Item 3: Moonbag -->
+<div class="p-3 rounded-lg bg-surface-container-low space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-[10px] font-bold">3</span>
+<span class="font-title-md text-title-md text-on-surface">Moonbag • Sisa Alokasi</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary/20 text-secondary font-numeric-md text-[11px] font-bold">SISA 34%</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Target Awal</span>
+<span class="text-secondary font-numeric-md text-numeric-md font-bold">+300.0%</span>
+</div>
+<div class="bg-surface-container px-2.5 py-1.5 rounded-lg flex items-center justify-between">
+<span class="text-on-surface-variant font-body-sm text-body-sm">Trailing Stop</span>
+<span class="text-tertiary font-numeric-md text-numeric-md font-semibold">Tersambung</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dynamic Trailing Stop Card -->
+<div class="rounded-xl bg-surface-container p-space-md space-y-3.5 shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">route</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Dynamic Trailing Stop</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ikuti puncak All-Time-High (ATH)</p>
+</div>
+</div>
+<!-- Toggle Component -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggle-trailing" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<!-- Trailing Deviation Slider -->
+<div class="space-y-1.5 p-3 rounded-lg bg-surface-container-low">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Trailing Deviation (Jarak Trail ATH)</span>
+<span class="font-numeric-md text-numeric-md text-primary font-bold" id="label-deviation">-12.0%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" id="slider-deviation" max="30" min="3" step="1" type="range" value="12"/>
+<div class="flex justify-between text-on-surface-variant font-label-caps text-label-caps">
+<span>Ketat (-3%)</span>
+<span>Moderat (-12%)</span>
+<span>Lebar (-30%)</span>
+</div>
+</div>
+<!-- Activation Threshold Indicator -->
+<div class="p-3 rounded-lg bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">verified_user</span>
+<div class="flex-1 space-y-0.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Aktivasi Threshold</span>
+<span class="font-numeric-md text-numeric-md text-secondary font-bold">+25% Profit</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Trailing baru dikunci setelah koin melesat minimal +25%. Menangkal stop-out dini di fluktuasi candle 5-detik pertama.
+        </p>
+</div>
+</div>
+</div>
+<!-- Hard Stop-Loss & Sentinel Safeguard -->
+<div class="rounded-xl bg-surface-container p-space-md space-y-3.5 shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">gshield</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Hard Stop-Loss &amp; Sentinel</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pertahanan likuidasi &amp; rugpull dev</p>
+</div>
+</div>
+<span class="font-numeric-md text-numeric-md text-error font-bold" id="label-sl-current">-15.0%</span>
+</div>
+<!-- SL Quick Selection Chips -->
+<div class="grid grid-cols-4 gap-2">
+<button class="btn-sl py-2 rounded-lg bg-surface-container-low text-on-surface font-numeric-md text-numeric-md text-center hover:bg-surface-container-high transition-colors" data-sl="-10.0%" type="button">-10%</button>
+<button class="btn-sl py-2 rounded-lg bg-error-container text-on-error-container font-numeric-md text-numeric-md text-center font-bold" data-sl="-15.0%" type="button">-15%</button>
+<button class="btn-sl py-2 rounded-lg bg-surface-container-low text-on-surface font-numeric-md text-numeric-md text-center hover:bg-surface-container-high transition-colors" data-sl="-20.0%" type="button">-20%</button>
+<button class="btn-sl py-2 rounded-lg bg-surface-container-low text-on-surface font-numeric-md text-numeric-md text-center hover:bg-surface-container-high transition-colors" data-sl="Custom" type="button">Custom</button>
+</div>
+<!-- Rugpull / Liquidity Drain Safeguard Module -->
+<div class="p-3 rounded-lg bg-surface-container-low space-y-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+<span class="font-title-md text-title-md text-on-surface">Instant Dev Drain Detection</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-error after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Jual instan 100% posisi jika likuiditas pool ditarik dev &gt;20% atau bundler bot terdeteksi dump masif dalam 1 detik.
+      </p>
+</div>
+<!-- Execution Priority / Tip Strip -->
+<div class="grid grid-cols-2 gap-2 text-on-surface font-body-sm">
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="text-on-surface-variant font-label-caps text-label-caps">JITO VALIDATOR TIP</span>
+<div class="flex items-center gap-1 font-numeric-md text-numeric-md text-primary font-bold">
+<span class="material-symbols-outlined text-[14px]">flash_on</span>
+<span>0.003 SOL</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col gap-0.5">
+<span class="text-on-surface-variant font-label-caps text-label-caps">MAX SLIPPAGE TOLERANCE</span>
+<div class="flex items-center gap-1 font-numeric-md text-numeric-md text-tertiary font-bold">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>1.5% Slippage</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Historical Dry-Run / Backtest Card -->
+<div class="rounded-xl bg-surface-container p-space-md space-y-2.5 shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">query_stats</span>
+<h3 class="font-title-md text-title-md text-on-surface">Simulasi Hasil (10 Trade Terakhir)</h3>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">SOLANA MAINNET</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col space-y-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rata-rata Net PnL</span>
+<span class="font-headline-md text-headline-md text-tertiary font-bold">+142.8%</span>
+<span class="font-label-caps text-label-caps text-tertiary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">arrow_upward</span> 7 Menang / 3 Cut Loss
+        </span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex flex-col space-y-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sentinel Rugpull Block</span>
+<span class="font-headline-md text-headline-md text-error font-bold">3 Kali</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px] text-tertiary">check_circle</span> Diselamatkan 0.9s
+        </span>
+</div>
+</div>
+</div>
+<!-- Sticky Confirmation Action Area -->
+<div class="space-y-2 pt-2">
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-headline-md text-[15px] font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform" id="btn-save-config" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Simpan &amp; Terapkan ke Quick Buy</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-center">
+<span class="material-symbols-outlined text-[14px] text-primary">sync</span>
+<p class="font-body-sm text-[11px] text-on-surface-variant">
+        Berlaku otomatis pada semua eksekusi via Telegram Bot, Astra Widget &amp; Terminal.
+      </p>
+</div>
+</div>
+</div>
+<script>
+  // Mode Selector Micro-Interaction
+  const modeButtons = [
+    document.getElementById('btn-mode-preset'),
+    document.getElementById('btn-mode-trailing'),
+    document.getElementById('btn-mode-moonbag')
+  ];
+
+  modeButtons.forEach(btn => {
+    btn?.addEventListener('click', () => {
+      modeButtons.forEach(b => {
+        b.className = 'flex-1 py-2 px-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-[12px] text-center transition-all flex items-center justify-center gap-1';
+      });
+      btn.className = 'flex-1 py-2 px-1.5 rounded-lg bg-surface-container text-primary font-title-md text-[12px] text-center transition-all shadow-sm flex items-center justify-center gap-1';
+    });
+  });
+
+  // Deviation Slider Update
+  const slider = document.getElementById('slider-deviation');
+  const labelDev = document.getElementById('label-deviation');
+  slider?.addEventListener('input', (e) => {
+    if (labelDev) {
+      labelDev.textContent = `-${e.target.value}.0%`;
+    }
+  });
+
+  // Stop Loss Buttons Selection
+  const slButtons = document.querySelectorAll('.btn-sl');
+  const currentSlLabel = document.getElementById('label-sl-current');
+  slButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      slButtons.forEach(b => {
+        b.className = 'btn-sl py-2 rounded-lg bg-surface-container-low text-on-surface font-numeric-md text-numeric-md text-center hover:bg-surface-container-high transition-colors';
+      });
+      btn.className = 'btn-sl py-2 rounded-lg bg-error-container text-on-error-container font-numeric-md text-numeric-md text-center font-bold';
+      const val = btn.getAttribute('data-sl');
+      if (currentSlLabel && val) {
+        currentSlLabel.textContent = val;
+      }
+    });
+  });
+
+  // Feedback Notification upon Saving
+  const saveBtn = document.getElementById('btn-save-config');
+  saveBtn?.addEventListener('click', () => {
+    const originalText = saveBtn.innerHTML;
+    saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Mengonfigurasi Node Solana...</span>';
+    saveBtn.classList.add('opacity-80');
+    setTimeout(() => {
+      saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Konfigurasi Berhasil Terpasang!</span>';
+      saveBtn.classList.remove('opacity-80');
+      setTimeout(() => {
+        saveBtn.innerHTML = originalText;
+      }, 2000);
+    }, 600);
+  });
+</script></main></body></html>

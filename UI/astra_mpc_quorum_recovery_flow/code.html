@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#2f0084", "on-surface": "#e2e2ec", "tertiary-fixed": "#71fac8", "on-secondary": "#002b73", "surface-container": "#1d1f27", "error-container": "#93000a", "on-tertiary": "#003828", "on-tertiary-fixed-variant": "#00513b", "on-secondary-container": "#a2baff", "inverse-primary": "#6645c8", "on-surface-variant": "#cac4d6", "on-error-container": "#ffdad6", "secondary-container": "#0344aa", "surface-variant": "#33343c", "surface-container-high": "#282a31", "background": "#11131a", "on-tertiary-container": "#003122", "primary-container": "#9a7bff", "outline": "#948e9f", "tertiary-container": "#00a47a", "error": "#ffb4ab", "surface-tint": "#cdbdff", "on-background": "#e2e2ec", "on-secondary-fixed": "#001848", "primary-fixed-dim": "#cdbdff", "surface-dim": "#11131a", "inverse-on-surface": "#2e3038", "on-primary-fixed": "#20005f", "inverse-surface": "#e2e2ec", "on-primary-fixed-variant": "#4e29ae", "on-primary": "#370096", "surface-bright": "#373941", "surface-container-low": "#191b23", "surface": "#11131a", "outline-variant": "#494553", "secondary": "#b2c5ff", "on-secondary-fixed-variant": "#0040a1", "secondary-fixed": "#dae2ff", "primary": "#cdbdff", "tertiary-fixed-dim": "#51ddad", "primary-fixed": "#e7deff", "on-tertiary-fixed": "#002116", "tertiary": "#51ddad", "surface-container-highest": "#33343c", "secondary-fixed-dim": "#b2c5ff", "on-error": "#690005", "surface-container-lowest": "#0c0e15" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "gutter": "0.75rem", "space-sm": "0.5rem", "margin": "1rem", "space-md": "0.75rem", "space-lg": "1rem", "space-xl": "1.5rem" }, "fontFamily": { "label-caps": ["JetBrains Mono"], "numeric-hero": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "body-lg": ["Geist"], "body-md": ["Geist"], "headline-lg": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "title-md": ["Geist"], "title-lg": ["Geist"], "numeric-md": ["JetBrains Mono"], "body-sm": ["Geist"], "numeric-lg": ["JetBrains Mono"] }, "fontSize": { "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "600"}], "numeric-hero": ["30px", {"lineHeight": "34px", "fontWeight": "700"}], "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}], "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["26px", {"lineHeight": "32px", "fontWeight": "600"}], "headline-xl": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "title-md": ["15px", {"lineHeight": "20px", "fontWeight": "600"}], "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "numeric-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}], "body-sm": ["11px", {"lineHeight": "15px", "fontWeight": "400"}], "numeric-lg": ["18px", {"lineHeight": "22px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_4px_24px_rgba(0,0,0,0.45)]"><div class="h-28 flex flex-col justify-between px-margin pt-safe"><div class="h-7 flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant tracking-wider"><span class="font-numeric-md text-numeric-md text-on-surface font-semibold">09:41</span><div class="flex items-center gap-space-sm"><span class="flex items-center gap-1 font-numeric-md text-numeric-md text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>18ms</span><span class="material-symbols-outlined text-[15px] leading-none">signal_cellular_4_bar</span><span class="font-numeric-md text-numeric-md">5G</span><span class="material-symbols-outlined text-[15px] leading-none">wifi</span><span class="material-symbols-outlined text-[17px] leading-none text-on-surface">battery_charging_full</span></div></div><div class="h-16 flex items-center justify-between pb-space-xs gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><a aria-label="Go Back" class="min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest flex items-center justify-center text-on-surface shrink-0 transition-colors border border-outline-variant/30" href="#" onclick="window.history.back(); return false;"><span class="material-symbols-outlined text-[20px]">arrow_back</span></a><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-title-lg text-title-lg tracking-tight text-on-surface font-bold leading-tight truncate">Astra — Token Detail &amp; Security Audit</span><span class="font-label-caps text-[9px] bg-error-container/60 border border-error/50 px-1.5 py-0.5 rounded text-error uppercase flex items-center gap-1 whitespace-nowrap shadow-[0_0_12px_rgba(255,180,171,0.3)]"><span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>SYSTEM FROZEN</span></div><div class="flex items-center gap-1 font-label-caps text-label-caps text-on-surface-variant"><span class="font-numeric-md text-numeric-md text-tertiary font-semibold">98/100</span><span class="">SCORE</span><span class="text-outline">•</span><span class="text-primary font-medium">SOL/USDC</span></div></div></div><div class="flex items-center gap-1 shrink-0"><button aria-label="Search" class="min-w-[38px] min-h-[38px] w-9 h-9 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[19px]">search</span></button><button aria-label="Bookmark Token" class="min-w-[38px] min-h-[38px] w-9 h-9 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[19px]">star</span></button><button aria-label="Share Security Report" class="min-w-[38px] min-h-[38px] w-9 h-9 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[19px]">share</span></button></div></div></div></header><main class="flex flex-col relative w-full pt-28 pb-32 bg-surface"><div class="flex flex-col w-full px-margin pb-space-xl gap-space-lg select-none">
+<!-- Interactive Recovery State Controller Hook -->
+<div class="flex flex-col gap-space-lg" id="recovery-orchestrator">
+<!-- Top Modal Header Surface -->
+<div class="bg-surface-container-high/90 backdrop-blur-2xl rounded-xl p-space-md shadow-xl flex flex-col gap-space-sm relative overflow-hidden">
+<!-- Ambient Energy Glow Underlay -->
+<div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<!-- Drag Handle & Safety Dismiss Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-error font-semibold">Priority Zero Recovery</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant bg-surface-container-lowest/80 px-2 py-0.5 rounded-full">TLS 1.3 Confidential</span>
+<button aria-label="Dismiss Recovery Protocol" class="min-w-[28px] min-h-[28px] w-7 h-7 rounded-full bg-surface-container-lowest/60 hover:bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-error transition-all" id="btn-abort">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Title & Protocol State -->
+<div class="flex flex-col gap-0.5 pt-1">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold">MPC Quorum Reconstruction</h2>
+<span class="font-label-caps text-[9px] uppercase px-2 py-0.5 rounded bg-error-container text-on-error-container font-semibold tracking-wider">Lockdown Override</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Zero-Trust Ephemeral Key Assembly • Threshold 2-of-3 Cryptographic Shards
+        </p>
+</div>
+<!-- Quorum Progress Gauge & Visual Threshold Bar -->
+<div class="bg-surface-container-lowest/90 rounded-lg p-space-md flex flex-col gap-space-sm shadow-inner mt-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold" id="quorum-label-state">1 of 2 Required Signatures</span>
+</div>
+<span class="font-numeric-md text-numeric-md text-primary font-bold" id="quorum-metric-ratio">50% REACHED</span>
+</div>
+<!-- Multi-segment visual bar -->
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden flex gap-1 p-0.5">
+<div class="h-full rounded-full bg-tertiary transition-all duration-500 ease-out w-1/2 shadow-[0_0_8px_rgba(81,221,173,0.5)]"></div>
+<div class="h-full rounded-full bg-surface-variant transition-all duration-500 ease-out w-0" id="bar-shard-2"></div>
+<div class="h-full rounded-full bg-surface-variant/40 flex-1"></div>
+</div>
+<div class="flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant">
+<span class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+            Shard A Verified
+          </span>
+<span class="text-outline">Threshold Target: 2/3</span>
+<span class="text-on-surface-variant" id="quorum-target-status">Shard B / C Pending</span>
+</div>
+</div>
+</div>
+<!-- Shards Cryptographic Feed -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Hardware Shard Allocations</span>
+<span class="font-numeric-md text-[11px] text-outline font-medium">ECDSA-secp256k1 &amp; Ed25519</span>
+</div>
+<!-- Shard 1: Verified (Android Keystore StrongBox) -->
+<div class="bg-surface-container-high/60 rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Shard A — Android Keystore</span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Hardware StrongBox Validated
+              </span>
+</div>
+</div>
+<span class="font-label-caps text-[9px] uppercase px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-bold tracking-wider">Signed</span>
+</div>
+<!-- Telemetry Details Strip -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-lowest/60 rounded-lg p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-caps text-[9px] text-outline">Root Enclave</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Pixel 9 Pro Keymaster</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[9px] text-outline">Passkey Hash</span>
+<span class="font-numeric-md text-[11px] text-on-surface-variant truncate">0x8f4b...39e1</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-caps text-[10px]">
+<span>Biometric Sig: OK (Level 3 Tier)</span>
+<span class="font-numeric-md text-tertiary">10:42:01 UTC • Confirmed</span>
+</div>
+</div>
+<!-- Shard 2: Remote Enclave TEE (Primary Interactive Target) -->
+<div class="bg-surface-container-high rounded-xl p-space-md shadow-lg flex flex-col gap-space-sm transition-all duration-300" id="shard-b-container">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 transition-colors" id="shard-b-icon-wrap">
+<span class="material-symbols-outlined text-[20px]" id="shard-b-icon">cloud_sync</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Shard B — Cloudflare KMS TEE</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed flex items-center gap-1" id="shard-b-subtext">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+                Awaiting Enclave Attestation Signature
+              </span>
+</div>
+</div>
+<span class="font-label-caps text-[9px] uppercase px-2 py-0.5 rounded-full bg-secondary-container/80 text-on-secondary-container font-bold tracking-wider" id="shard-b-badge">Awaiting Auth</span>
+</div>
+<!-- Telemetry Details Strip -->
+<div class="grid grid-cols-2 gap-space-xs bg-surface-container-lowest/80 rounded-lg p-space-sm">
+<div class="flex flex-col">
+<span class="font-label-caps text-[9px] text-outline">TEE Node</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">US-West Nitro Enclave</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-[9px] text-outline">Attestation Nonce</span>
+<span class="font-numeric-md text-[11px] text-secondary truncate" id="nonce-display">0x992e...44cc-sec</span>
+</div>
+</div>
+<!-- Active Interactive Challenge Panel -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm shadow-inner" id="challenge-panel">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">fingerprint</span>
+              Cloudflare FIDO2 Challenge
+            </span>
+<span class="font-label-caps text-label-caps text-tertiary">Nitro Attested</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Dispatch zero-knowledge signature challenge to re-derive ephemeral MPC session keys.
+          </p>
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md font-bold rounded-lg shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all" id="btn-trigger-shard-b">
+<span class="material-symbols-outlined text-[20px]">key</span>
+<span>Sign with Cloudflare KMS Enclave</span>
+</button>
+<div class="flex items-center justify-between font-label-caps text-[10px] text-on-surface-variant px-1 pt-1">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-tertiary">lock</span>
+              Hardware PCR0 Matched
+            </span>
+<span class="font-numeric-md text-secondary">Latency: 28ms</span>
+</div>
+</div>
+<!-- Verified Success View (Initially Hidden) -->
+<div class="hidden bg-surface-container-lowest/80 rounded-lg p-space-sm flex items-center justify-between" id="shard-b-signed-view">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-semibold leading-tight">Remote TEE Signature Accepted</span>
+<span class="font-numeric-md text-[11px] text-tertiary">Hash: 0x738d9f1042cba2...Verified</span>
+</div>
+</div>
+<span class="font-label-caps text-[9px] uppercase px-2 py-0.5 rounded bg-tertiary/20 text-tertiary font-bold">QUORUM 2/3</span>
+</div>
+</div>
+<!-- Shard 3: Standby Air-Gapped Disaster Recovery -->
+<div class="bg-surface-container-low/80 rounded-xl p-space-md flex flex-col gap-space-sm opacity-90 transition-all" id="shard-c-container">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Shard C — Cold Air-Gapped Paper / Vault</span>
+<span class="font-body-sm text-body-sm text-outline">Standby Alternate Share</span>
+</div>
+</div>
+<span class="font-label-caps text-[9px] uppercase px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-medium">Standby</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Fallback path if Cloudflare remote enclave is unresponsive or network isolation is requested. Requires scanning encrypted QR payload.
+        </p>
+<button class="h-9 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-secondary font-title-md text-[13px] font-medium flex items-center justify-center gap-1.5 transition-colors self-start" id="btn-use-shard-c">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+<span>Switch to Shard C Offline Scan</span>
+</button>
+</div>
+</div>
+<!-- Security Safeguards & Invariant Notice Box -->
+<div class="bg-surface-container-high/50 rounded-xl p-space-md flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-title-md text-title-md font-semibold">Post-Recovery Enforcement Protocol</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+        Upon reconstructing the MPC root enclave, ASTRA will automatically apply zero-trust safety defaults:
+      </p>
+<ul class="flex flex-col gap-1.5 pt-1">
+<li class="flex items-start gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[16px] shrink-0 mt-0.5">pause_circle</span>
+<span><strong>Autonomous Trading Remains Paused</strong> in Safe Mode until explicitly disarmed by user.</span>
+</li>
+<li class="flex items-start gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[16px] shrink-0 mt-0.5">tune</span>
+<span><strong>Spending Limit Cap:</strong> Enforced safety threshold resets to conservative 0.50 SOL cap.</span>
+</li>
+<li class="flex items-start gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[16px] shrink-0 mt-0.5">refresh</span>
+<span><strong>Ephemeral Nonce Flush:</strong> All previous invalidated session tokens are permanently wiped.</span>
+</li>
+</ul>
+</div>
+<!-- Master Action Controls -->
+<div class="flex flex-col gap-space-sm pt-2">
+<!-- Primary Reconstruct Button (Initially Locked) -->
+<button class="w-full h-12 rounded-full bg-surface-container-highest text-outline font-title-md text-title-md font-bold flex items-center justify-center gap-2 cursor-not-allowed transition-all duration-300" disabled="" id="btn-reconstruct-system">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+<span>Reconstruct Enclave &amp; Restore System (Need 2/3)</span>
+</button>
+<!-- Secondary Cancel Button -->
+<button class="w-full h-11 rounded-full bg-surface-container-high/80 hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-title-md text-title-md font-medium flex items-center justify-center gap-2 transition-colors" id="btn-keep-frozen">
+<span class="material-symbols-outlined text-[18px]">ac_unit</span>
+<span>Abort Recovery &amp; Retain System Lockdown</span>
+</button>
+</div>
+<!-- Bottom Telemetry Micro-Pill -->
+<div class="flex items-center justify-center gap-space-sm font-label-caps text-label-caps text-outline pt-1">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Zero Shard Exposure
+      </span>
+<span>•</span>
+<span>Solana Anchor Enclave v2.4</span>
+<span>•</span>
+<span class="text-secondary font-numeric-md">Quorum ID: #0294-REC</span>
+</div>
+</div>
+</div>
+<script>
+  (function initRecoveryFlow() {
+    const triggerShardB = document.getElementById('btn-trigger-shard-b');
+    const challengePanel = document.getElementById('challenge-panel');
+    const shardBSignedView = document.getElementById('shard-b-signed-view');
+    const shardBContainer = document.getElementById('shard-b-container');
+    const shardBIconWrap = document.getElementById('shard-b-icon-wrap');
+    const shardBIcon = document.getElementById('shard-b-icon');
+    const shardBBadge = document.getElementById('shard-b-badge');
+    const shardBSubtext = document.getElementById('shard-b-subtext');
+    const barShard2 = document.getElementById('bar-shard-2');
+    const quorumMetricRatio = document.getElementById('quorum-metric-ratio');
+    const quorumLabelState = document.getElementById('quorum-label-state');
+    const quorumTargetStatus = document.getElementById('quorum-target-status');
+    const reconstructBtn = document.getElementById('btn-reconstruct-system');
+    const keepFrozenBtn = document.getElementById('btn-keep-frozen');
+    const abortBtn = document.getElementById('btn-abort');
+    const useShardCBtn = document.getElementById('btn-use-shard-c');
+
+    let shardBVerified = false;
+
+    // Trigger Cloudflare KMS TEE Remote Signature Challenge
+    if (triggerShardB) {
+      triggerShardB.addEventListener('click', function() {
+        triggerShardB.disabled = true;
+        triggerShardB.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Verifying TEE Attestation...</span>';
+        
+        setTimeout(() => {
+          // Success State Reached for Shard B
+          shardBVerified = true;
+          
+          // Animate UI elements
+          challengePanel.classList.add('hidden');
+          shardBSignedView.classList.remove('hidden');
+          
+          shardBBadge.textContent = 'VERIFIED';
+          shardBBadge.className = 'font-label-caps text-[9px] uppercase px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-bold tracking-wider';
+          
+          shardBSubtext.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Attestation Verified by SGX/Nitro Enclave';
+          shardBSubtext.className = 'font-body-sm text-body-sm text-tertiary flex items-center gap-1';
+          
+          shardBIconWrap.className = 'w-8 h-8 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary shrink-0 transition-colors';
+          shardBIcon.textContent = 'verified_user';
+          shardBIcon.style.fontVariationSettings = "'FILL' 1";
+
+          // Advance Progress bar to 100% (2 of 2 requirement met)
+          barShard2.classList.remove('w-0', 'bg-surface-variant');
+          barShard2.classList.add('w-1/2', 'bg-tertiary', 'shadow-[0_0_8px_rgba(81,221,173,0.5)]');
+
+          quorumMetricRatio.textContent = '100% COMPLETE';
+          quorumMetricRatio.className = 'font-numeric-md text-numeric-md text-tertiary font-bold';
+
+          quorumLabelState.textContent = '2 of 2 Required Signatures Verified';
+          quorumLabelState.className = 'font-title-md text-title-md text-tertiary font-bold';
+
+          quorumTargetStatus.textContent = 'Quorum Met (2/3 Threshold)';
+          quorumTargetStatus.className = 'text-tertiary font-semibold';
+
+          // Unlock Master Reconstruction Button
+          reconstructBtn.disabled = false;
+          reconstructBtn.className = 'w-full h-12 rounded-full bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md font-bold flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_24px_rgba(154,123,255,0.45)] active:scale-[0.98] transition-all';
+          reconstructBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' 1;">lock_open</span><span>Reconstruct Enclave & Restore System</span>';
+
+        }, 1100);
+      });
+    }
+
+    // Switch to Shard C fallback flow
+    if (useShardCBtn) {
+      useShardCBtn.addEventListener('click', function() {
+        const confirmed = confirm('Switch active verification to Shard C (Air-Gapped Optical QR)? This will temporarily deprioritize Cloudflare TEE.');
+        if (confirmed) {
+          useShardCBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Launching Camera Scanner...</span>';
+          setTimeout(() => {
+            alert('Camera permissions requested for air-gapped QR recovery. Scan your encrypted paper share.');
+            useShardCBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">qr_code_2</span><span>Scan Frame Ready</span>';
+          }, 600);
+        }
+      });
+    }
+
+    // Master Reconstruct Final Execution
+    if (reconstructBtn) {
+      reconstructBtn.addEventListener('click', function() {
+        if (!shardBVerified) return;
+        reconstructBtn.disabled = true;
+        reconstructBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">cycle</span><span>Decrypting Ephemeral Seed Shares...</span>';
+        
+        setTimeout(() => {
+          reconstructBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] text-tertiary">check_circle</span><span>Enclave Restored • Safe Mode Active</span>';
+          setTimeout(() => {
+            window.history.back();
+          }, 1200);
+        }, 1400);
+      });
+    }
+
+    // Abort actions
+    function handleCancel() {
+      const exit = confirm('Keep System Frozen? Autonomous routing and RPC signing will remain completely halted.');
+      if (exit) {
+        window.history.back();
+      }
+    }
+
+    if (keepFrozenBtn) keepFrozenBtn.addEventListener('click', handleCancel);
+    if (abortBtn) abortBtn.addEventListener('click', handleCancel);
+
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-bold shadow-[0_0_16px_rgba(205,189,255,0.3)] bg-surface-container-high/90"><div class="pointer-events-auto mx-margin mb-space-md h-16 w-full max-w-md rounded-full bg-surface-container-lowest/85 backdrop-blur-xl flex items-center justify-around px-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.55)] border border-primary/20"><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-home-dashboard" href="#"><span class="material-symbols-outlined text-[22px]">view_quilt</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Home</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-primary font-bold transition-all" data-path="astra-trade-terminal" href="#"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">candlestick_chart</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Trade</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-discover-meme-scanner" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Discover</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-agent-chat-autonomous-loop" href="#"><span class="material-symbols-outlined text-[22px]">neurology</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Agent</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-multi-wallet-embedded-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Wallet</span></a></div></nav>
+</body></html>

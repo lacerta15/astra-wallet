@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Golden Amber Coin -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#FF8F00" />
+
+    <!-- Floppy Puppy Ears -->
+    <path
+        android:pathData="M14,15 C10,18 9,26 13,28 C15,28 17,20 18,17 Z"
+        android:fillColor="#5D4037" />
+    <path
+        android:pathData="M34,15 C38,18 39,26 35,28 C33,28 31,20 30,17 Z"
+        android:fillColor="#5D4037" />
+
+    <!-- Head -->
+    <path
+        android:pathData="M16,22 C16,14 32,14 32,22 C33,31 31,38 24,38 C17,38 15,31 16,22 Z"
+        android:fillColor="#FFD54F" />
+
+    <!-- Eyes -->
+    <path
+        android:pathData="M19,21 A1.8,1.8 0 1,0 19,21.1 Z"
+        android:fillColor="#212121" />
+    <path
+        android:pathData="M29,21 A1.8,1.8 0 1,0 29,21.1 Z"
+        android:fillColor="#212121" />
+
+    <!-- Snout & Nose -->
+    <path
+        android:pathData="M20,25 C20,24 28,24 28,25 C28,31 20,31 20,25 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M22.5,25.5 A1.5,1.2 0 1,0 25.5,25.5 A1.5,1.2 0 1,0 22.5,25.5 Z"
+        android:fillColor="#212121" />
+
+    <!-- Playful Tongue Sticking Out -->
+    <path
+        android:pathData="M23,29 C23,34 26,34 26,29 Z"
+        android:fillColor="#E91E63" />
+</vector>
+

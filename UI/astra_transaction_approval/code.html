@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#2f0084", "on-surface": "#e2e2ec", "tertiary-fixed": "#71fac8", "on-secondary": "#002b73", "surface-container": "#1d1f27", "error-container": "#93000a", "on-tertiary": "#003828", "on-tertiary-fixed-variant": "#00513b", "on-secondary-container": "#a2baff", "inverse-primary": "#6645c8", "on-surface-variant": "#cac4d6", "on-error-container": "#ffdad6", "secondary-container": "#0344aa", "surface-variant": "#33343c", "surface-container-high": "#282a31", "background": "#11131a", "on-tertiary-container": "#003122", "primary-container": "#9a7bff", "outline": "#948e9f", "tertiary-container": "#00a47a", "error": "#ffb4ab", "surface-tint": "#cdbdff", "on-background": "#e2e2ec", "on-secondary-fixed": "#001848", "primary-fixed-dim": "#cdbdff", "surface-dim": "#11131a", "inverse-on-surface": "#2e3038", "on-primary-fixed": "#20005f", "inverse-surface": "#e2e2ec", "on-primary-fixed-variant": "#4e29ae", "on-primary": "#370096", "surface-bright": "#373941", "surface-container-low": "#191b23", "surface": "#11131a", "outline-variant": "#494553", "secondary": "#b2c5ff", "on-secondary-fixed-variant": "#0040a1", "secondary-fixed": "#dae2ff", "primary": "#cdbdff", "tertiary-fixed-dim": "#51ddad", "primary-fixed": "#e7deff", "on-tertiary-fixed": "#002116", "tertiary": "#51ddad", "surface-container-highest": "#33343c", "secondary-fixed-dim": "#b2c5ff", "on-error": "#690005", "surface-container-lowest": "#0c0e15" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xs": "0.25rem", "gutter": "0.75rem", "space-sm": "0.5rem", "margin": "1rem", "space-md": "0.75rem", "space-lg": "1rem", "space-xl": "1.5rem" }, "fontFamily": { "label-caps": ["JetBrains Mono"], "numeric-hero": ["Space Grotesk"], "headline-md": ["Space Grotesk"], "body-lg": ["Geist"], "body-md": ["Geist"], "headline-lg": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "title-md": ["Geist"], "title-lg": ["Geist"], "numeric-md": ["JetBrains Mono"], "body-sm": ["Geist"], "numeric-lg": ["JetBrains Mono"] }, "fontSize": { "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "600"}], "numeric-hero": ["30px", {"lineHeight": "34px", "fontWeight": "700"}], "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}], "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["26px", {"lineHeight": "32px", "fontWeight": "600"}], "headline-xl": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "title-md": ["15px", {"lineHeight": "20px", "fontWeight": "600"}], "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "numeric-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}], "body-sm": ["11px", {"lineHeight": "15px", "fontWeight": "400"}], "numeric-lg": ["18px", {"lineHeight": "22px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/85 backdrop-blur-xl border-b border-outline-variant/30 shadow-[0_4px_24px_rgba(0,0,0,0.45)]"><div class="h-28 flex flex-col justify-between px-margin pt-safe"><div class="h-7 flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant tracking-wider"><span class="font-numeric-md text-numeric-md text-on-surface font-semibold">09:41</span><div class="flex items-center gap-space-sm"><span class="flex items-center gap-1 font-numeric-md text-numeric-md text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>18ms</span><span class="material-symbols-outlined text-[15px] leading-none">signal_cellular_4_bar</span><span class="font-numeric-md text-numeric-md">5G</span><span class="material-symbols-outlined text-[15px] leading-none">wifi</span><span class="material-symbols-outlined text-[17px] leading-none text-on-surface">battery_charging_full</span></div></div><div class="h-16 flex items-center justify-between pb-space-xs gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><a aria-label="Go Back" class="min-w-[40px] min-h-[40px] w-10 h-10 rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest flex items-center justify-center text-on-surface shrink-0 transition-colors border border-outline-variant/30" href="#" onclick="window.history.back(); return false;"><span class="material-symbols-outlined text-[20px]">arrow_back</span></a><div class="flex flex-col min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-title-lg text-title-lg tracking-tight text-on-surface font-bold leading-tight truncate">Astra — Token Detail &amp; Security Audit</span><span class="font-label-caps text-[9px] bg-tertiary-container/30 border border-tertiary/40 px-1.5 py-0.5 rounded text-tertiary uppercase flex items-center gap-1 whitespace-nowrap"><span class="w-1 h-1 rounded-full bg-tertiary"></span>AUDIT ACTIVE</span></div><div class="flex items-center gap-1 font-label-caps text-label-caps text-on-surface-variant"><span class="font-numeric-md text-numeric-md text-tertiary font-semibold">98/100</span><span>SCORE</span><span class="text-outline">•</span><span class="text-primary font-medium">SOL/USDC</span></div></div></div><div class="flex items-center gap-1 shrink-0"><button aria-label="Search" class="min-w-[38px] min-h-[38px] w-9 h-9 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[19px]">search</span></button><button aria-label="Bookmark Token" class="min-w-[38px] min-h-[38px] w-9 h-9 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[19px]">star</span></button><button aria-label="Share Security Report" class="min-w-[38px] min-h-[38px] w-9 h-9 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[19px]">share</span></button></div></div></div></header><main class="flex flex-col relative w-full pt-28 pb-32 bg-surface"><div class="flex flex-col w-full px-margin space-y-space-md relative pb-6">
+<!-- Ambient Light Bleed (AI Enclave Aura) -->
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-32 bg-primary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Security Header Plate (Tier 2 Glass Panel) -->
+<section class="relative w-full rounded-xl bg-surface-container/85 backdrop-blur-xl p-space-md shadow-xl flex flex-col gap-space-sm overflow-hidden">
+<div class="absolute top-0 right-0 w-28 h-28 bg-tertiary-container/15 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-caps text-label-caps uppercase text-tertiary tracking-widest font-semibold">MPC Enclave Signer</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-high px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px] text-primary" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span class="font-label-caps text-label-caps text-primary tracking-wider">NONCE #1043</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold">Transaction Intent</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Solana Mainnet-Beta • Jito Bundled Block</p>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px] text-tertiary animate-spin" style="animation-duration: 4s;">timelapse</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold" id="countdown-text">18s</span>
+</div>
+<span class="font-label-caps text-[9px] text-on-surface-variant uppercase mt-0.5">Quote TTL</span>
+</div>
+</div>
+<!-- Micro Dynamic Bar Indicator for Quote TTL -->
+<div class="w-full bg-surface-container-lowest h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-gradient-to-r from-primary to-tertiary h-full w-full rounded-full transition-all duration-1000 ease-linear" id="quote-progress"></div>
+</div>
+</section>
+<!-- Direction & Token Pair Showcase (Bento Card Split) -->
+<section class="w-full rounded-xl bg-surface-container-high/90 backdrop-blur-xl p-space-md shadow-xl flex flex-col gap-space-md relative">
+<!-- Spend Stack -->
+<div class="flex items-center justify-between bg-surface-container-low/90 rounded-lg p-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">toll</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">You Spend</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-numeric-hero text-numeric-hero text-on-surface font-bold tracking-tight">1.50</span>
+<span class="font-title-lg text-title-lg text-primary font-bold">SOL</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-numeric-md text-numeric-md text-on-surface font-medium block">≈ $270.45</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">USD VALUE</span>
+</div>
+</div>
+<!-- Vector Flow Separator -->
+<div class="relative flex items-center justify-center -my-2.5">
+<div class="w-full h-px bg-surface-container-highest"></div>
+<div class="absolute bg-surface-container-lowest text-primary p-1.5 rounded-full flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+</div>
+</div>
+<!-- Estimated Output Stack -->
+<div class="flex items-center justify-between bg-surface-container-low/90 rounded-lg p-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-tertiary text-[22px]" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Estimated Yield</span>
+<span class="font-label-caps text-[9px] bg-tertiary-container/30 text-tertiary px-1 py-0.2 rounded font-semibold uppercase">Min Enforced</span>
+</div>
+<div class="flex items-baseline gap-1.5">
+<span class="font-numeric-lg text-numeric-lg text-tertiary font-bold tracking-tight truncate">7,914,600</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">$BONK</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-numeric-md text-numeric-md text-on-surface-variant block">≥ 7,875,000</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">GUARANTEED</span>
+</div>
+</div>
+<!-- Tabular Exchange Rate Strip -->
+<div class="flex items-center justify-between bg-surface-container-lowest px-3 py-2 rounded-lg font-numeric-md text-numeric-md text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">swap_horiz</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Execution Rate:</span>
+</div>
+<span class="text-on-surface font-semibold">1 SOL = 5,276,400 $BONK</span>
+</div>
+</section>
+<!-- Security Policy Verification Telemetry Matrix -->
+<section class="w-full rounded-xl bg-surface-container/85 backdrop-blur-xl p-space-md shadow-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-title-md text-title-md text-on-surface font-bold">Policy &amp; Security Verification</span>
+</div>
+<span class="font-label-caps text-label-caps bg-surface-container-high text-tertiary px-2 py-0.5 rounded uppercase">Passed 6/6</span>
+</div>
+<!-- Verification Grid Items -->
+<div class="grid grid-cols-1 gap-2 pt-1">
+<!-- Check 1: Contract Risk Check -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<div>
+<span class="font-title-md text-body-md text-on-surface font-semibold block leading-tight">Contract Risk Check</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mint Authority Revoked • LP 100% Burned</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-tertiary font-bold px-1.5 py-0.5 bg-surface-container-lowest rounded">PASSED</span>
+</div>
+<!-- Check 2: Safety Limits -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<div>
+<span class="font-title-md text-body-md text-on-surface font-semibold block leading-tight">Safety Limit Ceiling</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1.50 SOL ≤ 5.00 SOL daily cap</span>
+</div>
+</div>
+<span class="font-numeric-md text-numeric-md text-on-surface">30% OF CAP</span>
+</div>
+<!-- Check 3: Slippage Cap & Price Impact -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+<div>
+<span class="font-title-md text-body-md text-on-surface font-semibold block leading-tight">Strict Slippage Guard</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">0.5% max limit • Est. Impact: 0.04%</span>
+</div>
+</div>
+<span class="font-numeric-md text-numeric-md text-tertiary font-medium">PROTECTED</span>
+</div>
+<!-- Check 4: Routing & Fees Composite -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[13px] font-bold">bolt</span>
+</div>
+<div>
+<span class="font-title-md text-body-md text-on-surface font-semibold block leading-tight">Jito MEV Shield &amp; Tip</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Anti-Frontrun Private Bundle</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-numeric-md text-numeric-md text-on-surface font-medium block">0.005 SOL</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">PRIORITY</span>
+</div>
+</div>
+<!-- Check 5: Protocol Routing Map -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-secondary-container/40 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[13px]">route</span>
+</div>
+<div>
+<span class="font-title-md text-body-md text-on-surface font-semibold block leading-tight">Jupiter Ultra Routing</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Raydium CLMM (65%) + Orca Whirlpools (35%)</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">MULTI-DEX</span>
+</div>
+<!-- Check 6: Base Network Gas -->
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[13px]">local_gas_station</span>
+</div>
+<div>
+<span class="font-title-md text-body-md text-on-surface font-semibold block leading-tight">Solana L1 Base Gas</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Standard network compute unit budget</span>
+</div>
+</div>
+<span class="font-numeric-md text-numeric-md text-on-surface-variant">~0.000005 SOL ($0.001)</span>
+</div>
+</div>
+</section>
+<!-- Target Signer Vault Footprint -->
+<section class="w-full rounded-xl bg-surface-container-lowest p-space-md shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[17px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-on-surface-variant uppercase">Authorized Signing Vault</span>
+<span class="font-title-md text-title-md text-on-surface font-bold tracking-tight truncate">ASTRA Embedded Vault (8bKv...9Pq2)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Post-Execution Balance:</span>
+<div class="flex items-baseline gap-1">
+<span class="font-numeric-md text-numeric-md text-on-surface font-bold">168.75 SOL</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">REMAINING</span>
+</div>
+</div>
+</section>
+<!-- Interactive Action Execution Suite (Never ambiguous 'Continue') -->
+<section class="w-full flex flex-col gap-2.5 pt-1">
+<!-- Primary Affirmative Cryptographic Trigger -->
+<button class="w-full h-14 rounded-xl bg-primary text-on-primary font-title-lg text-title-lg font-bold flex items-center justify-center gap-space-sm shadow-[0_0_24px_rgba(205,189,255,0.4)] hover:brightness-110 active:scale-[0.98] transition-all" id="approve-sign-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">fingerprint</span>
+<span>Approve &amp; Sign Transaction</span>
+</button>
+<!-- Secondary Definitive Discard Action -->
+<button class="w-full h-12 rounded-xl bg-surface-container-high/80 text-on-surface font-title-md text-title-md font-semibold flex items-center justify-center gap-2 hover:bg-surface-container-highest active:scale-[0.98] transition-all" id="reject-discard-btn" type="button">
+<span class="material-symbols-outlined text-error text-[20px]">close</span>
+<span class="text-on-surface">Reject &amp; Discard Intent</span>
+</button>
+</section>
+<!-- Legal / Autonomous Protocol Clause -->
+<footer class="w-full text-center px-space-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+      By signing, you authorize cryptographic execution via your MPC-sharded trading enclave on Solana Mainnet. Transactions are non-reversible once broadcasted to Jito validators.
+    </p>
+</footer>
+</div>
+<!-- Micro-Interaction Logic for Countdown & Button Press -->
+<script>
+  (function() {
+    let timeLeft = 18;
+    const countdownEl = document.getElementById('countdown-text');
+    const progressEl = document.getElementById('quote-progress');
+    const approveBtn = document.getElementById('approve-sign-btn');
+    const rejectBtn = document.getElementById('reject-discard-btn');
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      if (timeLeft >= 0) {
+        if (countdownEl) countdownEl.textContent = timeLeft + 's';
+        if (progressEl) {
+          const pct = (timeLeft / 18) * 100;
+          progressEl.style.width = pct + '%';
+        }
+      } else {
+        clearInterval(timer);
+        if (countdownEl) {
+          countdownEl.textContent = 'Expired';
+          countdownEl.classList.add('text-error');
+        }
+        if (approveBtn) {
+          approveBtn.disabled = true;
+          approveBtn.classList.add('opacity-50', 'pointer-events-none');
+          approveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">timer_off</span><span>Quote Expired • Refresh</span>';
+        }
+      }
+    }, 1000);
+
+    if (approveBtn) {
+      approveBtn.addEventListener('click', function() {
+        this.innerHTML = '<span class="material-symbols-outlined text-[24px] animate-spin">sync</span><span>Broadcasting to Jito MEV...</span>';
+        this.classList.add('bg-tertiary', 'text-on-tertiary');
+        setTimeout(() => {
+          this.innerHTML = '<span class="material-symbols-outlined text-[24px]">verified</span><span>Signature Confirmed</span>';
+        }, 1200);
+      });
+    }
+
+    if (rejectBtn) {
+      rejectBtn.addEventListener('click', function() {
+        if (window.history && window.history.length > 1) {
+          window.history.back();
+        } else {
+          this.innerHTML = '<span class="material-symbols-outlined text-[20px]">block</span><span>Intent Cancelled</span>';
+          this.classList.add('opacity-70');
+        }
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-bold shadow-[0_0_16px_rgba(205,189,255,0.3)] bg-surface-container-high/90"><div class="pointer-events-auto mx-margin mb-space-md h-16 w-full max-w-md rounded-full bg-surface-container-lowest/85 backdrop-blur-xl flex items-center justify-around px-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.55)] border border-primary/20"><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-home-dashboard" href="#"><span class="material-symbols-outlined text-[22px]">view_quilt</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Home</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-primary font-bold transition-all" data-path="astra-trade-terminal" href="#"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">candlestick_chart</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Trade</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-discover-meme-scanner" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Discover</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-agent-chat-autonomous-loop" href="#"><span class="material-symbols-outlined text-[22px]">neurology</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Agent</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="astra-multi-wallet-embedded-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Wallet</span></a></div></nav></body></html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Dark Titanium Coin Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#151921" />
+
+    <!-- Neon Mint Rim -->
+    <path
+        android:pathData="M24,4 A20,20 0 1,0 24,44 A20,20 0 1,0 24,4 Z"
+        android:strokeColor="#A4E65E"
+        android:strokeWidth="1.2" />
+
+    <!-- Inner Groove -->
+    <path
+        android:pathData="M24,7 A17,17 0 1,0 24,41 A17,17 0 1,0 24,7 Z"
+        android:strokeColor="#242B35"
+        android:strokeWidth="0.8" />
+
+    <!-- Central Faceted Crystal Gem -->
+    <path
+        android:pathData="M24,14 L32,22 L24,34 L16,22 Z"
+        android:fillColor="#1F2833"
+        android:strokeColor="#A4E65E"
+        android:strokeWidth="1.5" />
+    <path
+        android:pathData="M16,22 L32,22 M24,14 L24,34"
+        android:strokeColor="#A4E65E"
+        android:strokeWidth="1" />
+</vector>
+

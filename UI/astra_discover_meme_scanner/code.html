@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#2f0084", "on-surface": "#e2e2ec", "tertiary-fixed": "#71fac8", "on-secondary": "#002b73", "surface-container": "#1d1f27", "error-container": "#93000a", "on-tertiary": "#003828", "on-tertiary-fixed-variant": "#00513b", "on-secondary-container": "#a2baff", "inverse-primary": "#6645c8", "on-surface-variant": "#cac4d6", "on-error-container": "#ffdad6", "secondary-container": "#0344aa", "surface-variant": "#33343c", "surface-container-high": "#282a31", "background": "#11131a", "on-tertiary-container": "#003122", "primary-container": "#9a7bff", "outline": "#948e9f", "tertiary-container": "#00a47a", "error": "#ffb4ab", "surface-tint": "#cdbdff", "on-background": "#e2e2ec", "on-secondary-fixed": "#001848", "primary-fixed-dim": "#cdbdff", "surface-dim": "#11131a", "inverse-on-surface": "#2e3038", "on-primary-fixed": "#20005f", "inverse-surface": "#e2e2ec", "on-primary-fixed-variant": "#4e29ae", "on-primary": "#370096", "surface-bright": "#373941", "surface-container-low": "#191b23", "surface": "#11131a", "outline-variant": "#494553", "secondary": "#b2c5ff", "on-secondary-fixed-variant": "#0040a1", "secondary-fixed": "#dae2ff", "primary": "#cdbdff", "tertiary-fixed-dim": "#51ddad", "primary-fixed": "#e7deff", "on-tertiary-fixed": "#002116", "tertiary": "#51ddad", "surface-container-highest": "#33343c", "secondary-fixed-dim": "#b2c5ff", "on-error": "#690005", "surface-container-lowest": "#0c0e15" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "0.75rem", "margin": "1rem", "space-xl": "1.5rem", "space-lg": "1rem", "space-sm": "0.5rem", "gutter": "0.75rem", "space-xs": "0.25rem" }, "fontFamily": { "title-lg": ["Geist"], "headline-md": ["Space Grotesk"], "numeric-hero": ["Space Grotesk"], "headline-xl": ["Space Grotesk"], "body-sm": ["Geist"], "title-md": ["Geist"], "body-md": ["Geist"], "label-caps": ["JetBrains Mono"], "numeric-lg": ["JetBrains Mono"], "body-lg": ["Geist"], "numeric-md": ["JetBrains Mono"], "headline-lg": ["Space Grotesk"] }, "fontSize": { "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["20px", {"lineHeight": "26px", "fontWeight": "600"}], "numeric-hero": ["30px", {"lineHeight": "34px", "fontWeight": "700"}], "headline-xl": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-sm": ["11px", {"lineHeight": "15px", "fontWeight": "400"}], "title-md": ["15px", {"lineHeight": "20px", "fontWeight": "600"}], "body-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "600"}], "numeric-lg": ["18px", {"lineHeight": "22px", "fontWeight": "600"}], "body-lg": ["15px", {"lineHeight": "22px", "fontWeight": "400"}], "numeric-md": ["13px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-lg": ["26px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.4)]"><div class="h-28 flex flex-col justify-between px-margin pt-safe"><div class="h-7 flex items-center justify-between font-label-caps text-label-caps text-on-surface-variant tracking-wider"><span class="font-numeric-md text-numeric-md text-on-surface font-semibold">09:41</span><div class="flex items-center gap-space-sm"><span class="flex items-center gap-1 font-numeric-md text-numeric-md text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>18ms</span><span class="material-symbols-outlined text-[14px] leading-none">network_cell</span><span class="font-numeric-md text-numeric-md">5G</span><span class="material-symbols-outlined text-[14px] leading-none">wifi</span><span class="material-symbols-outlined text-[16px] leading-none text-on-surface">battery_charging_full</span></div></div><div class="h-16 flex items-center justify-between pb-space-xs"><div class="flex items-center gap-space-md"><img alt="ASTRA Core Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XU7YRUX2D6AMkdxVx0yEVAG3cwToZpNdxCbF0Nxa60Jk9VhdhInZt5J5nrnhe4liyylnATkPbKDyTNrC83oDmhsH09FNeWaj--abkCL2WECgCet4LDTSA2BCaqs02a_utZ_CyVgJGb4jMoBiD5ZEGNJeIhqMau2YE4Js_Jsz7D66cIrzNlhyPBgpwbnLyeOsLY-41fA7aKp8f9iV2RmEA5L4jiQveYqa0eqFmjvo7hDQ"/><div class="flex flex-col"><div class="flex items-center gap-space-xs"><div class="relative flex items-center justify-center w-2 h-2"><span class="absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75 animate-ping"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-tertiary"></span></div><span class="font-headline-md text-headline-md tracking-tight text-on-surface font-bold">ASTRA</span><span class="font-label-caps text-label-caps bg-surface-container-high px-1.5 py-0.5 rounded text-tertiary uppercase">OS 2.4</span></div><div class="flex items-center gap-1"><span class="font-title-md text-title-md text-on-surface font-semibold">Market Radar</span><span class="text-outline font-body-sm text-body-sm">•</span><span class="font-label-caps text-label-caps text-tertiary tracking-wide uppercase">ONLINE</span></div></div></div><div class="flex items-center gap-space-sm"><button class="min-h-[44px] h-11 px-space-md rounded-full bg-surface-container-high/70 hover:bg-surface-container-highest flex items-center gap-space-xs transition-colors" type="button"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-caps text-label-caps text-on-surface font-medium">sol...49x1</span><span class="material-symbols-outlined text-[16px] text-on-surface-variant">unfold_more</span></button><button class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-surface-container-high/50 hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors relative" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full pt-28 pb-28 bg-surface"><div class="flex flex-col w-full px-margin pb-6 gap-space-lg select-none">
+<!-- Interactive Ambient HUD Ribbon -->
+<div class="w-full flex items-center justify-between py-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="relative flex items-center justify-center w-2.5 h-2.5">
+<span class="absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-70 animate-ping"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Raydium &amp; Pump AMM Stream</span>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-high px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[12px] text-tertiary">sensors</span>
+<span class="font-label-caps text-label-caps text-tertiary font-bold" id="scanner-latency">2,418 TPS</span>
+</div>
+</div>
+<!-- Search & Command Input -->
+<div class="flex flex-col gap-space-sm">
+<div class="relative w-full flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">search</span>
+<input class="w-full h-12 bg-surface-container-high/90 focus:bg-surface-container-highest text-on-surface placeholder:text-outline font-body-md text-body-md pl-11 pr-24 rounded-xl outline-none transition-all" id="radar-search-input" placeholder="Scan ticker, pair, or mint hash..." type="text"/>
+<div class="absolute right-2 flex items-center gap-1">
+<button class="hidden min-w-[28px] h-7 px-1.5 rounded-lg bg-surface-variant hover:bg-surface-bright text-on-surface-variant text-label-caps font-label-caps items-center justify-center" id="clear-search-btn">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+<button class="min-h-[32px] h-8 px-2.5 rounded-lg bg-surface-container-lowest hover:bg-surface-bright flex items-center gap-1 text-on-surface font-label-caps text-label-caps transition-colors" id="toggle-filter-btn">
+<span class="material-symbols-outlined text-[14px] text-primary">tune</span>
+<span>Filters</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary ml-0.5" id="active-filter-dot"></span>
+</button>
+</div>
+</div>
+<!-- Filter Chips Scroll Area -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="filter-chip active shrink-0 min-h-[32px] h-8 px-3 rounded-full bg-primary text-on-primary flex items-center gap-1.5 font-label-caps text-label-caps uppercase transition-transform active:scale-95 shadow-sm" data-category="all">
+<span>🔥</span>
+<span>New Pairs</span>
+<span class="bg-on-primary/20 px-1 py-0.2 rounded font-numeric-md text-[10px]">142</span>
+</button>
+<button class="filter-chip shrink-0 min-h-[32px] h-8 px-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 font-label-caps text-label-caps uppercase transition-transform active:scale-95" data-category="trending">
+<span>🚀</span>
+<span>Trending</span>
+</button>
+<button class="filter-chip shrink-0 min-h-[32px] h-8 px-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 font-label-caps text-label-caps uppercase transition-transform active:scale-95" data-category="volume">
+<span>⚡</span>
+<span>Volume Spike</span>
+</button>
+<button class="filter-chip shrink-0 min-h-[32px] h-8 px-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 font-label-caps text-label-caps uppercase transition-transform active:scale-95" data-category="liquidity">
+<span>💧</span>
+<span>High Liq</span>
+</button>
+<button class="filter-chip shrink-0 min-h-[32px] h-8 px-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 font-label-caps text-label-caps uppercase transition-transform active:scale-95" data-category="watchlist">
+<span class="material-symbols-outlined text-[14px] text-amber-300">star</span>
+<span>Watchlist</span>
+</button>
+</div>
+</div>
+<!-- Advanced Tactical Filter Drawer Accordion -->
+<div class="hidden flex-col gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-inner transition-all duration-200" id="filter-accordion">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+<span class="font-title-md text-title-md text-on-surface">Precision Radar Guard</span>
+</div>
+<button class="font-label-caps text-label-caps text-primary hover:underline uppercase" id="reset-filters">Reset Defaults</button>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1 p-2.5 rounded-lg bg-surface-container">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-body-sm text-body-sm">Min Liquidity</span>
+<span class="font-numeric-md text-numeric-md text-tertiary" id="liq-val">$50K+</span>
+</div>
+<input class="w-full accent-primary h-1 bg-surface-variant rounded cursor-pointer mt-1" id="liq-slider" max="250" min="10" type="range" value="50"/>
+</div>
+<div class="flex flex-col gap-1 p-2.5 rounded-lg bg-surface-container">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-body-sm text-body-sm">Min Volume (5m)</span>
+<span class="font-numeric-md text-numeric-md text-tertiary" id="vol-val">$100K+</span>
+</div>
+<input class="w-full accent-primary h-1 bg-surface-variant rounded cursor-pointer mt-1" id="vol-slider" max="500" min="20" type="range" value="100"/>
+</div>
+<div class="flex flex-col gap-1 p-2.5 rounded-lg bg-surface-container">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-body-sm text-body-sm">Max Token Age</span>
+<span class="font-numeric-md text-numeric-md text-secondary" id="age-val">&lt;6h</span>
+</div>
+<input class="w-full accent-secondary h-1 bg-surface-variant rounded cursor-pointer mt-1" id="age-slider" max="24" min="1" type="range" value="6"/>
+</div>
+<div class="flex flex-col justify-between p-2.5 rounded-lg bg-surface-container">
+<div class="flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface">Exclude High Risk</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="risk-toggle" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-tertiary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-surface-variant after:border after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
+</label>
+</div>
+<span class="font-label-caps text-label-caps text-outline">Locks &gt; 90% LP &amp; Dev &lt; 5%</span>
+</div>
+</div>
+</div>
+<!-- Real-Time Scanner Stream List -->
+<div class="flex flex-col gap-space-md" id="cards-container">
+<!-- CARD 1: $FUDO -->
+<div class="token-card group flex flex-col rounded-xl bg-surface-container p-space-md gap-space-md shadow-md transition-all hover:bg-surface-container-high" data-risk="low" data-token="fudo">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative shrink-0 w-11 h-11 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Cybernetic stylized Shiba Inu samurai avatar mascot with neon teal sunglasses against dark cyberspace grid, detailed digital 3D icon rendering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVj3Y6pEybXP0iKJbjcZKlfkOJjplL9PFHD608mTfgS-MNgcU04hl3K5CcvhIz1RdoOGxtT0fVTEvoi4aBw-k4Izn7Bgav95QWXl8NpIIrdIrDB2-lWgpQUKjVeK2YfHIGZsA1OxJ0zmzNaf-PyZef1L5XVDEfOSZL6h6AgT50XbJ5FWrl-73es1lhaCU5Gpq7I6NaPbdiPPiV6SfboVA5von360H1q5HCVNMG71Ul"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-tertiary rounded-full shadow-sm"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight truncate">$FUDO</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">18m ago</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Fudo Dog • G8Yp...9w2A</span>
+</div>
+</div>
+<!-- Risk & Pin Action -->
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Audit Passed</span>
+</div>
+<button class="watchlist-btn min-w-[32px] min-h-[32px] w-8 h-8 rounded-full bg-surface-container-highest hover:bg-surface-bright flex items-center justify-center text-outline hover:text-amber-300 transition-colors" data-active="false">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Matrix Bento Grid -->
+<div class="grid grid-cols-4 gap-2 bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">MCap</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">$420.5K</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">Liq (SOL)</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">$84.2K</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">5m Chg</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+240.8%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">1h Chg</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+412.0%</span>
+</div>
+</div>
+<!-- Holders & Fast Sparkline telemetry row -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">group</span>
+<span>1,842 holders</span>
+</div>
+<span class="text-surface-variant">•</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px] text-tertiary">lock</span>
+<span class="text-tertiary">LP 100% Burned</span>
+</div>
+</div>
+<!-- Sparkline visualization SVG -->
+<svg class="w-20 h-5 overflow-visible" viewbox="0 0 80 20">
+<path d="M 0 16 Q 15 14 30 18 T 50 8 T 70 4 L 80 2" fill="none" stroke="#51ddad" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Tactile Action Triggers -->
+<div class="grid grid-cols-3 gap-2 pt-0.5">
+<button class="buy-fast-btn col-span-2 min-h-[44px] h-11 px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-sm" data-amount="0.1" data-token="$FUDO">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Swap 0.1 SOL</span>
+<span class="font-numeric-md text-body-sm opacity-80">(~$18.4)</span>
+</button>
+<button class="ask-astra-btn min-h-[44px] h-11 px-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-title-md text-title-md flex items-center justify-center gap-1 transition-all active:scale-[0.98]" data-token="$FUDO">
+<span class="material-symbols-outlined text-[18px] text-primary">neurology</span>
+<span>Audit AI</span>
+</button>
+</div>
+</div>
+<!-- CARD 2: $CATSOL -->
+<div class="token-card group flex flex-col rounded-xl bg-surface-container p-space-md gap-space-md shadow-md transition-all hover:bg-surface-container-high" data-risk="moderate" data-token="catsol">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative shrink-0 w-11 h-11 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Holographic futuristic cat with purple and cyan glowing cyber visor smiling, dark synthwave background, highly rendered 3D crypto game asset." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCes5Br4HxaFqDzZcFrVy87Zedi-Gx9ekCeC48mYpQPC_TSerLR6j6C6OKlif-I58EiWOxdMVaYJKGJ49WSZ9XkLilij5GNA8X6XDLqhuhWGsk39E8zFu9gRZDrS98ZwTQJABlaxLgcbru4R1pJdVhut6vqJ06Z7x3aQtiLbD7aLPR7RB8juP4eWhbFjGbis1zuLPWo1V5-xmf233GvTIhTBs_Qqp3beUVWE8xNV01n"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-amber-400 rounded-full shadow-sm"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight truncate">$CATSOL</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">1h 12m</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Solana Cat Army • 3xPt...89L1</span>
+</div>
+</div>
+<!-- Risk & Pin Action -->
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+<span>Dev Holds 8.2%</span>
+</div>
+<button class="watchlist-btn min-w-[32px] min-h-[32px] w-8 h-8 rounded-full bg-surface-container-highest hover:bg-surface-bright flex items-center justify-center text-outline hover:text-amber-300 transition-colors" data-active="false">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Matrix Bento Grid -->
+<div class="grid grid-cols-4 gap-2 bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">MCap</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">$1.24M</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">Liq (SOL)</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">$210K</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">5m Chg</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+88.4%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">1h Chg</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+94.6%</span>
+</div>
+</div>
+<!-- Holders & Fast Sparkline telemetry row -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">group</span>
+<span>4,120 holders</span>
+</div>
+<span class="text-surface-variant">•</span>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px] text-amber-300">warning</span>
+<span class="text-amber-300">Mint Unrevoked</span>
+</div>
+</div>
+<!-- Sparkline visualization SVG -->
+<svg class="w-20 h-5 overflow-visible" viewbox="0 0 80 20">
+<path d="M 0 12 Q 20 18 40 10 T 60 7 L 80 5" fill="none" stroke="#51ddad" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Tactile Action Triggers -->
+<div class="grid grid-cols-3 gap-2 pt-0.5">
+<button class="buy-fast-btn col-span-2 min-h-[44px] h-11 px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-title-md text-title-md flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-sm" data-amount="0.1" data-token="$CATSOL">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Swap 0.1 SOL</span>
+<span class="font-numeric-md text-body-sm opacity-80">(~$18.4)</span>
+</button>
+<button class="ask-astra-btn min-h-[44px] h-11 px-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-title-md text-title-md flex items-center justify-center gap-1 transition-all active:scale-[0.98]" data-token="$CATSOL">
+<span class="material-symbols-outlined text-[18px] text-primary">neurology</span>
+<span>Audit AI</span>
+</button>
+</div>
+</div>
+<!-- CARD 3: $NEOSOL -->
+<div class="token-card group flex flex-col rounded-xl bg-surface-container p-space-md gap-space-md shadow-md transition-all hover:bg-surface-container-high" data-risk="high" data-token="neosol">
+<!-- Card Header -->
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative shrink-0 w-11 h-11 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Matrix green digital glitch skull icon with wireframe cyber glasses, dark obsidian backdrop, 3D crypto token logo style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYxAPqZg6sTqFi9mGZIa0E5tG8C6mzXI_EqWeSXXPxtUtav_F-Q9fjE4GfOh5hCOMxPei4PUf-0VJmSZpUZxzmAZxIpzQnj-ITKmS0xXHWcsndp67ZwFacx5UKtc6UtiwbSUYxNesQi2i4-VvTeVH_SR9QqRi62pnlH1GjHIttiQQU8GTWtU-N-BC2vZUyIk5j2mI4LXXzZfMKmBjRJ4ZubIr7MFpWhLaYRqn1wCMI"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-error rounded-full shadow-sm"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight truncate">$NEOSOL</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">42m ago</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Neo Solana • 7Vnm...K2m9</span>
+</div>
+</div>
+<!-- Risk & Pin Action -->
+<div class="flex items-center gap-1.5 shrink-0">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-error font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span>LP Unlocked</span>
+</div>
+<button class="watchlist-btn min-w-[32px] min-h-[32px] w-8 h-8 rounded-full bg-surface-container-highest hover:bg-surface-bright flex items-center justify-center text-outline hover:text-amber-300 transition-colors" data-active="false">
+<span class="material-symbols-outlined text-[18px]">star</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Matrix Bento Grid -->
+<div class="grid grid-cols-4 gap-2 bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">MCap</span>
+<span class="font-numeric-md text-numeric-md text-on-surface font-semibold">$180.2K</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">Liq (SOL)</span>
+<span class="font-numeric-md text-numeric-md text-error font-semibold">$32.1K</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">5m Chg</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+520.1%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-outline uppercase">1h Chg</span>
+<span class="font-numeric-md text-numeric-md text-tertiary font-bold">+680.0%</span>
+</div>
+</div>
+<!-- Holders & Fast Sparkline telemetry row -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">group</span>
+<span>890 holders</span>
+</div>
+<span class="text-surface-variant">•</span>
+<div class="flex items-center gap-1 text-error font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]">gpp_maybe</span>
+<span>High Slippage Risk</span>
+</div>
+</div>
+<!-- Sparkline visualization SVG -->
+<svg class="w-20 h-5 overflow-visible" viewbox="0 0 80 20">
+<path d="M 0 19 L 20 16 L 35 17 L 50 6 L 65 8 L 80 1" fill="none" stroke="#51ddad" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<!-- Tactile Action Triggers -->
+<div class="grid grid-cols-3 gap-2 pt-0.5">
+<button class="buy-fast-btn col-span-2 min-h-[44px] h-11 px-3 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-title-md text-title-md flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]" data-amount="0.1" data-token="$NEOSOL">
+<span class="material-symbols-outlined text-[18px] text-error">bolt</span>
+<span>Risky Swap 0.1 SOL</span>
+</button>
+<button class="ask-astra-btn min-h-[44px] h-11 px-2 rounded-lg bg-surface-container-highest hover:bg-surface-bright text-on-surface font-title-md text-title-md flex items-center justify-center gap-1 transition-all active:scale-[0.98]" data-token="$NEOSOL">
+<span class="material-symbols-outlined text-[18px] text-primary">neurology</span>
+<span>Audit AI</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Real-time Agent Toast Container (Hidden by default, triggered on actions) -->
+<div class="hidden flex-col gap-2 p-3 rounded-xl bg-surface-container-high border-none shadow-xl transition-all" id="agent-toast">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold" id="toast-title">ASTRA AGENT REASONING</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" id="close-toast-btn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface" id="toast-message">Synthesizing liquidity distribution and dev wallet clustering...</p>
+<div class="w-full bg-surface-container-lowest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-2/3 animate-pulse"></div>
+</div>
+</div>
+<!-- Operational Sandbox & Aggregation Notice -->
+<div class="flex items-center gap-space-sm p-space-md rounded-xl bg-surface-container-lowest text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0">info</span>
+<p class="font-body-sm text-body-sm leading-relaxed">
+      Data aggregated from Solana RPC nodes &amp; Raydium pools. Demo sandbox mode active. Low latency trade simulation enabled.
+    </p>
+</div>
+</div>
+<script>
+  // Filter drawer toggle
+  const toggleFilterBtn = document.getElementById('toggle-filter-btn');
+  const filterAccordion = document.getElementById('filter-accordion');
+  toggleFilterBtn?.addEventListener('click', () => {
+    filterAccordion.classList.toggle('hidden');
+    filterAccordion.classList.toggle('flex');
+  });
+
+  // Range Slider readouts
+  const liqSlider = document.getElementById('liq-slider');
+  const liqVal = document.getElementById('liq-val');
+  liqSlider?.addEventListener('input', (e) => {
+    liqVal.textContent = `$${e.target.value}K+`;
+  });
+
+  const volSlider = document.getElementById('vol-slider');
+  const volVal = document.getElementById('vol-val');
+  volSlider?.addEventListener('input', (e) => {
+    volVal.textContent = `$${e.target.value}K+`;
+  });
+
+  const ageSlider = document.getElementById('age-slider');
+  const ageVal = document.getElementById('age-val');
+  ageSlider?.addEventListener('input', (e) => {
+    ageVal.textContent = `<${e.target.value}h`;
+  });
+
+  // Risk toggle filter behavior
+  const riskToggle = document.getElementById('risk-toggle');
+  const highRiskCards = document.querySelectorAll('[data-risk="high"]');
+  riskToggle?.addEventListener('change', (e) => {
+    highRiskCards.forEach(card => {
+      card.style.display = e.target.checked ? 'none' : 'flex';
+    });
+  });
+
+  // Filter chips tab logic
+  const filterChips = document.querySelectorAll('.filter-chip');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary');
+        c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      chip.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Watchlist Star toggle
+  const watchlistButtons = document.querySelectorAll('.watchlist-btn');
+  watchlistButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isActive = btn.getAttribute('data-active') === 'true';
+      if (isActive) {
+        btn.setAttribute('data-active', 'false');
+        btn.classList.remove('text-amber-300');
+        btn.classList.add('text-outline');
+      } else {
+        btn.setAttribute('data-active', 'true');
+        btn.classList.remove('text-outline');
+        btn.classList.add('text-amber-300');
+      }
+    });
+  });
+
+  // Interactive Toast triggers for Quick Buy & Ask ASTRA
+  const toast = document.getElementById('agent-toast');
+  const toastTitle = document.getElementById('toast-title');
+  const toastMessage = document.getElementById('toast-message');
+  const closeToast = document.getElementById('close-toast-btn');
+
+  closeToast?.addEventListener('click', () => {
+    toast.classList.add('hidden');
+    toast.classList.remove('flex');
+  });
+
+  // Fast Buy click
+  const buyButtons = document.querySelectorAll('.buy-fast-btn');
+  buyButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const token = btn.getAttribute('data-token');
+      toastTitle.textContent = `ORDER ROUTED • ${token}`;
+      toastMessage.textContent = `0.1 SOL order broadcasted via Jito MEV bundle. Slippage capped at 0.5%. Confirming block...`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+    });
+  });
+
+  // Ask Astra click
+  const astraButtons = document.querySelectorAll('.ask-astra-btn');
+  astraButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const token = btn.getAttribute('data-token');
+      toastTitle.textContent = `ASTRA DIAGNOSTIC • ${token}`;
+      if (token === '$NEOSOL') {
+        toastMessage.textContent = `⚠️ High Risk: Liquidity pool contract has no timelock. Top 3 wallets hold 41% of supply. Recommend caution.`;
+      } else if (token === '$CATSOL') {
+        toastMessage.textContent = `⚡ Moderate Risk: Active organic holder dispersal, but creator wallet retains 8.2% allocation.`;
+      } else {
+        toastMessage.textContent = `✅ Clean Contract: Mint authority revoked, metadata immutable, LP 100% burned in verified incinerator.`;
+      }
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+    });
+  });
+
+  // Dynamic search filtering
+  const searchInput = document.getElementById('radar-search-input');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  const cards = document.querySelectorAll('.token-card');
+
+  searchInput?.addEventListener('input', (e) => {
+    const val = e.target.value.toLowerCase().trim();
+    clearSearchBtn?.classList.toggle('hidden', val.length === 0);
+    clearSearchBtn?.classList.toggle('flex', val.length > 0);
+
+    cards.forEach(card => {
+      const tokenName = card.getAttribute('data-token') || '';
+      const text = card.textContent.toLowerCase();
+      if (text.includes(val) || tokenName.includes(val)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+
+  clearSearchBtn?.addEventListener('click', () => {
+    if (searchInput) {
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input'));
+    }
+  });
+
+  // Simulated TPS heartbeat
+  const latencyDisplay = document.getElementById('scanner-latency');
+  setInterval(() => {
+    if (latencyDisplay) {
+      const variation = 2400 + Math.floor(Math.random() * 80);
+      latencyDisplay.textContent = `${variation.toLocaleString()} TPS`;
+    }
+  }, 2500);
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-bold shadow-[0_0_12px_rgba(205,189,255,0.25)] bg-surface-container-high/90"><div class="pointer-events-auto mx-margin mb-space-md h-16 w-full max-w-md rounded-full bg-surface-container-lowest/85 backdrop-blur-xl flex items-center justify-around px-space-xs shadow-[0_8px_32px_rgba(0,0,0,0.55)]"><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="home-command" href="#"><span class="material-symbols-outlined text-[22px]">view_quilt</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Home</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="dex-terminal" href="#"><span class="material-symbols-outlined text-[22px]">candlestick_chart</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Trade</span></a><a aria-current="page" class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full transition-all text-primary font-bold shadow-[0_0_12px_rgba(205,189,255,0.25)] bg-surface-container-high/90" data-path="market-radar" href="#"><span class="material-symbols-outlined text-[22px]">radar</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Discover</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="agent-matrix" href="#"><span class="material-symbols-outlined text-[22px]">neurology</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Agent</span></a><a class="min-w-[44px] min-h-[44px] flex-1 py-1 flex flex-col items-center justify-center gap-0.5 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="solana-vault" href="#"><span class="material-symbols-outlined text-[22px]">account_balance_wallet</span><span class="font-label-caps text-label-caps uppercase tracking-wider">Wallet</span></a></div></nav></body></html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Black Night Coin Base -->
+    <path
+        android:pathData="M24,2 A22,22 0 1,0 24,46 A22,22 0 1,0 24,2 Z"
+        android:fillColor="#1B1C22" />
+
+    <!-- Cat Ears -->
+    <path
+        android:pathData="M14,19 L17,9 L23,17 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M34,19 L31,9 L25,17 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M16,18 L18,12 L21,17 Z"
+        android:fillColor="#FF80AB" />
+    <path
+        android:pathData="M32,18 L30,12 L27,17 Z"
+        android:fillColor="#FF80AB" />
+
+    <!-- Cat Head -->
+    <path
+        android:pathData="M14,22 C13,31 16,38 24,38 C32,38 35,31 34,22 C34,16 14,16 14,22 Z"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Cool Sunglasses -->
+    <path
+        android:pathData="M16,21 L32,21 L31,27 L25,27 L24,24 L23,27 L17,27 Z"
+        android:fillColor="#212121" />
+
+    <!-- Pink Nose -->
+    <path
+        android:pathData="M23,29 L25,29 L24,30.5 Z"
+        android:fillColor="#FF80AB" />
+</vector>
+
