@@ -7,6 +7,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import com.astra.agent.core.crypto.SolanaAddressValidator
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.InetAddress
@@ -1064,7 +1065,19 @@ class AstraApiClient(
 
     suspend fun fetchLiveTokenDetail(mint: String): Result<LiveTokenDetail> = withContext(Dispatchers.IO) {
         try {
-            val dexUrl = "https://api.dexscreener.com/latest/dex/tokens/$mint"
+            val cleanMint = mint.trim()
+            if (!SolanaAddressValidator.isValidSolanaAddress(cleanMint)) {
+                if (SolanaAddressValidator.isEvmAddress(cleanMint)) {
+                    return@withContext Result.failure(
+                        IllegalArgumentException("Alamat EVM (0x...) terdeteksi. ASTRA fokus khusus pada ekosistem Solana. Token tidak ditemukan di Solana.")
+                    )
+                }
+                return@withContext Result.failure(
+                    IllegalArgumentException("Contract Address Solana tidak valid. Pastikan alamat Base58 Solana (32-44 karakter).")
+                )
+            }
+
+            val dexUrl = "https://api.dexscreener.com/latest/dex/tokens/$cleanMint"
             val request = Request.Builder().url(dexUrl).get().build()
             val response = client.newCall(request).execute()
             val body = response.body?.string() ?: ""
@@ -1074,9 +1087,22 @@ class AstraApiClient(
             val json = JSONObject(body)
             val pairs = json.optJSONArray("pairs") ?: JSONArray()
             if (pairs.length() == 0) {
-                return@withContext Result.failure(Exception("Token has no active DEX pools on Solana"))
+                return@withContext Result.failure(Exception("Token tidak ditemukan di DEX Solana."))
             }
-            val pair = pairs.getJSONObject(0)
+
+            // Filter khusus pair di blockchain Solana (tolak pair dari chain EVM)
+            var solanaPair: JSONObject? = null
+            for (i in 0 until pairs.length()) {
+                val p = pairs.optJSONObject(i) ?: continue
+                if (p.optString("chainId").equals("solana", ignoreCase = true)) {
+                    solanaPair = p
+                    break
+                }
+            }
+            if (solanaPair == null) {
+                return@withContext Result.failure(Exception("Token tidak ditemukan di jaringan Solana (hanya token Solana yang didukung)."))
+            }
+            val pair = solanaPair
             val baseToken = pair.getJSONObject("baseToken")
             val symbol = baseToken.optString("symbol", "").uppercase()
             val name = baseToken.optString("name", symbol)
@@ -1285,14 +1311,23 @@ class AstraApiClient(
                 val json = JSONObject(body)
                 val pairs = json.optJSONArray("pairs")
                 if (pairs != null && pairs.length() > 0) {
-                    val p = pairs.getJSONObject(0)
-                    pairAddress = p.optString("pairAddress")
-                    currentPrice = p.optDouble("priceUsd", 0.0).toFloat()
-                    val pc = p.optJSONObject("priceChange")
-                    change5m = pc?.optDouble("m5", 0.0)?.toFloat() ?: 0f
-                    change1h = pc?.optDouble("h1", 0.0)?.toFloat() ?: 0f
-                    change24h = pc?.optDouble("h24", 0.0)?.toFloat() ?: 0f
-                    vol24h = p.optJSONObject("volume")?.optDouble("h24", 0.0)?.toFloat() ?: 1000f
+                    var solanaPair: JSONObject? = null
+                    for (i in 0 until pairs.length()) {
+                        val p = pairs.optJSONObject(i) ?: continue
+                        if (p.optString("chainId").equals("solana", ignoreCase = true)) {
+                            solanaPair = p
+                            break
+                        }
+                    }
+                    if (solanaPair != null) {
+                        pairAddress = solanaPair.optString("pairAddress")
+                        currentPrice = solanaPair.optDouble("priceUsd", 0.0).toFloat()
+                        val pc = solanaPair.optJSONObject("priceChange")
+                        change5m = pc?.optDouble("m5", 0.0)?.toFloat() ?: 0f
+                        change1h = pc?.optDouble("h1", 0.0)?.toFloat() ?: 0f
+                        change24h = pc?.optDouble("h24", 0.0)?.toFloat() ?: 0f
+                        vol24h = solanaPair.optJSONObject("volume")?.optDouble("h24", 0.0)?.toFloat() ?: 1000f
+                    }
                 }
             }
 

@@ -81,6 +81,7 @@ import com.astra.agent.core.components.FintechDivider
 import com.astra.agent.core.components.FintechPrimaryButton
 import com.astra.agent.core.components.FintechSecondaryButton
 import com.astra.agent.core.components.PriceChangeBadge
+import com.astra.agent.core.crypto.SolanaAddressValidator
 import com.astra.agent.core.components.TokenLogoImage
 import com.astra.agent.core.components.TokenPositionPnlCard
 import com.astra.agent.core.i18n.LocalAstraStrings
@@ -221,6 +222,7 @@ fun TradeTerminalScreen(
     var showApprovalDialog by remember { mutableStateOf(false) }
     var transactionSuccessMsg by remember { mutableStateOf<String?>(null) }
     var transactionErrorMsg by remember { mutableStateOf<String?>(null) }
+    var caValidationError by remember { mutableStateOf<String?>(null) }
 
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
@@ -274,10 +276,21 @@ fun TradeTerminalScreen(
 
     // Load Live Market Details & record to Recent Tokens
     fun loadTokenData(targetMint: String = mint) {
+        val cleanTarget = targetMint.trim()
+        if (SolanaAddressValidator.isEvmAddress(cleanTarget)) {
+            caValidationError = "⚠️ Alamat EVM (0x...) terdeteksi! ASTRA fokus khusus pada ekosistem Solana. Token selain Solana tidak ditemukan."
+            return
+        }
+        if (!SolanaAddressValidator.isValidSolanaAddress(cleanTarget)) {
+            caValidationError = "⚠️ Bukan Contract Address Solana yang valid (Base58, 32-44 karakter). Token tidak ditemukan."
+            return
+        }
+
         scope.launch {
             isLoadingDetail = true
-            val res = apiClient.fetchLiveTokenDetail(targetMint)
+            val res = apiClient.fetchLiveTokenDetail(cleanTarget)
             res.onSuccess {
+                caValidationError = null
                 liveDetail = it
                 ticker = it.ticker
                 tokenName = it.name
@@ -290,6 +303,9 @@ fun TradeTerminalScreen(
                 )
                 saveRecentToken(recentPrefs, recentItem)
                 recentTokens = loadRecentTokens(recentPrefs)
+            }
+            res.onFailure { err ->
+                caValidationError = err.message ?: "Token tidak ditemukan di DEX Solana."
             }
             isLoadingDetail = false
         }
@@ -483,15 +499,32 @@ fun TradeTerminalScreen(
                         value = searchCaInput,
                         onValueChange = { input ->
                             searchCaInput = input.trim()
-                            if (searchCaInput.length >= 32) {
+                            if (searchCaInput.isBlank()) {
+                                caValidationError = null
+                            } else if (SolanaAddressValidator.isEvmAddress(searchCaInput)) {
+                                caValidationError = "⚠️ Alamat EVM (0x...) terdeteksi! ASTRA fokus khusus pada ekosistem Solana. Token selain Solana tidak ditemukan."
+                            } else if (searchCaInput.length in 32..44 && SolanaAddressValidator.isValidSolanaAddress(searchCaInput)) {
+                                caValidationError = null
                                 mint = searchCaInput
+                                loadTokenData(searchCaInput)
+                            } else if (searchCaInput.length > 44) {
+                                caValidationError = "⚠️ Panjang CA melebihi batas alamat Solana (maksimal 44 karakter)."
+                            } else {
+                                caValidationError = null
                             }
                         },
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = {
                             if (searchCaInput.isNotBlank()) {
-                                mint = searchCaInput
-                                loadTokenData(searchCaInput)
+                                if (SolanaAddressValidator.isEvmAddress(searchCaInput)) {
+                                    caValidationError = "⚠️ Alamat EVM (0x...) terdeteksi! ASTRA khusus untuk ekosistem Solana. Token selain Solana tidak ditemukan."
+                                } else if (!SolanaAddressValidator.isValidSolanaAddress(searchCaInput)) {
+                                    caValidationError = "⚠️ Bukan Contract Address Solana yang valid (Base58, 32-44 karakter). Token tidak ditemukan."
+                                } else {
+                                    caValidationError = null
+                                    mint = searchCaInput
+                                    loadTokenData(searchCaInput)
+                                }
                             }
                         }),
                         placeholder = {
@@ -509,7 +542,10 @@ fun TradeTerminalScreen(
                             ) {
                                 if (searchCaInput.isNotBlank()) {
                                     IconButton(
-                                        onClick = { searchCaInput = "" },
+                                        onClick = { 
+                                            searchCaInput = "" 
+                                            caValidationError = null
+                                        },
                                         modifier = Modifier.size(24.dp)
                                     ) {
                                         Icon(
@@ -529,8 +565,15 @@ fun TradeTerminalScreen(
                                             val clip = clipboard.getText()?.text?.trim()
                                             if (!clip.isNullOrBlank()) {
                                                 searchCaInput = clip
-                                                mint = clip
-                                                loadTokenData(clip)
+                                                if (SolanaAddressValidator.isEvmAddress(clip)) {
+                                                    caValidationError = "⚠️ Alamat EVM (0x...) terdeteksi! ASTRA fokus khusus pada ekosistem Solana. Token selain Solana tidak ditemukan."
+                                                } else if (!SolanaAddressValidator.isValidSolanaAddress(clip)) {
+                                                    caValidationError = "⚠️ Bukan Contract Address Solana yang valid (Base58, 32-44 karakter). Token tidak ditemukan."
+                                                } else {
+                                                    caValidationError = null
+                                                    mint = clip
+                                                    loadTokenData(clip)
+                                                }
                                             }
                                         }
                                         .padding(horizontal = 8.dp, vertical = 5.dp)
@@ -550,12 +593,52 @@ fun TradeTerminalScreen(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor = AstraSurfaceSecondary,
                             unfocusedContainerColor = AstraSurfaceSecondary,
-                            focusedBorderColor = AstraAccentLime,
-                            unfocusedBorderColor = AstraBorderSubtle,
+                            focusedBorderColor = if (caValidationError != null) AstraNegative else AstraAccentLime,
+                            unfocusedBorderColor = if (caValidationError != null) AstraNegative else AstraBorderSubtle,
                             focusedTextColor = AstraTextPrimary,
                             unfocusedTextColor = AstraTextPrimary
                         )
                     )
+
+                    // Error banner if invalid CA or EVM detected
+                    if (caValidationError != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFF2E1518))
+                                .border(0.8.dp, AstraNegative, RoundedCornerShape(6.dp))
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                tint = AstraNegative,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = caValidationError!!,
+                                fontSize = 11.sp,
+                                color = AstraNegative,
+                                lineHeight = 15.sp,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = { caValidationError = null },
+                                modifier = Modifier.size(20.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Close,
+                                    contentDescription = "Dismiss",
+                                    tint = AstraNegative.copy(alpha = 0.7f),
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            }
+                        }
+                    }
 
                     Spacer(modifier = Modifier.height(10.dp))
 
@@ -1577,7 +1660,9 @@ fun TokenPickerDialog(
         }
     }
 
-    val isCustomCa = searchQuery.length >= 32 && !defaultBaseTokensList.any { it.mint.equals(searchQuery, ignoreCase = true) }
+    val isEvm = SolanaAddressValidator.isEvmAddress(searchQuery)
+    val isValidSolana = SolanaAddressValidator.isValidSolanaAddress(searchQuery)
+    val isCustomCa = isValidSolana && !defaultBaseTokensList.any { it.mint.equals(searchQuery, ignoreCase = true) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1680,7 +1765,81 @@ fun TokenPickerDialog(
                     )
                 )
 
-                // Custom CA option if user pasted 32+ character address
+                // EVM Warning Card if user pasted 0x...
+                if (isEvm) {
+                    FintechCard(
+                        backgroundColor = Color(0xFF2E1518),
+                        borderColor = AstraNegative,
+                        contentPadding = 10.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                tint = AstraNegative,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Alamat EVM (0x...) Terdeteksi",
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AstraNegative
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "ASTRA fokus khusus pada ekosistem Solana. Alamat EVM (Ethereum/BSC) tidak dapat diproses & tidak ditemukan di Solana.",
+                                    fontSize = 10.sp,
+                                    color = AstraTextMuted,
+                                    lineHeight = 14.sp
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Invalid CA Warning Card if input is long enough but not valid Base58
+                if (searchQuery.length >= 32 && !isEvm && !isValidSolana) {
+                    FintechCard(
+                        backgroundColor = Color(0xFF2E1518),
+                        borderColor = AstraNegative,
+                        contentPadding = 10.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = null,
+                                tint = AstraNegative,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Format CA Solana Tidak Valid",
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AstraNegative
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "Alamat Solana harus berupa Base58 (32-44 karakter). Pastikan tidak mengandung angka 0 atau huruf O, I, l.",
+                                    fontSize = 10.sp,
+                                    color = AstraTextMuted,
+                                    lineHeight = 14.sp
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Custom CA option if user pasted valid Solana 32-44 char Base58 address
                 if (isCustomCa) {
                     FintechCard(
                         backgroundColor = AstraSurfaceElevated,

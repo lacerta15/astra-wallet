@@ -111,6 +111,7 @@ import com.astra.agent.core.components.FintechSecondaryButton
 import com.astra.agent.core.components.PriceChangeBadge
 import com.astra.agent.core.components.TokenLogoImage
 import com.astra.agent.core.components.TokenLogoResolver
+import com.astra.agent.core.crypto.SolanaAddressValidator
 import com.astra.agent.core.i18n.LocalAstraStrings
 import com.astra.agent.data.AstraApiClient
 import com.astra.agent.data.LiveWalletPortfolio
@@ -2936,20 +2937,29 @@ fun AddWatchlistDialog(
                     onValueChange = {
                         query = it
                         errorMessage = null
-                        if (it.trim().length >= 32) {
-                            scope.launch {
-                                isLoading = true
-                                val res = apiClient.fetchLiveTokenDetail(it.trim())
-                                res.fold(
-                                    onSuccess = { detail ->
-                                        resolvedToken = detail
-                                        isLoading = false
-                                    },
-                                    onFailure = {
-                                        errorMessage = "Token tidak ditemukan di DexScreener"
-                                        isLoading = false
-                                    }
-                                )
+                        val trimmed = it.trim()
+                        if (SolanaAddressValidator.isEvmAddress(trimmed)) {
+                            errorMessage = "Alamat EVM (0x...) terdeteksi. ASTRA hanya beroperasi pada jaringan Solana. Token tidak ditemukan."
+                            resolvedToken = null
+                        } else if (trimmed.length >= 32) {
+                            if (!SolanaAddressValidator.isValidSolanaAddress(trimmed)) {
+                                errorMessage = "Bukan Contract Address Solana yang valid (Base58, 32-44 karakter)."
+                                resolvedToken = null
+                            } else {
+                                scope.launch {
+                                    isLoading = true
+                                    val res = apiClient.fetchLiveTokenDetail(trimmed)
+                                    res.fold(
+                                        onSuccess = { detail ->
+                                            resolvedToken = detail
+                                            isLoading = false
+                                        },
+                                        onFailure = { err ->
+                                            errorMessage = err.message ?: "Token tidak ditemukan di DEX Solana"
+                                            isLoading = false
+                                        }
+                                    )
+                                }
                             }
                         }
                     },

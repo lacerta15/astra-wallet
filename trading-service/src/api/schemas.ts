@@ -1,27 +1,37 @@
 import { z } from "zod";
 
+const SOLANA_PUBKEY_REGEX = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const solanaAddress = (fieldName: string) =>
+  z.string()
+    .refine((val) => !val.startsWith("0x") && !val.startsWith("0X"), {
+      message: `${fieldName}: EVM address (0x...) not supported. ASTRA is Solana-exclusive.`,
+    })
+    .refine((val) => SOLANA_PUBKEY_REGEX.test(val), {
+      message: `${fieldName}: Invalid Solana Base58 address (must be 32-44 Base58 chars).`,
+    });
+
 export const TokenQuerySchema = z.object({
-  mint: z.string().min(32, "Invalid Solana mint address"),
+  mint: solanaAddress("mint"),
 });
 
 export const SwapQuoteRequestSchema = z.object({
-  inputMint: z.string().min(32),
-  outputMint: z.string().min(32),
+  inputMint: solanaAddress("inputMint"),
+  outputMint: solanaAddress("outputMint"),
   amount: z.union([z.number().positive(), z.string().regex(/^\d+$/)]),
   slippageBps: z.number().int().min(1).max(5000).optional(),
 });
 
 export const BuildSwapRequestSchema = z.object({
   quote: z.object({
-    inputMint: z.string(),
-    outputMint: z.string(),
+    inputMint: solanaAddress("quote.inputMint"),
+    outputMint: solanaAddress("quote.outputMint"),
     inAmount: z.string(),
     outAmount: z.string(),
     priceImpactPct: z.number(),
     slippageBps: z.number(),
     rawQuote: z.any(),
   }),
-  userPublicKey: z.string().min(32),
+  userPublicKey: solanaAddress("userPublicKey"),
   wrapAndUnwrapSol: z.boolean().optional(),
   priorityFeeLamports: z.number().int().nonnegative().optional(),
 });
@@ -42,7 +52,7 @@ export const KillSwitchRequestSchema = z.object({
 });
 
 export const TrackWalletRequestSchema = z.object({
-  address: z.string().min(32, "Invalid Solana wallet address"),
+  address: solanaAddress("address"),
   label: z.string().min(1, "Label is required"),
   tier: z.enum(["WHALE", "KOL", "SNIPER", "SMART_MONEY"]).default("SMART_MONEY"),
   winRate: z.number().min(0).max(100).default(50),
@@ -51,7 +61,7 @@ export const TrackWalletRequestSchema = z.object({
 });
 
 export const SmartMoneyQuerySchema = z.object({
-  address: z.string().min(32).optional(),
+  address: solanaAddress("address").optional(),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
