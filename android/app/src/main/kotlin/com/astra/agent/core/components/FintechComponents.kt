@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -709,107 +711,167 @@ fun PortfolioSparklineChart(
 /**
  * Interactive Candlestick Chart:
  * Authentic green & red candles, wicks, volume histogram, and price gridlines.
- * Dynamically binds to real DEX OHLCV data.
+ * Dynamically binds to real DEX OHLCV data with real price scale labels.
  */
 @Composable
 fun CandlestickChart(
     candles: List<CandleData> = emptyList(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isLoading: Boolean = false
 ) {
-    val displayCandles = remember(candles) {
-        if (candles.isNotEmpty()) {
-            candles
-        } else {
-            // Default baseline candles if market data is initializing
-            listOf(
-                CandleData(29f, 31f, 27f, 30f, 0.4f),
-                CandleData(30f, 33f, 29f, 32f, 0.6f),
-                CandleData(32f, 32f, 28f, 28.5f, 0.5f),
-                CandleData(28.5f, 30f, 27f, 29.5f, 0.35f),
-                CandleData(29.5f, 34f, 29f, 33.5f, 0.8f),
-                CandleData(33.5f, 35f, 31f, 31.5f, 0.45f),
-                CandleData(31.5f, 36f, 31f, 35f, 0.9f),
-                CandleData(35f, 37f, 33f, 34f, 0.5f),
-                CandleData(34f, 38f, 33.5f, 37.5f, 0.95f),
-                CandleData(37.5f, 39f, 35f, 36f, 0.6f),
-                CandleData(36f, 41f, 35.5f, 40f, 1.0f)
-            )
-        }
-    }
-
-    Canvas(
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(130.dp)
+            .height(135.dp)
     ) {
-        val w = size.width
-        val h = size.height
+        if (isLoading && candles.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(16.dp),
+                        strokeWidth = 2.dp,
+                        color = AstraAccentLime
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Memuat Candlestick Live DEX...",
+                        fontSize = 11.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = AstraTextMuted
+                    )
+                }
+            }
+        } else if (candles.isEmpty()) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Menunggu data candlestick dari liquidity pool...",
+                    fontSize = 11.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = AstraTextMuted
+                )
+            }
+        } else {
+            val minRaw = candles.minOfOrNull { it.low } ?: 0f
+            val maxRaw = candles.maxOfOrNull { it.high } ?: 1f
 
-        val chartHeight = h * 0.72f
-        val volumeTop = chartHeight + 10f
-        val volumeHeight = h - volumeTop
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(end = 58.dp)
+            ) {
+                val w = size.width
+                val h = size.height
 
-        val minRaw = displayCandles.minOfOrNull { it.low } ?: 1f
-        val maxRaw = displayCandles.maxOfOrNull { it.high } ?: 2f
-        val padding = if (maxRaw > minRaw) (maxRaw - minRaw) * 0.12f else maxRaw * 0.05f
-        val minPrice = minRaw - padding
-        val maxPrice = maxRaw + padding
-        val priceRange = if (maxPrice > minPrice) maxPrice - minPrice else 1f
+                val chartHeight = h * 0.72f
+                val volumeTop = chartHeight + 10f
+                val volumeHeight = h - volumeTop
 
-        val maxVol = displayCandles.maxOfOrNull { it.volume } ?: 1f
-        val safeMaxVol = if (maxVol > 0) maxVol else 1f
+                val padding = if (maxRaw > minRaw) (maxRaw - minRaw) * 0.12f else maxRaw * 0.05f
+                val minPrice = minRaw - padding
+                val maxPrice = maxRaw + padding
+                val priceRange = if (maxPrice > minPrice) maxPrice - minPrice else 1f
 
-        val candleCount = maxOf(displayCandles.size, 1)
-        val candleSpacing = w / candleCount
-        val candleBodyWidth = (candleSpacing * 0.55f).coerceAtLeast(3f)
+                val maxVol = candles.maxOfOrNull { it.volume } ?: 1f
+                val safeMaxVol = if (maxVol > 0) maxVol else 1f
 
-        // Draw horizontal grid lines
-        for (i in 1..3) {
-            val gridY = (chartHeight / 4) * i
-            drawLine(
-                color = Color(0xFF1E232B),
-                start = Offset(0f, gridY),
-                end = Offset(w, gridY),
-                strokeWidth = 0.5.dp.toPx()
-            )
-        }
+                val candleCount = maxOf(candles.size, 1)
+                val candleSpacing = w / candleCount
+                val candleBodyWidth = (candleSpacing * 0.55f).coerceAtLeast(3f)
 
-        // Draw candlesticks & volume bars
-        displayCandles.forEachIndexed { i, c ->
-            val centerX = i * candleSpacing + (candleSpacing / 2f)
-            val isBullish = c.close >= c.open
-            val candleColor = if (isBullish) AstraPositive else AstraNegative
+                // Draw horizontal grid lines
+                for (i in 1..3) {
+                    val gridY = (chartHeight / 4) * i
+                    drawLine(
+                        color = Color(0xFF1E232B),
+                        start = Offset(0f, gridY),
+                        end = Offset(w, gridY),
+                        strokeWidth = 0.5.dp.toPx()
+                    )
+                }
 
-            val openY = chartHeight - ((c.open - minPrice) / priceRange) * chartHeight
-            val closeY = chartHeight - ((c.close - minPrice) / priceRange) * chartHeight
-            val highY = chartHeight - ((c.high - minPrice) / priceRange) * chartHeight
-            val lowY = chartHeight - ((c.low - minPrice) / priceRange) * chartHeight
+                // Draw candlesticks & volume bars
+                candles.forEachIndexed { i, c ->
+                    val centerX = i * candleSpacing + (candleSpacing / 2f)
+                    val isBullish = c.close >= c.open
+                    val candleColor = if (isBullish) AstraPositive else AstraNegative
 
-            // Wick
-            drawLine(
-                color = candleColor,
-                start = Offset(centerX, highY),
-                end = Offset(centerX, lowY),
-                strokeWidth = 1.2.dp.toPx()
-            )
+                    val openY = chartHeight - ((c.open - minPrice) / priceRange) * chartHeight
+                    val closeY = chartHeight - ((c.close - minPrice) / priceRange) * chartHeight
+                    val highY = chartHeight - ((c.high - minPrice) / priceRange) * chartHeight
+                    val lowY = chartHeight - ((c.low - minPrice) / priceRange) * chartHeight
 
-            // Body
-            val topBody = minOf(openY, closeY)
-            val bodyHeight = maxOf(kotlin.math.abs(closeY - openY), 2.5f)
-            drawRect(
-                color = candleColor,
-                topLeft = Offset(centerX - candleBodyWidth / 2f, topBody),
-                size = Size(candleBodyWidth, bodyHeight)
-            )
+                    // Wick
+                    drawLine(
+                        color = candleColor,
+                        start = Offset(centerX, highY),
+                        end = Offset(centerX, lowY),
+                        strokeWidth = 1.2.dp.toPx()
+                    )
 
-            // Volume bar
-            val normVol = (c.volume / safeMaxVol).coerceIn(0.08f, 1.0f)
-            val barH = normVol * volumeHeight
-            drawRect(
-                color = candleColor.copy(alpha = 0.35f),
-                topLeft = Offset(centerX - candleBodyWidth / 2f, h - barH),
-                size = Size(candleBodyWidth, barH)
-            )
+                    // Body
+                    val topBody = minOf(openY, closeY)
+                    val bodyHeight = maxOf(kotlin.math.abs(closeY - openY), 2.5f)
+                    drawRect(
+                        color = candleColor,
+                        topLeft = Offset(centerX - candleBodyWidth / 2f, topBody),
+                        size = Size(candleBodyWidth, bodyHeight)
+                    )
+
+                    // Volume bar
+                    val normVol = (c.volume / safeMaxVol).coerceIn(0.08f, 1.0f)
+                    val barH = normVol * volumeHeight
+                    drawRect(
+                        color = candleColor.copy(alpha = 0.35f),
+                        topLeft = Offset(centerX - candleBodyWidth / 2f, h - barH),
+                        size = Size(candleBodyWidth, barH)
+                    )
+                }
+            }
+
+            // Right Price Axis Labels
+            Column(
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .fillMaxHeight()
+                    .padding(vertical = 4.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.End
+            ) {
+                fun fmt(p: Float): String = when {
+                    p >= 1000f -> String.format(java.util.Locale.US, "$%,.0f", p)
+                    p >= 1f -> String.format(java.util.Locale.US, "$%.2f", p)
+                    p >= 0.001f -> String.format(java.util.Locale.US, "$%.4f", p)
+                    p > 0f -> String.format(java.util.Locale.US, "$%.7f", p)
+                    else -> "$0.00"
+                }
+
+                Text(
+                    text = fmt(maxRaw),
+                    fontSize = 8.5.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold,
+                    color = AstraPositive
+                )
+                Text(
+                    text = fmt((maxRaw + minRaw) / 2f),
+                    fontSize = 8.5.sp,
+                    fontFamily = FontFamily.Monospace,
+                    color = AstraTextMuted
+                )
+                Text(
+                    text = fmt(minRaw),
+                    fontSize = 8.5.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold,
+                    color = AstraNegative
+                )
+            }
         }
     }
 }

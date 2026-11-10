@@ -2,6 +2,11 @@ package com.astra.agent.ui.trade
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.view.ViewGroup
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -35,6 +40,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -68,6 +74,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import com.astra.agent.core.components.CandlestickChart
 import com.astra.agent.core.components.FintechCard
 import com.astra.agent.core.components.FintechDivider
@@ -193,6 +200,9 @@ fun TradeTerminalScreen(
     var slippageBps by remember { mutableIntStateOf(50) }
     var selectedTimeframe by remember { mutableStateOf("15m") }
 
+    // Chart View Mode: "DEXSCREENER" (Real Live Interactive WebView) vs "NATIVE" (Minimalist OHLCV)
+    var chartMode by remember { mutableStateOf("DEXSCREENER") }
+
     var showTokenPickerModal by remember { mutableStateOf(false) }
     var searchCaInput by remember { mutableStateOf("") }
     var caCopied by remember { mutableStateOf(false) }
@@ -207,15 +217,16 @@ fun TradeTerminalScreen(
     var jupiterQuote by remember { mutableStateOf<JupiterQuoteResult?>(null) }
     var isLoadingQuote by remember { mutableStateOf(false) }
 
-    // Approval Dialog State
+    // Approval Dialog & Status Notifications
     var showApprovalDialog by remember { mutableStateOf(false) }
     var transactionSuccessMsg by remember { mutableStateOf<String?>(null) }
+    var transactionErrorMsg by remember { mutableStateOf<String?>(null) }
 
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
 
-    // Wallet & Real Holdings
+    // Real On-Chain Wallet & Account Balances
     val activeAccountState by AstraWalletManager.activeAccountFlow.collectAsState()
     val activeAccount = activeAccountState ?: remember { AstraWalletManager.getActiveAccount(context) }
     val walletAddress = activeAccount.address
@@ -251,6 +262,15 @@ fun TradeTerminalScreen(
     }
     val userTokenBalance = userHolding?.balance ?: 0.0
     val userSolBalance = livePortfolio?.solBalance ?: activeAccount.balanceSol
+
+    // Strict Pre-Flight Financial Balance Validation
+    val amountNum = amountInput.toDoubleOrNull() ?: 0.0
+    val minGasFeeSol = 0.002 // Minimum Solana rent & gas buffer for swap tx
+    val totalSolRequired = amountNum + minGasFeeSol
+
+    val isBuyInsufficient = isBuyMode && (amountNum <= 0.0 || userSolBalance < totalSolRequired)
+    val isSellInsufficient = !isBuyMode && (amountNum <= 0.0 || userTokenBalance < amountNum || userTokenBalance <= 0.0)
+    val isInsufficientBalance = if (isBuyMode) isBuyInsufficient else isSellInsufficient
 
     // Load Live Market Details & record to Recent Tokens
     fun loadTokenData(targetMint: String = mint) {
@@ -290,7 +310,6 @@ fun TradeTerminalScreen(
 
     // Debounced Jupiter Quote Fetching
     LaunchedEffect(amountInput, isBuyMode, slippageBps, mint) {
-        val amountNum = amountInput.toDoubleOrNull() ?: 0.0
         if (amountNum <= 0.0) {
             jupiterQuote = null
             return@LaunchedEffect
@@ -411,7 +430,7 @@ fun TradeTerminalScreen(
             }
         }
 
-        // 2. Central Token Search & Contract Address (CA) Bar (Spacious, No Overlapping)
+        // 2. Central Token Search & Contract Address (CA) Bar
         item {
             FintechCard(
                 backgroundColor = AstraSurfacePrimary,
@@ -621,7 +640,7 @@ fun TradeTerminalScreen(
             }
         }
 
-        // 3. Big Price & Metrics Banner (Flexibly Weighted to Prevent Text Overlap)
+        // 3. Big Price & Metrics Banner (Vertical Column prevents any text overlap)
         item {
             FintechCard(
                 backgroundColor = AstraSurfacePrimary,
@@ -634,109 +653,109 @@ fun TradeTerminalScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1.1f)
-                            .padding(end = 8.dp)
+                        Column(
+                            modifier = Modifier
+                                .weight(1.1f)
+                                .padding(end = 8.dp)
+                        ) {
+                            Text(
+                                text = liveDetail?.priceUsd ?: "$0.0000",
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Bold,
+                                fontFamily = FontFamily.SansSerif,
+                                color = AstraTextPrimary,
+                                letterSpacing = (-0.5).sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            val changeText = liveDetail?.change1h?.ifBlank { null }
+                                ?: liveDetail?.change24h?.ifBlank { null }
+                                ?: "+0.00%"
+                            val isPos = !changeText.startsWith("-")
+                            Text(
+                                text = if (changeText.contains("(")) changeText else "$changeText (1h)",
+                                fontSize = 12.sp,
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.SemiBold,
+                                color = if (isPos) AstraPositive else AstraNegative,
+                                maxLines = 1
+                            )
+                        }
+
+                        Column(
+                            modifier = Modifier.weight(0.9f),
+                            horizontalAlignment = Alignment.End
+                        ) {
+                            Text(
+                                text = "MCap  ${liveDetail?.mcap ?: "--"}",
+                                fontSize = 10.5.sp,
+                                fontFamily = FontFamily.Monospace,
+                                color = AstraTextSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "Liq  ${liveDetail?.liquidity ?: "--"}",
+                                fontSize = 10.5.sp,
+                                fontFamily = FontFamily.Monospace,
+                                color = AstraTextSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "Vol 24h  ${liveDetail?.volume24h ?: "--"}",
+                                fontSize = 10.5.sp,
+                                fontFamily = FontFamily.Monospace,
+                                color = AstraTextSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+
+                    FintechDivider(modifier = Modifier.padding(vertical = 8.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.clickable {
+                                clipboard.setText(AnnotatedString(mint))
+                                caCopied = true
+                            }
+                        ) {
+                            Text(
+                                text = "CA: ${mint.take(6)}...${mint.takeLast(6)}",
+                                fontSize = 10.5.sp,
+                                fontFamily = FontFamily.Monospace,
+                                color = if (caCopied) AstraPositive else AstraTextSecondary
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(
+                                imageVector = if (caCopied) Icons.Default.Check else Icons.Default.ContentCopy,
+                                contentDescription = "Copy CA",
+                                tint = if (caCopied) AstraPositive else AstraTextMuted,
+                                modifier = Modifier.size(11.dp)
+                            )
+                        }
+
                         Text(
-                            text = liveDetail?.priceUsd ?: "$0.0000",
-                            fontSize = 22.sp,
-                            fontWeight = FontWeight.Bold,
-                            fontFamily = FontFamily.SansSerif,
-                            color = AstraTextPrimary,
-                            letterSpacing = (-0.5).sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        val changeText = liveDetail?.change1h?.ifBlank { null }
-                            ?: liveDetail?.change24h?.ifBlank { null }
-                            ?: "+0.00%"
-                        val isPos = !changeText.startsWith("-")
-                        Text(
-                            text = if (changeText.contains("(")) changeText else "$changeText (1h)",
-                            fontSize = 12.sp,
+                            text = "${liveDetail?.dexId ?: "RAYDIUM"} • Verified Pool",
+                            fontSize = 10.5.sp,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (isPos) AstraPositive else AstraNegative,
-                            maxLines = 1
+                            color = AstraAccentLime
                         )
                     }
-
-                    Column(
-                        modifier = Modifier.weight(0.9f),
-                        horizontalAlignment = Alignment.End
-                    ) {
-                        Text(
-                            text = "MCap  ${liveDetail?.mcap ?: "--"}",
-                            fontSize = 10.5.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = AstraTextSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = "Liq  ${liveDetail?.liquidity ?: "--"}",
-                            fontSize = 10.5.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = AstraTextSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = "Vol 24h  ${liveDetail?.volume24h ?: "--"}",
-                            fontSize = 10.5.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = AstraTextSecondary,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-
-                FintechDivider(modifier = Modifier.padding(vertical = 8.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.clickable {
-                            clipboard.setText(AnnotatedString(mint))
-                            caCopied = true
-                        }
-                    ) {
-                        Text(
-                            text = "CA: ${mint.take(6)}...${mint.takeLast(6)}",
-                            fontSize = 10.5.sp,
-                            fontFamily = FontFamily.Monospace,
-                            color = if (caCopied) AstraPositive else AstraTextSecondary
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Icon(
-                            imageVector = if (caCopied) Icons.Default.Check else Icons.Default.ContentCopy,
-                            contentDescription = "Copy CA",
-                            tint = if (caCopied) AstraPositive else AstraTextMuted,
-                            modifier = Modifier.size(11.dp)
-                        )
-                    }
-
-                    Text(
-                        text = "${liveDetail?.dexId ?: "RAYDIUM"} • Verified Pool",
-                        fontSize = 10.5.sp,
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.SemiBold,
-                        color = AstraAccentLime
-                    )
-                }
                 }
             }
         }
 
-        // 4. Candlestick Chart & Timeframes
+        // 4. Live Real-Time Interactive Chart (DexScreener Embed vs Native Ringkas)
         item {
             FintechCard(
                 backgroundColor = AstraSurfacePrimary,
@@ -744,31 +763,149 @@ fun TradeTerminalScreen(
                 contentPadding = 12.dp
             ) {
                 Column {
-                    CandlestickChart(candles = liveCandles)
-                    Spacer(modifier = Modifier.height(10.dp))
+                    // Chart Top Bar: Live indicator + View Mode Toggle
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        listOf("5m", "15m", "1H", "4H", "1D").forEach { tf ->
-                            val isSelected = selectedTimeframe.equals(tf, ignoreCase = true)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(if (isSelected) AstraSurfaceElevated else Color.Transparent)
-                                    .border(if (isSelected) 0.5.dp else 0.dp, if (isSelected) AstraAccentLime else Color.Transparent, RoundedCornerShape(6.dp))
-                                    .clickable { selectedTimeframe = tf }
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                                contentAlignment = Alignment.Center
+                                    .size(7.dp)
+                                    .clip(CircleShape)
+                                    .background(AstraPositive)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Chart Real-Time",
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = AstraTextPrimary
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (chartMode == "DEXSCREENER") "DexScreener Live" else "Native OHLCV",
+                                fontSize = 10.sp,
+                                fontFamily = FontFamily.Monospace,
+                                color = AstraAccentLime
+                            )
+                        }
+
+                        // Toggle Mode: [ DexScreener ] [ Ringkas ]
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(AstraSurfaceElevated)
+                                .border(0.5.dp, AstraBorderSubtle, RoundedCornerShape(6.dp))
+                                .padding(2.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(if (chartMode == "DEXSCREENER") AstraAccentLime else Color.Transparent)
+                                    .clickable { chartMode = "DEXSCREENER" }
+                                    .padding(horizontal = 8.dp, vertical = 3.dp)
                             ) {
                                 Text(
-                                    text = tf,
-                                    fontSize = 11.sp,
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) AstraAccentLime else AstraTextMuted
+                                    text = "DexScreener",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (chartMode == "DEXSCREENER") Color(0xFF0D0F12) else AstraTextSecondary
                                 )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(if (chartMode == "NATIVE") AstraAccentLime else Color.Transparent)
+                                    .clickable { chartMode = "NATIVE" }
+                                    .padding(horizontal = 8.dp, vertical = 3.dp)
+                            ) {
+                                Text(
+                                    text = "Ringkas",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (chartMode == "NATIVE") Color(0xFF0D0F12) else AstraTextSecondary
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    if (chartMode == "DEXSCREENER") {
+                        // Official DexScreener Live TradingView Embed Widget
+                        val pairTarget = liveDetail?.pairAddress?.ifBlank { null } ?: mint
+                        val dexscreenerEmbedUrl = "https://dexscreener.com/solana/$pairTarget?embed=1&theme=dark&trades=0&info=0"
+
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(310.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(Color(0xFF0D0F12))
+                        ) {
+                            AndroidView(
+                                modifier = Modifier.fillMaxSize(),
+                                factory = { ctx ->
+                                    WebView(ctx).apply {
+                                        layoutParams = ViewGroup.LayoutParams(
+                                            ViewGroup.LayoutParams.MATCH_PARENT,
+                                            ViewGroup.LayoutParams.MATCH_PARENT
+                                        )
+                                        settings.apply {
+                                            javaScriptEnabled = true
+                                            domStorageEnabled = true
+                                            databaseEnabled = true
+                                            loadWithOverviewMode = true
+                                            useWideViewPort = true
+                                            cacheMode = WebSettings.LOAD_DEFAULT
+                                            userAgentString = "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36 Astra/1.0"
+                                        }
+                                        webViewClient = object : WebViewClient() {
+                                            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                                                return false
+                                            }
+                                        }
+                                        loadUrl(dexscreenerEmbedUrl)
+                                    }
+                                },
+                                update = { webView ->
+                                    val currentUrl = webView.url ?: ""
+                                    if (!currentUrl.contains(pairTarget)) {
+                                        webView.loadUrl(dexscreenerEmbedUrl)
+                                    }
+                                }
+                            )
+                        }
+                    } else {
+                        // Native OHLCV Lightweight Candlestick Chart
+                        CandlestickChart(candles = liveCandles, isLoading = isLoadingCandles)
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            listOf("5m", "15m", "1H", "4H", "1D").forEach { tf ->
+                                val isSelected = selectedTimeframe.equals(tf, ignoreCase = true)
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(6.dp))
+                                        .background(if (isSelected) AstraSurfaceElevated else Color.Transparent)
+                                        .border(if (isSelected) 0.5.dp else 0.dp, if (isSelected) AstraAccentLime else Color.Transparent, RoundedCornerShape(6.dp))
+                                        .clickable { selectedTimeframe = tf }
+                                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = tf,
+                                        fontSize = 11.sp,
+                                        fontFamily = FontFamily.Monospace,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                        color = if (isSelected) AstraAccentLime else AstraTextMuted
+                                    )
+                                }
                             }
                         }
                     }
@@ -794,7 +931,8 @@ fun TradeTerminalScreen(
                         .background(if (isBuyMode) AstraAccentLime else Color.Transparent)
                         .clickable {
                             isBuyMode = true
-                            amountInput = "0.5"
+                            amountInput = if (userSolBalance > 0.05) "0.1" else "0.0"
+                            transactionErrorMsg = null
                         }
                         .padding(vertical = 8.dp),
                     contentAlignment = Alignment.Center
@@ -818,6 +956,7 @@ fun TradeTerminalScreen(
                             amountInput = if (userTokenBalance > 0) {
                                 String.format(Locale.US, "%.2f", userTokenBalance * 0.5)
                             } else "0"
+                            transactionErrorMsg = null
                         }
                         .padding(vertical = 8.dp),
                     contentAlignment = Alignment.Center
@@ -838,7 +977,7 @@ fun TradeTerminalScreen(
             TokenPositionPnlCard(summary = tokenSummary)
         }
 
-        // 7. Trade Input & Execution Card (Dynamic Pair, Balances, 25%-50%-75%-100% Sell buttons)
+        // 7. Trade Input & Execution Card (Strict Balance Protection)
         item {
             FintechCard(
                 backgroundColor = AstraSurfacePrimary,
@@ -874,8 +1013,52 @@ fun TradeTerminalScreen(
                             fontSize = 11.5.sp,
                             fontFamily = FontFamily.Monospace,
                             fontWeight = FontWeight.Bold,
-                            color = if (isBuyMode) AstraAccentLime else AstraPositive
+                            color = if (isBuyMode) {
+                                if (userSolBalance > 0.001) AstraAccentLime else AstraNegative
+                            } else {
+                                if (userTokenBalance > 0.0) AstraPositive else AstraNegative
+                            }
                         )
+                    }
+
+                    // Financial Insufficient Balance Warning Banner
+                    if (isInsufficientBalance && amountNum > 0.0) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(AstraNegative.copy(alpha = 0.12f))
+                                .border(0.8.dp, AstraNegative.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
+                                .padding(horizontal = 10.dp, vertical = 8.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.Warning,
+                                    contentDescription = null,
+                                    tint = AstraNegative,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (isBuyMode) {
+                                        if (userSolBalance <= 0.0001) {
+                                            "Saldo SOL Anda kosong (0.0000 SOL). Mohon deposit SOL untuk membeli token & bayar gas fee."
+                                        } else {
+                                            "Saldo SOL tidak mencukupi (Perlu: ${String.format(Locale.US, "%.4f", totalSolRequired)} SOL, Saldo: ${String.format(Locale.US, "%.4f", userSolBalance)} SOL)."
+                                        }
+                                    } else {
+                                        if (userTokenBalance <= 0.0) {
+                                            "Saldo $ticker kosong (0 $ticker). Anda belum memiliki token ini di wallet untuk dijual."
+                                        } else {
+                                            "Saldo $ticker tidak mencukupi (Ingin jual: ${String.format(Locale.US, "%,.2f", amountNum)}, Saldo: ${String.format(Locale.US, "%,.2f", userTokenBalance)} $ticker)."
+                                        }
+                                    },
+                                    fontSize = 11.5.sp,
+                                    color = AstraNegative,
+                                    lineHeight = 15.sp
+                                )
+                            }
+                        }
                     }
 
                     // Quick Selection Buttons (25% / 50% / 75% / 100% for SELL; 0.1 / 0.5 / 1.0 / MAX for BUY)
@@ -893,7 +1076,7 @@ fun TradeTerminalScreen(
                                         .border(0.5.dp, AstraBorderSubtle, RoundedCornerShape(6.dp))
                                         .clickable {
                                             if (q == "MAX") {
-                                                val maxSol = kotlin.math.max(0.0, userSolBalance - 0.005)
+                                                val maxSol = kotlin.math.max(0.0, userSolBalance - minGasFeeSol)
                                                 amountInput = String.format(Locale.US, "%.4f", maxSol)
                                             } else {
                                                 amountInput = q
@@ -952,12 +1135,15 @@ fun TradeTerminalScreen(
                     // Amount Input Field
                     OutlinedTextField(
                         value = amountInput,
-                        onValueChange = { amountInput = it },
+                        onValueChange = {
+                            amountInput = it
+                            transactionErrorMsg = null
+                        },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = if (isBuyMode) AstraAccentLime else AstraNegative,
-                            unfocusedBorderColor = AstraBorder,
+                            unfocusedBorderColor = if (isInsufficientBalance) AstraNegative else AstraBorder,
                             focusedTextColor = AstraTextPrimary,
                             unfocusedTextColor = AstraTextPrimary
                         ),
@@ -978,10 +1164,9 @@ fun TradeTerminalScreen(
                     val estOutText = jupiterQuote?.outAmountFormatted?.let {
                         "~ $it ${if (isBuyMode) ticker else "SOL"}"
                     } ?: run {
-                        val amount = amountInput.toDoubleOrNull() ?: 0.0
                         val tokenPrice = liveDetail?.priceUsdNum ?: 0.0
-                        if (amount > 0 && tokenPrice > 0) {
-                            val est = if (isBuyMode) (amount * 185.0) / tokenPrice else (amount * tokenPrice) / 185.0
+                        if (amountNum > 0 && tokenPrice > 0) {
+                            val est = if (isBuyMode) (amountNum * 185.0) / tokenPrice else (amountNum * tokenPrice) / 185.0
                             val formatted = if (isBuyMode) {
                                 if (est >= 1_000_000) String.format(Locale.US, "%,.0f", est) else String.format(Locale.US, "%,.2f", est)
                             } else {
@@ -1014,10 +1199,29 @@ fun TradeTerminalScreen(
 
                     Spacer(modifier = Modifier.height(2.dp))
 
-                    // Review Order CTA Button (Green for Buy, Rose/Red for Sell)
+                    // Review Order CTA Button (Disabled with Clear Feedback if Balance is Insufficient)
+                    val ctaButtonText = when {
+                        isBuyMode && userSolBalance <= 0.0001 -> "Saldo SOL Kosong (0.00 SOL)"
+                        isBuyMode && isBuyInsufficient -> "Saldo SOL Tidak Cukup"
+                        isBuyMode -> "Beli $ticker"
+                        !isBuyMode && userTokenBalance <= 0.0 -> "Saldo $ticker Kosong (0 $ticker)"
+                        !isBuyMode && isSellInsufficient -> "Saldo $ticker Tidak Cukup"
+                        else -> "Jual $ticker"
+                    }
+
                     Button(
-                        onClick = { showApprovalDialog = true },
-                        enabled = (amountInput.toDoubleOrNull() ?: 0.0) > 0.0,
+                        onClick = {
+                            if (!isInsufficientBalance && amountNum > 0.0) {
+                                showApprovalDialog = true
+                            } else {
+                                transactionErrorMsg = if (isBuyMode) {
+                                    "Saldo SOL Anda kosong (0.0000 SOL). Mohon deposit SOL untuk membeli token."
+                                } else {
+                                    "Saldo $ticker Anda kosong (0 $ticker). Anda belum memiliki token ini untuk dijual."
+                                }
+                            }
+                        },
+                        enabled = !isInsufficientBalance && amountNum > 0.0,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
@@ -1030,7 +1234,7 @@ fun TradeTerminalScreen(
                         )
                     ) {
                         Text(
-                            text = if (isBuyMode) "Beli $ticker" else "Jual $ticker",
+                            text = ctaButtonText,
                             fontSize = 14.sp,
                             fontFamily = FontFamily.SansSerif,
                             fontWeight = FontWeight.Bold,
@@ -1041,7 +1245,54 @@ fun TradeTerminalScreen(
             }
         }
 
-        // Success Confirmation Banner if executed
+        // Error Banner if Transaction Rejected
+        transactionErrorMsg?.let { err ->
+            item {
+                FintechCard(
+                    backgroundColor = AstraSurfacePrimary,
+                    borderColor = AstraNegative,
+                    contentPadding = 12.dp
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Warning,
+                                contentDescription = null,
+                                tint = AstraNegative,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = err,
+                                fontSize = 11.5.sp,
+                                color = AstraNegative,
+                                lineHeight = 15.sp
+                            )
+                        }
+                        IconButton(
+                            onClick = { transactionErrorMsg = null },
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Tutup",
+                                tint = AstraTextMuted,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Success Confirmation Banner if executed with real balance
         transactionSuccessMsg?.let { msg ->
             item {
                 FintechCard(
@@ -1126,16 +1377,28 @@ fun TradeTerminalScreen(
             fee = "0.000005 SOL (~$0.001)",
             onConfirm = {
                 showApprovalDialog = false
+
+                // Final safety check: NEVER allow execution if balance is insufficient!
+                if (isBuyMode && userSolBalance < totalSolRequired) {
+                    transactionSuccessMsg = null
+                    transactionErrorMsg = "Transaksi Ditolak: Saldo SOL tidak mencukupi (${String.format(Locale.US, "%.4f", userSolBalance)} SOL)."
+                    return@TransactionApprovalModal
+                }
+                if (!isBuyMode && userTokenBalance < amountNum) {
+                    transactionSuccessMsg = null
+                    transactionErrorMsg = "Transaksi Ditolak: Saldo $ticker tidak mencukupi (${String.format(Locale.US, "%,.2f", userTokenBalance)} $ticker)."
+                    return@TransactionApprovalModal
+                }
+
                 val currentPrice = liveDetail?.priceUsdNum ?: 0.00003412
                 val solPrice = 182.50
-                val inputNum = amountInput.toDoubleOrNull() ?: 0.5
                 val (solAmount, tokenAmount) = if (isBuyMode) {
-                    val sol = inputNum
+                    val sol = amountNum
                     val tokens = jupiterQuote?.outAmountTokens?.toDoubleOrNull()
                         ?: (if (currentPrice > 0) sol * solPrice / currentPrice else 0.0)
                     Pair(sol, tokens)
                 } else {
-                    val tokens = inputNum
+                    val tokens = amountNum
                     val sol = jupiterQuote?.outAmountTokens?.toDoubleOrNull()?.let { it / 1e9 }
                         ?: (if (solPrice > 0) tokens * currentPrice / solPrice else 0.0)
                     Pair(sol, tokens)
